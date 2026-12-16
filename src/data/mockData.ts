@@ -53,7 +53,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Clalit"
     ],
-    "city": "Modi'in",
+    "city": "Ramat Gan",
     "phone": "03-6170700 / 03-9436215",
     "spanishLevel": "Fluido",
     "rating": 0,
