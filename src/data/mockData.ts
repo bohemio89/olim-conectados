@@ -19,7 +19,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Clalit"
     ],
-    "city": "Naharía",
+    "city": "Nahariya",
     "phone": "04-9921119",
     "spanishLevel": "Fluido",
     "rating": 0,
@@ -53,7 +53,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Clalit"
     ],
-    "city": "Modi'in",
+    "city": "Ramat Gan",
     "phone": "03-6170700 / 03-9436215",
     "spanishLevel": "Fluido",
     "rating": 0,
@@ -216,7 +216,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Leumit"
     ],
-    "city": "Hertzlia",
+    "city": "Herzliya",
     "phone": "09-972-7500",
     "spanishLevel": "Fluido",
     "rating": 0,
@@ -233,7 +233,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Maccabi"
     ],
-    "city": "Kiriat Gat",
+    "city": "Kiryat Gat",
     "phone": "*3555",
     "spanishLevel": "Fluido",
     "rating": 0,
@@ -287,7 +287,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Maccabi"
     ],
-    "city": "Naharía",
+    "city": "Nahariya",
     "phone": "*3555",
     "spanishLevel": "Fluido",
     "rating": 0,
@@ -338,7 +338,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Maccabi"
     ],
-    "city": "Ierujam (20 min de Beer Sheva)",
+    "city": "Yeruham",
     "phone": "*3555",
     "spanishLevel": "Fluido",
     "rating": 0,
@@ -664,7 +664,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Clalit"
     ],
-    "city": "Kiriat Bialik",
+    "city": "Kiryat Bialik",
     "phone": "04-8787966",
     "spanishLevel": "Fluido",
     "rating": 0,
@@ -699,7 +699,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Clalit"
     ],
-    "city": "Rosh Hayin",
+    "city": "Rosh HaAyin",
     "phone": "*2700",
     "spanishLevel": "Fluido",
     "rating": 0,
@@ -734,7 +734,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Leumit"
     ],
-    "city": "Kohav Yaakov / Tel Tzion / Shaar Binyamin",
+    "city": "Kokhav Yaakov / Tel Tzion / Shaar Binyamin",
     "phone": "1-700-507-507 / *507",
     "spanishLevel": "Fluido",
     "rating": 0,
@@ -943,7 +943,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Maccabi"
     ],
-    "city": "Carmiel",
+    "city": "Karmiel",
     "phone": "*3555",
     "spanishLevel": "Fluido",
     "rating": 0,
@@ -977,7 +977,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Maccabi"
     ],
-    "city": "Jerusalem",
+    "city": "Jerusalén",
     "phone": "02-5822903",
     "spanishLevel": "Fluido",
     "rating": 0,
@@ -1012,7 +1012,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
       "Meuhedet",
       "Privado"
     ],
-    "city": "Jerusalem",
+    "city": "Jerusalén",
     "phone": "*3833 / 02-6518921",
     "spanishLevel": "Fluido",
     "rating": 0,
@@ -1326,7 +1326,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Privado"
     ],
-    "city": "Kiriat Yam",
+    "city": "Kiryat Yam",
     "phone": "053-2318802",
     "spanishLevel": "Fluido",
     "rating": 0,
@@ -1396,7 +1396,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Privado"
     ],
-    "city": "Pardes Hana Karkur",
+    "city": "Pardes Hanna - Karkur",
     "phone": "055-6874124",
     "spanishLevel": "Fluido",
     "rating": 0,
@@ -1794,7 +1794,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Privado"
     ],
-    "city": "Hertzlia",
+    "city": "Herzliya",
     "phone": "WhatsApp +972 54-4549710",
     "spanishLevel": "Fluido",
     "rating": 0,
@@ -1863,7 +1863,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Clalit"
     ],
-    "city": "Hedera",
+    "city": "Hadera",
     "phone": "04-6328585",
     "spanishLevel": "Fluido",
     "rating": 0,
@@ -1897,7 +1897,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Clalit"
     ],
-    "city": "Kiriat Bialik",
+    "city": "Kiryat Bialik",
     "phone": "04-8787800",
     "spanishLevel": "Fluido",
     "rating": 0,
@@ -2327,7 +2327,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Clalit"
     ],
-    "city": "Yehud-Monosson",
+    "city": "Rosh Tzurim (Gush Etzion)",
     "phone": "02-5378608",
     "spanishLevel": "Fluido",
     "rating": 0,
@@ -2453,7 +2453,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Clalit"
     ],
-    "city": "Sderot",
+    "city": "Haifa",
     "phone": "04-8568205",
     "spanishLevel": "Fluido",
     "rating": 0,
@@ -3313,12 +3313,11 @@ export const INITIAL_DOCTORS: Doctor[] = [
   {
     "id": "doc-197",
     "name": "Dr. Alex Barenboim",
-    "specialty": "Cirugía General",
+    "specialty": "Cirugía General (Proctología y Mastología)",
     "kupot": [
       "Clalit"
     ],
-    "city": "Proctología y Mastología",
-    "phone": "Tel Aviv - Yafo",
+    "city": "Tel Aviv-Yafo",
     "spanishLevel": "Fluido",
     "rating": 0,
     "reviewsCount": 0,
@@ -3592,7 +3591,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "spanishLevel": "Fluido",
     "rating": 0,
     "reviewsCount": 0,
-    "consultationFocus": "VERIFICADO en la cartilla oficial de Clalit (clalit.co.il).",
+    "consultationFocus": "NO VIGENTE: su ficha de Clalit ya no muestra datos y no figura en el equipo actual de la clínica Gan Meir (Tel Aviv). Revisado el 16/12/2026; oculto hasta volver a confirmarlo.",
     "receptionHours": "Consultar según cartilla oficial de Clalit",
     "acceptsNewPatients": true,
     "reviews": [],
@@ -3858,7 +3857,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
       "Clalit"
     ],
     "city": "Givatayim",
-    "phone": "02-6441777",
+    "phone": "03-7337600",
     "spanishLevel": "Fluido",
     "rating": 0,
     "reviewsCount": 0,
@@ -3894,7 +3893,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
       "Clalit"
     ],
     "city": "Jerusalén",
-    "phone": "09-7627200",
+    "phone": "02-5867111",
     "spanishLevel": "Fluido",
     "rating": 0,
     "reviewsCount": 0,
@@ -4128,7 +4127,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
       "Clalit"
     ],
     "city": "Haifa",
-    "phone": "09-8901200",
+    "phone": "04-8529116",
     "spanishLevel": "Fluido",
     "rating": 0,
     "reviewsCount": 0,
@@ -4897,12 +4896,11 @@ export const INITIAL_DOCTORS: Doctor[] = [
   {
     "id": "doc-289",
     "name": "Dra. Fabiana Binyaminov",
-    "specialty": "Gastroenterología",
+    "specialty": "Gastroenterología (Endoscopia y Colonoscopia)",
     "kupot": [
       "Clalit"
     ],
-    "city": "Endoscopia y Colonoscopia",
-    "phone": "Be'er Sheva",
+    "city": "Be'er Sheva",
     "spanishLevel": "Fluido",
     "rating": 0,
     "reviewsCount": 0,
@@ -5820,7 +5818,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
       "Clalit"
     ],
     "city": "Ashdod",
-    "phone": "03-9765777",
+    "phone": "08-8549666",
     "spanishLevel": "Fluido",
     "rating": 0,
     "reviewsCount": 0,
@@ -7629,7 +7627,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Leumit"
     ],
-    "city": "Beit Aryeh",
+    "city": "Beit Arye",
     "phone": "08-9770800",
     "rating": 0,
     "reviewsCount": 0,
@@ -11518,7 +11516,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Maccabi"
     ],
-    "city": "Gadera",
+    "city": "Gedera",
     "phone": "08-6867888 / 073-2284795",
     "rating": 0,
     "reviewsCount": 0,
@@ -12651,7 +12649,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "kupot": [
       "Maccabi"
     ],
-    "city": "Tiberíades",
+    "city": "Tiberias",
     "phone": "04-6165630 / 04-6114050",
     "rating": 0,
     "reviewsCount": 0,
