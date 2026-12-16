@@ -3591,7 +3591,7 @@ export const INITIAL_DOCTORS: Doctor[] = [
     "spanishLevel": "Fluido",
     "rating": 0,
     "reviewsCount": 0,
-    "consultationFocus": "VERIFICADO en la cartilla oficial de Clalit (clalit.co.il).",
+    "consultationFocus": "NO VIGENTE: su ficha de Clalit ya no muestra datos y no figura en el equipo actual de la clínica Gan Meir (Tel Aviv). Revisado el 16/12/2026; oculto hasta volver a confirmarlo.",
     "receptionHours": "Consultar según cartilla oficial de Clalit",
     "acceptsNewPatients": true,
     "reviews": [],
