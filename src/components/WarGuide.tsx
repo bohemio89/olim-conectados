@@ -35,7 +35,6 @@ import {
   CalendarDays,
   ArrowRight
 } from 'lucide-react';
-import { PageHero } from './ui';
 
 // Fuentes: Pikud HaOref (oref.org.il y guía de preparación en gov.il), Centro de Cartografía de Israel,
 // Bituaj Leumi (tabla de desempleo 2026 y plan de jal'at "Shaagat HaAri"), Ministerio de Trabajo
@@ -53,7 +52,7 @@ const LINKS = {
 };
 
 const POINT_STYLE: Record<PointKind, { icon: Icon; cls: string }> = {
-  ok: { icon: CircleCheck, cls: 'bg-menta text-[#2A7050]' },
+  ok: { icon: CircleCheck, cls: 'bg-menta text-[#136B45]' },
   no: { icon: CircleX, cls: 'bg-[#FFE3E5] text-mada' },
   warn: { icon: Info, cls: 'bg-[#FFF3D1] text-[#7A4E07]' }
 };
@@ -71,18 +70,15 @@ const Point: React.FC<{ kind: PointKind; children: React.ReactNode }> = ({ kind,
 };
 
 const Source: React.FC<{ children: React.ReactNode; border?: boolean }> = ({ children, border = true }) => (
-  <div className={`flex items-center gap-2 text-xs sm:text-sm text-slate-600 font-semibold ${border ? 'pt-3 mt-4 border-t border-slate-200/70' : ''}`}>
-    <ShieldCheck className="w-4 h-4 text-[#2A7050] shrink-0" />
+  <div className={`flex items-center gap-2 text-sm text-gris ${border ? 'pt-4 mt-6 border-t border-ink/10' : ''}`}>
+    <ShieldCheck className="w-4 h-4 text-verde shrink-0" aria-hidden="true" />
     <span>Fuente: {children}</span>
   </div>
 );
 
-const Card: React.FC<{ title: string; icon: Icon; children: React.ReactNode; className?: string }> = ({ title, icon: CIcon, children, className = '' }) => (
-  <section className={`bg-[#F4F5F9] rounded-[28px] p-5 sm:p-6 ${className}`}>
-    <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] text-ink flex items-center gap-2">
-      <CIcon className="w-5 h-5 text-mada shrink-0" />
-      {title}
-    </h2>
+const Card: React.FC<{ title: string; icon: Icon; children: React.ReactNode; className?: string }> = ({ title, children, className = '' }) => (
+  <section className={`bg-niebla rounded-[28px] sm:rounded-[36px] p-6 sm:p-9 ${className}`}>
+    <h2 className="dsp text-[clamp(2.4rem,5vw,4.5rem)] text-ink">{title}</h2>
     {children}
   </section>
 );
@@ -104,77 +100,67 @@ const KIT: { icon: Icon; title: string; sub: string }[] = [
   { icon: FileText, title: 'Copias de recetas', sub: 'De tus remedios crónicos' }
 ];
 
+const WHERE_TONE = ['bg-niebla', 'bg-menta', 'bg-[#FFE3E5]'];
+
 const AlarmaTab: React.FC = () => (
-  <div className="space-y-5">
-    <Card title="Cuando suena la alarma" icon={Siren}>
-      <p className="text-sm text-slate-600 mt-1">Ve al espacio protegido más cercano. Según dónde estés:</p>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
-        {WHERE.map(({ icon: WIcon, title, steps }) => (
-          <div key={title} className="border border-slate-200 rounded-2xl p-4 flex md:flex-col gap-3">
-            <span className="w-12 h-12 rounded-full bg-mada text-white flex items-center justify-center shrink-0">
-              <WIcon className="w-6 h-6" />
-            </span>
-            <div className="space-y-2">
-              <h3 className="text-base font-black text-ink">{title}</h3>
-              <ol className="space-y-1.5">
-                {steps.map((step, i) => (
-                  <li key={step} className="flex gap-2 text-sm text-slate-600 leading-snug">
-                    <span className="w-5 h-5 rounded-full bg-[#FFE3E5] text-mada text-xs font-black flex items-center justify-center shrink-0 mt-0.5">{i + 1}</span>
-                    {step}
-                  </li>
-                ))}
-              </ol>
-            </div>
+  <div className="flex flex-col gap-5 sm:gap-7">
+    <section aria-labelledby="alarma">
+      <h2 id="alarma" className="dsp text-[clamp(2.6rem,6vw,5.75rem)]">Cuando suena la alarma</h2>
+      <p className="mt-2 mb-6 text-lg">Ve al espacio protegido más cercano. Según dónde estés:</p>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+        {WHERE.map(({ icon: WIcon, title, steps }, i) => (
+          <div key={title} className={`rounded-[28px] p-6 sm:p-7 ${WHERE_TONE[i]}`}>
+            <span aria-hidden="true" className="w-14 h-14 rounded-[16px] bg-white text-mada flex items-center justify-center mb-6"><WIcon className="w-7 h-7" /></span>
+            <h3 className="dsp text-[2rem] sm:text-[2.3rem] mb-3">{title}</h3>
+            <ol className="flex flex-col gap-2">
+              {steps.map((step, n) => (
+                <li key={step} className="flex gap-3 text-[15px] leading-snug">
+                  <span className="dsp text-xl w-4 shrink-0">{n + 1}</span>{step}
+                </li>
+              ))}
+            </ol>
           </div>
         ))}
       </div>
-      <div className="mt-4 bg-ink text-white rounded-2xl px-4 sm:px-5 py-3.5 flex items-center gap-4">
-        <p className="text-4xl font-black leading-none shrink-0">10<span className="text-base font-extrabold ml-1">min</span></p>
-        <p className="text-sm font-semibold text-white/90 leading-snug">
-          <strong className="block text-base font-black text-white">Quédate adentro al menos 10 minutos</strong>
-          Y sigue siempre lo que indique el Pikud HaOref en ese momento. Deja abierta la puerta del edificio para quien venga de afuera.
-        </p>
-      </div>
-    </Card>
+    </section>
 
-    <Card title="Prepárate antes" icon={Shield}>
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-5 mt-4">
-        <div>
-          <p className="text-[15px] font-black text-ink flex items-center gap-2 mb-3">
-            <Timer className="w-4 h-4" />¿Cuánto tiempo tienes para llegar?
-          </p>
-          <div className="space-y-2">
-            {['Entra a oref.org.il', 'Escribe tu dirección', 'Ves tu zona y tus segundos'].map((t, i) => (
-              <div key={t} className="flex items-center gap-3 bg-[#FFF3D1] rounded-xl px-3 py-2.5 text-sm font-extrabold text-ink">
-                <span className="w-7 h-7 rounded-full bg-mar text-white text-sm font-black flex items-center justify-center shrink-0">{i + 1}</span>
-                {i === 0 ? <a href={LINKS.oref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] -my-2.5 underline decoration-[#6B4FA0]/40">{t}</a> : t}
-              </div>
-            ))}
-          </div>
-          <p className="text-sm text-slate-600 mt-3">Tu zona de alerta es el nombre de tu ciudad. Las ciudades grandes tienen varias zonas.</p>
-          <p className="text-sm text-slate-600 mt-2">¿Dudas sobre refugios públicos? Consulta en el centro de atención de tu municipio (moked ironi).</p>
-        </div>
-        <div>
-          <p className="text-[15px] font-black text-ink flex items-center gap-2 mb-3">
-            <Package className="w-4 h-4" />Kit para el espacio protegido
-          </p>
-          <div className="grid grid-cols-2 gap-2">
-            {KIT.map(({ icon: KIcon, title, sub }) => (
-              <div key={title} className="border border-slate-200 rounded-xl p-2.5 flex flex-col sm:flex-row sm:items-center gap-2">
-                <span className="w-9 h-9 rounded-lg bg-[#FFF3D1] text-[#7A4E07] flex items-center justify-center shrink-0">
-                  <KIcon className="w-4 h-4" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-sm font-black text-ink leading-tight">{title}</span>
-                  <span className="block text-xs font-semibold text-slate-600 leading-tight">{sub}</span>
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
+    <div className="flex flex-wrap gap-5 sm:gap-7">
+      <section className="flex-[1_1_300px] rounded-[28px] sm:rounded-[36px] bg-sabra p-6 sm:p-9">
+        <p className="dsp text-[clamp(4.5rem,10vw,7.5rem)] leading-none">10 min</p>
+        <p className="mt-5 text-xl font-bold">Quédate adentro al menos 10 minutos.</p>
+        <p className="mt-2 text-[15px]">Y sigue siempre lo que indique el Pikud HaOref en ese momento. Deja abierta la puerta del edificio para quien venga de afuera.</p>
+      </section>
+      <section aria-labelledby="tiempo" className="flex-[2_1_440px] rounded-[28px] sm:rounded-[36px] bg-mar text-white p-6 sm:p-9">
+        <h2 id="tiempo" className="dsp text-[clamp(2.4rem,5vw,4.2rem)]">¿Cuánto tiempo tienes para llegar?</h2>
+        <p className="mt-2 mb-6 text-[#DCE3FF]">Averígualo hoy, con calma, antes de que suene.</p>
+        <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {['Entra a oref.org.il', 'Escribe tu dirección', 'Ves tu zona y tus segundos'].map((t, i) => (
+            <li key={t} className="rounded-[18px] bg-white/12 bg-white/10 p-4">
+              <span className="dsp block text-4xl text-sabra">{i + 1}</span>
+              {i === 0 ? <a href={LINKS.oref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] -my-2.5 font-semibold underline underline-offset-4">{t}</a> : <span className="font-semibold">{t}</span>}
+            </li>
+          ))}
+        </ol>
+        <p className="mt-5 text-[15px] text-[#DCE3FF]">Tu zona de alerta es el nombre de tu ciudad; las ciudades grandes tienen varias. ¿Dudas sobre refugios públicos? Consulta en el centro de atención de tu municipio (moked ironi).</p>
+      </section>
+    </div>
+
+    <section aria-labelledby="kit" className="rounded-[28px] sm:rounded-[36px] bg-lavanda p-6 sm:p-9">
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-2 mb-6">
+        <h2 id="kit" className="dsp text-[clamp(2.4rem,5vw,4.5rem)]">Kit para el mamad</h2>
+        <p className="max-w-[36ch]">Déjalo listo en el espacio protegido.</p>
       </div>
+      <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+        {KIT.map(({ icon: KIcon, title, sub }) => (
+          <li key={title} className="rounded-[18px] bg-white p-4">
+            <KIcon className="w-6 h-6 text-mar mb-3" aria-hidden="true" />
+            <p className="dsp text-[1.35rem] sm:text-[1.6rem] leading-none break-words">{title}</p>
+            <p className="mt-1.5 text-sm text-gris leading-snug">{sub}</p>
+          </li>
+        ))}
+      </ul>
       <Source>Pikud HaOref · Centro de Cartografía de Israel (gov.il)</Source>
-    </Card>
+    </section>
   </div>
 );
 
@@ -238,7 +224,7 @@ const SITUATIONS: Record<SitId, Situation> = {
 };
 
 const TONE = {
-  green: { border: 'border-[#2A7050]', head: 'bg-menta', icon: 'bg-[#2A7050]' },
+  green: { border: 'border-[#2A7050]', head: 'bg-menta', icon: 'bg-verde' },
   orange: { border: 'border-sabra', head: 'bg-[#FFF3D1]', icon: 'bg-sabra' },
   red: { border: 'border-mada', head: 'bg-[#FFE3E5]', icon: 'bg-mada' }
 };
@@ -260,7 +246,7 @@ const TrabajoTab: React.FC<{ sit: SitId; setSit: (s: SitId) => void; onAsk: () =
   return (
     <div className="space-y-5">
       <Card title="¿Qué te pasó en el trabajo?" icon={Briefcase}>
-        <p className="text-sm text-slate-600 mt-1">Cada guerra el gobierno aprueba reglas nuevas. Aquí está lo que dice la ley y lo que rigió en la última, en 2026.</p>
+        <p className="text-[15px] text-gris mt-2">Cada guerra el gobierno aprueba reglas nuevas. Aquí está lo que dice la ley y lo que rigió en la última, en 2026.</p>
         <div className="flex flex-wrap gap-2 mt-4">
           {(Object.keys(SITUATIONS) as SitId[]).map((id) => {
             const { label, icon: SIcon } = SITUATIONS[id];
@@ -271,23 +257,23 @@ const TrabajoTab: React.FC<{ sit: SitId; setSit: (s: SitId) => void; onAsk: () =
                 type="button"
                 aria-pressed={on}
                 onClick={() => setSit(id)}
-                className={`min-h-[44px] px-3.5 rounded-full border text-sm font-extrabold inline-flex items-center gap-2 text-left transition cursor-pointer ${
-                  on ? 'bg-ink border-ink text-white' : 'bg-white border-slate-300 text-ink hover:bg-slate-50'
+                className={`min-h-[44px] px-3.5 rounded-full border text-sm font-semibold inline-flex items-center gap-2 text-left transition cursor-pointer ${
+                  on ? 'bg-ink border-ink text-white' : 'bg-white border-transparent text-ink hover:bg-slate-50'
                 }`}
               >
-                <SIcon className={`w-4 h-4 shrink-0 ${on ? 'text-white' : 'text-slate-600'}`} />
+                <SIcon className={`w-4 h-4 shrink-0 ${on ? 'text-white' : 'text-gris'}`} />
                 {label}
               </button>
             );
           })}
         </div>
 
-        <div aria-live="polite" className={`mt-4 rounded-2xl border-2 overflow-hidden ${tone.border}`}>
+        <div aria-live="polite" className={`mt-4 rounded-[20px] border-2 overflow-hidden ${tone.border}`}>
           <div className={`${tone.head} px-4 sm:px-5 py-3.5 flex items-center gap-3`}>
             <span className={`w-11 h-11 rounded-xl text-white flex items-center justify-center shrink-0 ${tone.icon}`}>
               <HeadIcon className="w-5 h-5" />
             </span>
-            <h3 className="text-lg sm:text-xl font-black text-ink leading-tight">{S.title}</h3>
+            <h3 className="text-lg sm:text-xl font-bold text-ink leading-tight">{S.title}</h3>
           </div>
           <div className="px-4 sm:px-5 py-4 space-y-3">
             {S.points.map(([kind, text]) => (
@@ -295,11 +281,11 @@ const TrabajoTab: React.FC<{ sit: SitId; setSit: (s: SitId) => void; onAsk: () =
             ))}
             {S.how && (
               <div className="pt-1">
-                <p className="text-sm font-black text-ink flex items-center gap-1.5 mb-2"><Landmark className="w-4 h-4" />Cómo pedirlo</p>
-                <ol className="grid grid-cols-1 md:grid-cols-3 gap-2 bg-[#FFF3D1] rounded-2xl p-3">
+                <p className="text-sm font-bold text-ink flex items-center gap-1.5 mb-2"><Landmark className="w-4 h-4" />Cómo pedirlo</p>
+                <ol className="grid grid-cols-1 md:grid-cols-3 gap-2 bg-[#FFF3D1] rounded-[20px] p-3">
                   {['Reclamo online en btl.gov.il', 'Te inscribes en el Servicio de Empleo', 'Tu empleador informa las fechas (Formulario 100)'].map((t, i) => (
-                    <li key={t} className="flex md:flex-col gap-2 md:gap-1 items-center md:items-start text-sm font-extrabold text-ink leading-snug">
-                      <span className="w-6 h-6 rounded-full bg-mar text-white text-xs font-black flex items-center justify-center shrink-0">{i + 1}</span>
+                    <li key={t} className="flex md:flex-col gap-2 md:gap-1 items-center md:items-start text-sm font-semibold text-ink leading-snug">
+                      <span className="w-6 h-6 rounded-full bg-mar text-white text-xs font-bold flex items-center justify-center shrink-0">{i + 1}</span>
                       {t}
                     </li>
                   ))}
@@ -313,26 +299,26 @@ const TrabajoTab: React.FC<{ sit: SitId; setSit: (s: SitId) => void; onAsk: () =
 
       <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-5 items-start">
         <Card title="¿El desempleo es el 100%?" icon={Wallet}>
-          <p className="text-sm text-slate-600 mt-1">No. Cuanto más ganas, menor es el porcentaje. Ejemplos oficiales 2026, para 28 años o más:</p>
+          <p className="text-[15px] text-gris mt-2">No. Cuanto más ganas, menor es el porcentaje. Ejemplos oficiales 2026, para 28 años o más:</p>
           <div className="space-y-3 mt-4">
             {PAY.map(([salary, benefit, pct]) => (
               <div key={salary} className="grid grid-cols-[84px_1fr_52px] sm:grid-cols-[110px_1fr_62px] gap-2 sm:gap-3 items-center">
-                <p className="text-sm font-extrabold text-ink leading-tight">
-                  {fmt(salary)} ₪<span className="block text-xs font-bold text-slate-600">tu sueldo</span>
+                <p className="text-sm font-semibold text-ink leading-tight">
+                  {fmt(salary)} ₪<span className="block text-xs font-bold text-gris">tu sueldo</span>
                 </p>
                 <div className="space-y-1">
-                  <div className="h-3.5 rounded-full bg-[#F1E8D6] overflow-hidden"><div className="h-full rounded-full bg-[#CFC6B5]" style={{ width: `${salary / 200}%` }} /></div>
-                  <div className="h-3.5 rounded-full bg-[#F1E8D6] overflow-hidden"><div className="h-full rounded-full bg-[#2A7050]" style={{ width: `${benefit / 200}%` }} /></div>
+                  <div className="h-3.5 rounded-full bg-white overflow-hidden"><div className="h-full rounded-full bg-[#BCC8F5]" style={{ width: `${salary / 200}%` }} /></div>
+                  <div className="h-3.5 rounded-full bg-white overflow-hidden"><div className="h-full rounded-full bg-verde" style={{ width: `${benefit / 200}%` }} /></div>
                 </div>
-                <p className="text-xl font-black text-[#2A7050] text-right">{pct}%</p>
+                <p className="text-xl font-bold text-[#136B45] text-right">{pct}%</p>
               </div>
             ))}
           </div>
-          <div className="flex flex-wrap gap-4 mt-3 text-xs font-bold text-slate-600">
-            <span className="flex items-center gap-1.5"><i className="w-3 h-3 rounded bg-[#CFC6B5] inline-block" />Sueldo bruto</span>
-            <span className="flex items-center gap-1.5"><i className="w-3 h-3 rounded bg-[#2A7050] inline-block" />Lo que paga el Bituaj Leumi</span>
+          <div className="flex flex-wrap gap-4 mt-3 text-xs font-bold text-gris">
+            <span className="flex items-center gap-1.5"><i className="w-3 h-3 rounded bg-[#BCC8F5] inline-block" />Sueldo bruto</span>
+            <span className="flex items-center gap-1.5"><i className="w-3 h-3 rounded bg-verde inline-block" />Lo que paga el Bituaj Leumi</span>
           </div>
-          <div className="mt-4 flex gap-2.5 items-start rounded-2xl bg-[#FFF3D1] text-[#7A4E07] px-4 py-3 text-sm font-bold">
+          <div className="mt-4 flex gap-2.5 items-start rounded-[20px] bg-[#FFF3D1] text-[#7A4E07] px-4 py-3 text-sm font-bold">
             <Info className="w-4 h-4 shrink-0 mt-0.5" />
             Menores de 28 cobran un porcentaje más bajo. Tope: 550,76 ₪ por día los primeros 125 días.
           </div>
@@ -340,12 +326,12 @@ const TrabajoTab: React.FC<{ sit: SitId; setSit: (s: SitId) => void; onAsk: () =
         </Card>
 
         <Card title="¿Tu caso es distinto?" icon={MessageCircle}>
-          <p className="text-sm text-slate-600 mt-1 mb-4">Las reglas cambian con cada guerra. Revisa siempre la página del Bituaj Leumi.</p>
+          <p className="text-[15px] text-gris mt-2 mb-4">Las reglas cambian con cada guerra. Revisa siempre la página del Bituaj Leumi.</p>
           <div className="flex flex-wrap gap-2.5">
             <a href={LINKS.btlGuerra} target="_blank" rel="noopener noreferrer" className="min-h-[44px] px-5 rounded-full bg-ink hover:bg-ink-2 text-white font-bold text-sm inline-flex items-center gap-2 transition-colors">
-              <ExternalLink className="w-4 h-4 text-[#E8A33D]" />Sitio del Bituaj Leumi
+              <ExternalLink className="w-4 h-4 text-sabra" />Sitio del Bituaj Leumi
             </a>
-            {ASSISTANT_ENABLED && <button type="button" onClick={onAsk} className="min-h-[44px] px-5 rounded-full bg-white border border-slate-300 hover:bg-slate-50 text-ink font-bold text-sm inline-flex items-center gap-2 transition-colors cursor-pointer">
+            {ASSISTANT_ENABLED && <button type="button" onClick={onAsk} className="min-h-[44px] px-5 rounded-full bg-white border border-transparent hover:bg-slate-50 text-ink font-bold text-sm inline-flex items-center gap-2 transition-colors cursor-pointer">
               <MessageCircle className="w-4 h-4 text-mar" />Preguntar al asistente
             </button>}
           </div>
@@ -358,7 +344,7 @@ const TrabajoTab: React.FC<{ sit: SitId; setSit: (s: SitId) => void; onAsk: () =
 // ───────────────────────── Clases ─────────────────────────
 
 const LEVELS: { icon: Icon; title: string; text: string; tag: string; box: string; dot: string; tagText: string }[] = [
-  { icon: School, title: 'Clases normales', text: 'Todos van a la escuela.', tag: 'Actividad completa', box: 'bg-menta border-[#2A7050]', dot: 'bg-[#2A7050]', tagText: 'text-[#2A7050]' },
+  { icon: School, title: 'Clases normales', text: 'Todos van a la escuela.', tag: 'Actividad completa', box: 'bg-menta border-[#2A7050]', dot: 'bg-verde', tagText: 'text-[#136B45]' },
   { icon: Shuffle, title: 'Clases mixtas', text: 'Presencial solo donde se llega al refugio a tiempo. El resto, a distancia.', tag: 'Actividad parcial', box: 'bg-[#FFF3D1] border-[#7A4E07]', dot: 'bg-[#7A4E07]', tagText: 'text-[#7A4E07]' },
   { icon: Monitor, title: 'Solo a distancia', text: 'No hay clases presenciales. Se estudia desde casa.', tag: 'Actividad limitada', box: 'bg-[#FFE3E5] border-mada', dot: 'bg-mada', tagText: 'text-mada' }
 ];
@@ -366,18 +352,18 @@ const LEVELS: { icon: Icon; title: string; text: string; tag: string; box: strin
 const ClasesTab: React.FC<{ goToHijos: () => void }> = ({ goToHijos }) => (
   <div className="space-y-5">
     <Card title="¿Hay clases durante la guerra?" icon={School}>
-      <p className="text-sm text-slate-600 mt-1">Depende del nivel de actividad que el Pikud HaOref fija para tu zona. Puede cambiar de un día para otro.</p>
+      <p className="text-[15px] text-gris mt-2">Depende del nivel de actividad que el Pikud HaOref fija para tu zona. Puede cambiar de un día para otro.</p>
       <div className="space-y-2.5 mt-4">
         {LEVELS.map(({ icon: LIcon, title, text, tag, box, dot, tagText }) => (
-          <div key={title} className={`rounded-2xl border-l-[6px] px-3.5 sm:px-4 py-3 flex flex-wrap sm:flex-nowrap items-center gap-3 ${box}`}>
+          <div key={title} className={`rounded-[20px] border-l-[6px] px-3.5 sm:px-4 py-3 flex flex-wrap sm:flex-nowrap items-center gap-3 ${box}`}>
             <span className={`w-11 h-11 rounded-xl text-white flex items-center justify-center shrink-0 ${dot}`}>
               <LIcon className="w-5 h-5" />
             </span>
             <div className="flex-1 min-w-[180px]">
-              <p className="text-base font-black text-ink">{title}</p>
-              <p className="text-sm font-semibold text-slate-600 leading-snug">{text}</p>
+              <p className="text-base font-bold text-ink">{title}</p>
+              <p className="text-sm font-semibold text-gris leading-snug">{text}</p>
             </div>
-            <span className={`text-xs font-black bg-white rounded-full px-3 py-1 whitespace-nowrap ml-14 sm:ml-0 ${tagText}`}>{tag}</span>
+            <span className={`text-xs font-bold bg-white rounded-full px-3 py-1 whitespace-nowrap ml-14 sm:ml-0 ${tagText}`}>{tag}</span>
           </div>
         ))}
       </div>
@@ -400,15 +386,15 @@ const ClasesTab: React.FC<{ goToHijos: () => void }> = ({ goToHijos }) => (
     </div>
 
     <section className="bg-lavanda rounded-[28px] p-5 sm:p-6 flex flex-col md:flex-row md:items-center gap-4">
-      <span className="w-12 h-12 rounded-2xl bg-mar text-white flex items-center justify-center shrink-0">
+      <span className="w-12 h-12 rounded-[20px] bg-mar text-white flex items-center justify-center shrink-0">
         <Briefcase className="w-6 h-6" />
       </span>
       <div className="flex-1">
-        <p className="text-base sm:text-lg font-black text-ink">¿Tienes que quedarte en casa con tus hijos?</p>
-        <p className="text-sm font-semibold text-slate-600">Si son menores de 14 años y la escuela cerró por orden del Pikud HaOref, no te pueden despedir.</p>
+        <p className="text-base sm:text-lg font-bold text-ink">¿Tienes que quedarte en casa con tus hijos?</p>
+        <p className="text-sm font-semibold text-gris">Si son menores de 14 años y la escuela cerró por orden del Pikud HaOref, no te pueden despedir.</p>
       </div>
       <button type="button" onClick={goToHijos} className="self-start md:self-center min-h-[44px] px-5 rounded-full bg-ink hover:bg-ink-2 text-white font-bold text-sm inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap">
-        <ArrowRight className="w-4 h-4 text-[#E8A33D]" />Ver Trabajo y sueldo
+        <ArrowRight className="w-4 h-4 text-sabra" />Ver Trabajo y sueldo
       </button>
     </section>
 
@@ -451,64 +437,43 @@ export const WarGuide: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col gap-6 sm:gap-8">
-      <PageHero
-        tone="ink"
-        eyebrow="Guerra y emergencias"
-        title={<>Guerra y<br />emergencias</>}
-        subtitle="Qué hacer en una alarma, tus derechos en el trabajo y qué pasa con las clases."
-      />
-      {/* Accesos rápidos */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3">
-        {QUICK.map(({ icon: QIcon, title, sub, href, cls }) => {
-          const inner = (
-            <>
-              <span className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 ${cls}`}>
-                <QIcon className="w-5 h-5" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-sm sm:text-base font-black text-ink leading-tight">{title}</span>
-                <span className="block text-xs font-bold text-slate-600 leading-tight">{sub}</span>
-              </span>
-            </>
-          );
-          const cardCls = 'bg-white border border-slate-200/80 rounded-2xl p-3 flex items-center gap-2.5 sm:gap-3';
-          return href ? (
-            <a key={title} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className={`${cardCls} hover:border-slate-300 transition-colors`}>
-              {inner}
+    <div className="flex flex-col gap-5 sm:gap-7">
+      <section aria-label="Encabezado" className="rounded-[28px] sm:rounded-[36px] bg-ink text-white p-6 sm:p-12 flex flex-wrap gap-8 items-start">
+        <div className="flex-[999_1_440px] min-w-0">
+          <p className="mb-3 text-sm font-semibold text-[#FF8A93]">Con datos del Pikud HaOref y del Centro de Cartografía de Israel</p>
+          <h1 className="dsp text-[clamp(3rem,7.4vw,7.5rem)]">Guerra y<br />emergencias</h1>
+          <p className="mt-4 text-lg sm:text-xl text-[#C9CCD6] max-w-[44ch]">Qué hacer en una alarma, tus derechos en el trabajo y qué pasa con las clases.</p>
+          <div role="tablist" aria-label="Temas de la guía" className="mt-7 flex flex-wrap gap-2">
+            {TABS.map(({ id, title }) => (
+              <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`min-h-[44px] px-5 rounded-full text-[15px] font-semibold transition ${tab === id ? 'bg-white text-ink' : 'bg-ink-2 text-white hover:bg-[#2A2D36]'}`}>
+                {title}
+              </button>
+            ))}
+          </div>
+        </div>
+        <ul className="flex-[1_1_300px] max-w-[440px] flex flex-col gap-2.5">
+          <li>
+            <a href="tel:104" className="flex items-center justify-between gap-4 rounded-[20px] bg-mada px-5 py-3.5">
+              <span><span className="block font-bold text-lg">Pikud HaOref</span><span className="block text-sm text-white/85">Comando del Frente Interno</span></span>
+              <span className="dsp text-6xl">104</span>
             </a>
-          ) : (
-            <div key={title} className={cardCls}>{inner}</div>
-          );
-        })}
-      </div>
-
-      {/* Pestañas */}
-      <div role="tablist" aria-label="Temas de la guía" className="grid grid-cols-3 gap-2 sm:gap-3">
-        {TABS.map(({ id, icon: TIcon, title, sub }) => {
-          const on = tab === id;
-          return (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={on}
-              onClick={() => setTab(id)}
-              className={`min-w-0 text-left rounded-[28px] border-2 p-2.5 sm:p-4 flex flex-col lg:flex-row items-start lg:items-center gap-2 lg:gap-3.5 transition cursor-pointer ${
-                on ? 'border-mada bg-[#FFE3E5] shadow-[0_0_0_3px_rgba(192,57,43,0.12)]' : 'border-slate-200 bg-white hover:border-slate-300'
-              }`}
-            >
-              <span className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 ${on ? 'bg-mada text-white' : 'bg-[#FFE3E5] text-mada'}`}>
-                <TIcon className="w-5 h-5" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-sm sm:text-lg font-black text-ink leading-tight">{title}</span>
-                <span className="hidden sm:block text-xs sm:text-sm font-semibold text-slate-600 leading-snug">{sub}</span>
-              </span>
-            </button>
-          );
-        })}
-      </div>
+          </li>
+          {QUICK.filter((q) => q.title !== '104').map(({ icon: QIcon, title, sub, href }) => {
+            const inner = (
+              <>
+                <span><span className="block font-bold">{title}</span><span className="block text-sm text-[#C9CCD6]">{sub}</span></span>
+                <QIcon className="w-6 h-6 text-sabra shrink-0" aria-hidden="true" />
+              </>
+            );
+            const cls = 'flex items-center justify-between gap-4 rounded-[18px] bg-ink-2 px-5 py-3.5';
+            return (
+              <li key={title}>
+                {href ? <a href={href} target="_blank" rel="noopener noreferrer" className={`${cls} hover:bg-[#2A2D36]`}>{inner}</a> : <div className={cls}>{inner}</div>}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
       {tab === 'alarma' && <AlarmaTab />}
       {tab === 'trabajo' && <TrabajoTab sit={sit} setSit={setSit} onAsk={handleAskAssistant} />}

@@ -12,7 +12,6 @@ import {
   HeartHandshake,
   ExternalLink
 } from 'lucide-react';
-import { PageHero } from './ui';
 
 interface ProcedureCard {
   id: string;
@@ -154,157 +153,84 @@ export const BureaucracyGuide: React.FC = () => {
     setExpandedCards(prev => ({ ...prev, [id]: !prev[id] }));
   };
 
+  const LOOK: Record<string, { tag: string; sticker: string; card: string; sub: string; row: string; alert: string; btn: string; stickerCls: string; num: string }> = {
+    tofes101: { tag: 'Impuestos', sticker: '101', card: 'bg-mar text-white', sub: 'text-[#DCE3FF]', row: 'bg-white/12 bg-white/10', alert: 'bg-sabra text-ink', btn: 'bg-white text-ink', stickerCls: 'bg-sabra text-ink', num: 'text-white' },
+    ulpan: { tag: 'Hebreo', sticker: 'Voucher', card: 'bg-menta text-ink', sub: 'text-[#245A43]', row: 'bg-white', alert: 'bg-white', btn: 'bg-ink text-white', stickerCls: 'bg-ink text-white', num: 'text-ink' },
+    arnona: { tag: 'Vivienda', sticker: '90%', card: 'bg-sabra text-ink', sub: 'text-ink/75', row: 'bg-white', alert: 'bg-white', btn: 'bg-ink text-white', stickerCls: 'bg-mada text-white', num: 'text-ink' },
+    govisit: { tag: 'Turnos', sticker: 'Oficial', card: 'bg-ink text-white', sub: 'text-[#C9CCD6]', row: 'bg-ink-2', alert: 'bg-sabra text-ink', btn: 'bg-white text-ink', stickerCls: 'bg-menta text-ink', num: 'text-white' },
+  };
+  const ROT = ['-4deg', '3deg', '-3deg', '4deg'];
+
   return (
-    <div className="flex flex-col gap-6 sm:gap-8">
-      <PageHero
-        tone="menta"
-        eyebrow="Trámites"
-        title={<>Trámites<br />y vouchers</>}
-        subtitle="Los papeles que te ahorran plata: impuestos, hebreo, vivienda y turnos."
-      />
-      
-      {/* 1. Chips de Filtro (Todos, Impuestos, Hebreo, Vivienda, Turnos) */}
-      <div className="flex flex-wrap items-center gap-2">
-        {filterTabs.map(tab => {
-          const isActive = activeFilter === tab.id;
+    <div className="flex flex-col gap-5 sm:gap-7">
+      <section aria-label="Encabezado" className="rounded-[28px] sm:rounded-[36px] bg-lavanda p-6 sm:p-12 flex flex-wrap items-end justify-between gap-8">
+        <div className="flex-[999_1_480px] min-w-0">
+          <p className="mb-3 text-sm font-semibold text-mar">Con fuentes de gov.il</p>
+          <h1 className="dsp text-[clamp(3rem,7.4vw,7.5rem)]">Trámites<br />y vouchers</h1>
+          <p className="mt-4 text-lg sm:text-xl max-w-[42ch]">Los papeles que te ahorran plata: impuestos, hebreo, vivienda y turnos.</p>
+        </div>
+        <div className="flex-[1_1_260px] max-w-[320px]">
+          <p className="font-semibold mb-3">Mostrar</p>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar trámites">
+            {filterTabs.map((tab) => (
+              <button key={tab.id} type="button" onClick={() => setActiveFilter(tab.id)} aria-pressed={activeFilter === tab.id} className={`min-h-[44px] px-4 rounded-full text-[15px] font-semibold transition ${activeFilter === tab.id ? 'bg-ink text-white' : 'bg-white hover:bg-[#F4F5F9]'}`}>
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ul className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-7">
+        {filteredProcedures.map((proc, idx) => {
+          const L = LOOK[proc.id];
+          const open = !!expandedCards[proc.id];
           return (
-            <button
-              key={tab.id}
-              onClick={() => setActiveFilter(tab.id)}
-              className={`min-h-[44px] px-4 sm:px-6 py-2.5 rounded-full font-bold text-sm sm:text-[15px] whitespace-nowrap transition-all cursor-pointer ${
-                isActive
-                  ? 'bg-ink text-white'
-                  : 'bg-white hover:bg-slate-50 text-slate-700 border border-black/10'
-              }`}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* 2. Grilla de 2 columnas en notebook (1 en celular) con las 4 tarjetas */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {filteredProcedures.map(card => {
-          const Icon = card.icon;
-          const isExpanded = !!expandedCards[card.id];
-
-          return (
-            <div 
-              key={card.id}
-              className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-7 flex flex-col justify-between transition-shadow hover:"
-            >
-              <div>
-                {/* Encabezado: Ícono púrpura de grupo + Título + Línea gris de cuándo */}
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-mar text-white flex items-center justify-center shrink-0">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-extrabold text-ink leading-snug">
-                      {card.title}
-                    </h3>
-                    <p className="text-[14px] text-slate-600 mt-0.5">
-                      {card.subtitle}
-                    </p>
-                  </div>
+            <li key={proc.id} className={`rounded-[28px] sm:rounded-[36px] p-6 sm:p-9 flex flex-col gap-5 ${L.card}`}>
+              <div className="flex items-start justify-between gap-4">
+                <div className="min-w-0">
+                  <p className={`text-sm font-semibold mb-2 ${L.sub}`}>{L.tag}</p>
+                  <h2 className="dsp text-[clamp(2.4rem,4.6vw,3.8rem)] break-words">{proc.title.split(':')[0]}</h2>
                 </div>
-
-                {/* 3 Pasos Numerados */}
-                <div className="mt-5 space-y-3">
-                  {card.steps.map((step, idx) => (
-                    <div key={idx} className="flex items-center gap-3">
-                      <div className="w-6 h-6 rounded-full bg-mar text-white text-xs font-black flex items-center justify-center shrink-0">
-                        {idx + 1}
-                      </div>
-                      <span className="text-[15px] sm:text-base text-slate-800 font-medium">
-                        {step}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Alerta / Tip Box */}
-                <div className="mt-5">
-                  {card.alertType === 'warning' ? (
-                    <div className="bg-amber-50/90 border border-amber-200/80 rounded-2xl p-3.5 text-amber-900 text-sm font-semibold flex items-center gap-2">
-                      <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
-                      <span>{card.alertText}</span>
-                    </div>
-                  ) : (
-                    <div className="bg-amber-50/90 border border-amber-200/80 rounded-2xl p-3.5 text-amber-900 text-sm font-semibold flex items-center gap-2">
-                      <Lightbulb className="w-4 h-4 text-amber-600 shrink-0" />
-                      <span>{card.alertText}</span>
-                    </div>
-                  )}
-                </div>
-
-                {/* Detalle largo desplegable */}
-                {isExpanded && (
-                  <div className="mt-4 pt-4 border-t border-black/5 text-[14px] sm:text-[15px] text-slate-700 space-y-2.5 bg-slate-50/80 p-4 rounded-2xl">
-                    <p className="leading-relaxed font-medium text-slate-800">
-                      {card.details.explanation}
-                    </p>
-                    <ul className="space-y-1.5 text-slate-600 text-[13.5px]">
-                      {card.details.bulletPoints.map((pt, pIdx) => (
-                        <li key={pIdx} className="leading-relaxed">{pt}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+                <span aria-hidden="true" className={`dsp shrink-0 text-3xl sm:text-4xl px-4 py-2 rounded-[14px] ${L.stickerCls}`} style={{ transform: `rotate(${ROT[idx % 4]})` }}>{L.sticker}</span>
               </div>
-
-              {/* Pie de tarjeta: SourceBadge o Tip comunitario + Botón "Ver detalle" */}
-              <div className="mt-5 pt-4 border-t border-black/5 flex items-center justify-between text-[13px] text-slate-600 font-medium flex-wrap gap-2">
-                <div className="flex items-center gap-1.5">
-                  {card.sourceType === 'official' ? (
-                    <ShieldCheck className="w-4 h-4 text-[#2A7050] shrink-0" />
-                  ) : (
-                    <Lightbulb className="w-4 h-4 text-amber-600 shrink-0" />
-                  )}
-                  <span>{card.sourceText}</span>
+              <p className="font-bold">{proc.title.includes(':') ? `${proc.title.split(':')[1].trim().replace(/^./, (c) => c.toUpperCase())}. ` : ''}{proc.subtitle}.</p>
+              <ol className="flex flex-col gap-2">
+                {proc.steps.map((st, i) => (
+                  <li key={st} className={`rounded-[16px] px-4 py-3 flex items-start gap-3.5 text-[15px] ${L.row}`}>
+                    <span className={`dsp text-2xl leading-none w-4 shrink-0 ${L.num}`}>{i + 1}</span>{st}
+                  </li>
+                ))}
+              </ol>
+              <p className={`rounded-[16px] px-4 py-3 font-semibold text-[15px] ${L.alert}`}>{proc.alertText}</p>
+              {open && (
+                <div className={`rounded-[18px] p-5 text-[15px] leading-relaxed ${L.row}`}>
+                  <p>{proc.details.explanation}</p>
+                  <ul className="mt-3 flex flex-col gap-1.5 list-disc pl-5">
+                    {proc.details.bulletPoints.map((b) => <li key={b}>{b.replace(/^•\s*/, '')}</li>)}
+                  </ul>
                 </div>
-
-                <button
-                  onClick={() => toggleDetails(card.id)}
-                  className="min-h-[44px] text-mar font-bold hover:underline flex items-center gap-1 focus:outline-none cursor-pointer"
-                >
-                  <span>{isExpanded ? 'Menos detalle' : 'Ver detalle'}</span>
-                  {isExpanded ? (
-                    <ChevronUp className="w-4 h-4" />
-                  ) : (
-                    <ChevronDown className="w-4 h-4" />
-                  )}
+              )}
+              <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-1">
+                <p className={`text-sm max-w-[40ch] ${L.sub}`}>{proc.sourceText.replace(/^Fuente:\s*/, '')}</p>
+                <button type="button" onClick={() => toggleDetails(proc.id)} aria-expanded={open} className={`min-h-[48px] px-5 rounded-full font-bold ${L.btn}`}>
+                  {open ? 'Ocultar el detalle' : 'Ver el detalle'}
                 </button>
               </div>
-
-            </div>
+            </li>
           );
         })}
-      </div>
+      </ul>
 
-      {/* 3. Franja verde al pie: "¿Quieres que alguien te acompañe? OLEI tiene voluntarios que hablan español." */}
-      <div className="bg-[#E7F6EE] border border-[#2A7050]/20 rounded-[28px] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#2A7050]/15 text-[#2A7050] flex items-center justify-center shrink-0">
-            <HeartHandshake className="w-6 h-6" />
-          </div>
-          <p className="text-[15px] sm:text-base font-semibold text-ink leading-snug">
-            ¿Quieres que alguien te acompañe? OLEI tiene voluntarios que hablan español.
-          </p>
+      <section className="rounded-[28px] sm:rounded-[36px] bg-sabra p-6 sm:p-9 flex flex-wrap items-center justify-between gap-5">
+        <div>
+          <h2 className="dsp text-[clamp(2.2rem,4.5vw,3.6rem)]">¿Prefieres ir acompañado?</h2>
+          <p className="mt-1">OLEI tiene voluntarios que hablan español.</p>
         </div>
-
-        <a
-          href="https://olei.org.il"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="min-h-[44px] px-6 py-2.5 bg-[#2A7050] hover:bg-[#235e43] text-white font-bold rounded-full whitespace-nowrap transition flex items-center justify-center gap-2 text-sm sm:text-[15px] shrink-0"
-        >
-          <span>Contactar OLEI</span>
-          <ExternalLink className="w-4 h-4" />
+        <a href="https://olei.org.il" target="_blank" rel="noopener noreferrer" className="min-h-[52px] px-6 rounded-full bg-ink text-white font-bold inline-flex items-center gap-2">
+          Contactar a OLEI<ExternalLink className="w-4 h-4" aria-hidden="true" />
         </a>
-      </div>
-
+      </section>
     </div>
   );
 };

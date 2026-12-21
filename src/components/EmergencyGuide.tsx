@@ -23,7 +23,6 @@ import {
   ArrowDown
 } from 'lucide-react';
 import { SourceBadge } from './SourceBadge';
-import { PageHero } from './ui';
 
 // Fuentes: Ministerio de Salud — "Exención de pago en la guardia" (gov.il/he/service/emergency-room-payment),
 // circular 21/2016, centro de información en emergencias (teléfonos 24/7 de las Kupot) y "Kol HaBriut" (call.gov.il).
@@ -151,183 +150,116 @@ export const EmergencyGuide: React.FC = () => {
     setTimeout(() => setCopiedText(false), 2200);
   };
 
+  const DOT = ['bg-[#FF6B76]', 'bg-[#5FD69A]', 'bg-sabra', 'bg-[#BCC8F5]'];
+  const c = CASES[selectedCase];
+
   return (
-    <div className="flex flex-col gap-6 sm:gap-8">
-      <PageHero
-        tone="mada"
-        eyebrow="Salud"
-        title={<>Guardia<br />y Miún</>}
-        subtitle="A dónde ir según la urgencia, sin pagar de más."
-      />
-
-      {/* 1. Teléfonos: MADA + las 4 Kupot */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
-        <div className="col-span-2 lg:col-span-1 bg-mada text-white rounded-2xl p-4 flex lg:flex-col items-center lg:items-stretch justify-between gap-3">
-          <div>
-            <p className="text-[13px] font-semibold text-white/90">Ambulancia MADA</p>
-            <p className="text-4xl font-extrabold tracking-tight leading-none mt-1">101</p>
-          </div>
-          <a
-            href="tel:101"
-            className="min-h-[44px] px-5 bg-white text-mada font-bold rounded-full flex items-center justify-center gap-2 hover:bg-slate-50 transition text-[15px]"
-          >
-            <Phone className="w-4 h-4 fill-current" />
-            Llamar
-          </a>
+    <div className="flex flex-col gap-5 sm:gap-7">
+      {/* Portada roja con los teléfonos a mano */}
+      <section aria-label="Encabezado" className="rounded-[28px] sm:rounded-[36px] bg-mada text-white p-6 sm:p-12 flex flex-wrap gap-8 items-start">
+        <div className="flex-[999_1_420px] min-w-0">
+          <p className="mb-3 text-sm font-semibold text-white/85">Salud</p>
+          <h1 className="dsp text-[clamp(3rem,7.4vw,7.5rem)]">Guardia<br />y Miún</h1>
+          <p className="mt-4 text-lg sm:text-xl max-w-[34ch]">A dónde ir según la urgencia, sin pagar de más.</p>
         </div>
-        {KUPOT.map(({ name, phone, color }) => (
-          <div key={name} className="bg-white border border-black/10 rounded-2xl p-4 flex flex-col justify-between gap-3">
-            <div>
-              <p className="text-[13px] font-semibold text-slate-600">{name} · 24/7</p>
-              <p className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 leading-none mt-1">{phone}</p>
-            </div>
-            <a
-              href={`tel:${phone}`}
-              className={`min-h-[44px] w-full text-white font-bold rounded-xl flex items-center justify-center gap-2 transition text-[15px] ${color}`}
-            >
-              <Phone className="w-4 h-4 fill-current" />
-              Llamar
+        <ul className="flex-[1_1_320px] max-w-[460px] flex flex-col gap-2.5">
+          <li>
+            <a href="tel:101" className="flex items-center justify-between gap-4 rounded-[20px] bg-white text-ink px-5 py-3.5">
+              <span><span className="block font-bold text-lg">Ambulancia de MADA</span><span className="block text-sm text-gris">Si hay riesgo de vida</span></span>
+              <span className="dsp text-6xl text-mada">101</span>
             </a>
-          </div>
-        ))}
-      </div>
+          </li>
+          {KUPOT.map(({ name, phone }) => (
+            <li key={name}>
+              <a href={`tel:${phone}`} className="flex items-center justify-between gap-4 rounded-[18px] bg-white/15 hover:bg-white/25 px-5 py-3">
+                <span><span className="block font-bold">{name}</span><span className="block text-sm text-white/80">Línea 24/7</span></span>
+                <span className="dsp text-4xl">{phone}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      {/* 2. ¿A dónde voy? — camino paso a paso */}
-      <div className="bg-[#F4F5F9] rounded-[28px] p-5 sm:p-8">
-        <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] text-ink">¿A dónde voy?</h2>
-        <p className="text-[15px] sm:text-base text-slate-600 mt-0.5">Sigue los pasos en orden para no pagar de más.</p>
-
-        <ol className="mt-6 space-y-2">
-          {PATH.map(({ n, q, icon: PIcon, title, text, tag, tone, dot }, i) => (
-            <li key={n}>
-              <div className="grid grid-cols-1 md:grid-cols-[minmax(0,15rem)_auto_minmax(0,1fr)] gap-2 md:gap-4 items-stretch">
-                {/* Pregunta */}
-                <div className="flex items-center gap-3">
-                  <span className={`w-9 h-9 rounded-full text-white font-black flex items-center justify-center shrink-0 ${dot}`}>{n}</span>
-                  <p className="font-extrabold text-ink text-[15px] sm:text-base leading-snug">{q}</p>
-                </div>
-                <div className="hidden md:flex items-center text-slate-500 font-black text-sm">
-                  Sí <ChevronRight className="w-4 h-4" />
-                </div>
-                {/* Respuesta */}
-                <div className={`ml-12 md:ml-0 border-l-4 rounded-2xl px-4 py-3 flex items-start gap-3 ${tone}`}>
-                  <PIcon className="w-5 h-5 text-ink shrink-0 mt-0.5" />
-                  <div className="flex-1 min-w-0">
-                    <p className="font-extrabold text-ink text-[15px] leading-snug">{title}</p>
-                    <p className="text-sm text-slate-600 leading-snug">{text}</p>
-                  </div>
-                  <span className="hidden sm:inline-block text-xs font-black bg-white text-ink rounded-full px-3 py-1 whitespace-nowrap self-center">{tag}</span>
-                </div>
+      {/* ¿A dónde voy? */}
+      <section aria-labelledby="donde" className="rounded-[28px] sm:rounded-[36px] bg-ink text-white p-6 sm:p-12">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 mb-8">
+          <h2 id="donde" className="dsp text-[clamp(2.6rem,6vw,5.75rem)]">¿A dónde voy?</h2>
+          <p className="max-w-[40ch] text-[#C9CCD6]">Responde en orden. En la primera pregunta que digas "sí", ese es tu lugar.</p>
+        </div>
+        <ol className="flex flex-col gap-3">
+          {PATH.map((step, i) => (
+            <li key={step.n} className="rounded-[22px] bg-ink-2 p-4 sm:p-5 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <div className="flex items-center gap-4 flex-[1_1_260px] min-w-0">
+                <span aria-hidden="true" className={`dsp shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-2xl text-ink ${DOT[i]}`}>{step.n}</span>
+                <p className="text-lg sm:text-xl font-bold">{step.q}</p>
               </div>
-              {i < PATH.length - 1 && (
-                <div className="flex items-center gap-2 pl-[11px] my-1 text-xs font-extrabold text-slate-500">
-                  <ArrowDown className="w-4 h-4" /> No
+              <div className="flex-[1_1_380px] min-w-0 rounded-[18px] bg-white text-ink p-4 flex items-start gap-3">
+                <span aria-hidden="true" className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${DOT[i]}`}>Sí</span>
+                <div className="flex-1 min-w-0">
+                  <p className="font-bold leading-snug">{step.title}</p>
+                  <p className="text-[15px] text-gris leading-snug mt-0.5">{step.text}</p>
                 </div>
-              )}
+                <span className="hidden sm:inline-block shrink-0 self-center text-[13px] font-semibold px-3 py-1 rounded-full bg-niebla">{step.tag}</span>
+              </div>
             </li>
           ))}
         </ol>
+      </section>
 
-        <div className="mt-5 rounded-2xl bg-[#FFE3E5] text-[#8E2318] px-4 py-3 flex items-start gap-2.5 text-sm sm:text-[15px] font-bold">
-          <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
-          <span>Si vas al Miún sin derivación, pagas la tarifa del Ministerio de Salud: más de 1.100 ₪. Salvo en los casos de abajo.</span>
-        </div>
+      {/* Lo que cuesta y cuándo no pagas */}
+      <div className="flex flex-wrap gap-5 sm:gap-7">
+        <section className="flex-[1_1_300px] rounded-[28px] sm:rounded-[36px] bg-sabra p-6 sm:p-9 flex flex-col justify-between gap-6">
+          <p className="font-bold">Si vas al Miún sin derivación</p>
+          <p className="dsp text-[clamp(4rem,9vw,6.5rem)]">+1.100 <span className="sh">₪</span></p>
+          <p className="text-[15px]">Es la tarifa del Ministerio de Salud. Entre la 1 y las 6 de la mañana pagas solo la tarifa de ingreso (agrat miún), si la visita se justificaba.</p>
+        </section>
+        <section aria-labelledby="nopagas" className="flex-[2_1_480px] rounded-[28px] sm:rounded-[36px] bg-menta p-6 sm:p-9">
+          <h2 id="nopagas" className="dsp text-[clamp(2.4rem,5vw,4.5rem)] mb-6">No pagas el Miún si…</h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {FREE_CASES.map(({ text }) => (
+              <li key={text} className="rounded-[16px] bg-white px-4 py-3 flex items-start gap-3 text-[15px] leading-snug">
+                <CheckCircle2 className="w-5 h-5 mt-0.5 shrink-0 text-verde" aria-hidden="true" />
+                <span>{text}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
 
-      {/* 3. Cuándo no pagas el Miún */}
-      <div className="bg-[#F4F5F9] rounded-[28px] p-5 sm:p-8">
-        <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] text-ink">No pagas el Miún si…</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-5">
-          {FREE_CASES.map(({ icon: FIcon, text }) => (
-            <div key={text} className="flex items-center gap-3 border border-slate-200 rounded-2xl p-3">
-              <span className="w-10 h-10 rounded-xl bg-menta text-[#2A7050] flex items-center justify-center shrink-0">
-                <FIcon className="w-5 h-5" />
-              </span>
-              <span className="text-sm font-bold text-ink leading-snug">{text}</span>
-            </div>
-          ))}
-        </div>
-        <div className="mt-4 rounded-2xl bg-[#E6EEF5] text-ink px-4 py-3 flex items-start gap-2.5 text-sm font-semibold">
-          <Moon className="w-5 h-5 text-mar shrink-0 mt-0.5" />
-          <span>Entre la 1 y las 6 de la mañana pagas solo la tarifa de ingreso (agrat miún), si la visita se justificaba.</span>
-        </div>
-        <div className="mt-5 pt-4 border-t border-black/10">
-          <SourceBadge organismo="Ministerio de Salud" sitio="gov.il" fecha="revisado nov 2026" />
-        </div>
-      </div>
-
-      {/* 4. Frase en hebreo + casos */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <h3 className="text-lg sm:text-xl font-extrabold text-ink">Frase para pedir la derivación</h3>
-            <p className="text-[15px] text-slate-600 mt-1">Muéstrasela al médico o cópiala en WhatsApp.</p>
-            <div className="mt-5 bg-[#FFF3D1] border border-sabra/30 rounded-2xl p-5 text-right font-hebrew text-lg sm:text-xl font-bold text-ink leading-relaxed" lang="he" dir="rtl">
-              {hebrewPhraseForHafnia}
-            </div>
-            <p className="text-sm text-slate-600 italic mt-3 leading-relaxed">
-              "Necesito una derivación a la guardia para que la Kupá cubra la visita al hospital."
-            </p>
+      {/* Frase y casos */}
+      <div className="flex flex-wrap gap-5 sm:gap-7">
+        <section aria-labelledby="frase" className="flex-[1_1_340px] rounded-[28px] sm:rounded-[36px] bg-lavanda p-6 sm:p-9">
+          <h2 id="frase" className="dsp text-[clamp(2.4rem,5vw,4rem)]">La frase para pedir la derivación</h2>
+          <p className="mt-2 mb-5">Muéstrasela al médico o mándala por WhatsApp.</p>
+          <div className="bubble p-5">
+            <p dir="rtl" lang="he" className="text-xl sm:text-2xl font-semibold leading-snug">{hebrewPhraseForHafnia}</p>
+            <p className="mt-3 text-[15px] text-gris">"Necesito una derivación a la guardia para que la Kupá cubra la visita al hospital."</p>
           </div>
-          <button
-            onClick={handleCopy}
-            className="mt-6 w-full min-h-[44px] bg-ink hover:bg-ink-2 text-white font-bold rounded-full flex items-center justify-center gap-2 transition text-[15px] cursor-pointer"
-          >
-            {copiedText ? (
-              <>
-                <Check className="w-4 h-4 text-emerald-400" />
-                <span>¡Copiado!</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-4 h-4" />
-                <span>Copiar en hebreo</span>
-              </>
-            )}
+          <button type="button" onClick={handleCopy} className="mt-5 min-h-[48px] px-6 inline-flex items-center gap-2 rounded-full bg-ink text-white font-bold">
+            {copiedText ? <Check className="w-4 h-4" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
+            {copiedText ? 'Copiado' : 'Copiar en hebreo'}
           </button>
-        </div>
-
-        <div className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-7">
-          <h3 className="text-lg sm:text-xl font-extrabold text-ink">¿Cuál es tu caso?</h3>
-          <p className="text-[15px] text-slate-600 mt-1">Toca tu situación para ver qué hacer.</p>
-          <div className="mt-4 space-y-2.5">
-            {Object.entries(CASES).map(([key, item]) => {
-              const isOpen = selectedCase === key;
-              return (
-                <div key={key} className="border border-black/10 rounded-2xl overflow-hidden">
-                  <button
-                    onClick={() => setSelectedCase(isOpen ? '' : key)}
-                    aria-expanded={isOpen}
-                    className={`w-full min-h-[44px] px-4 py-3 text-left font-bold text-[14px] sm:text-[15px] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
-                      isOpen ? 'bg-ink text-white' : 'bg-white hover:bg-slate-50 text-slate-800'
-                    }`}
-                  >
-                    <span>{item.title}</span>
-                    {isOpen ? <ChevronDown className="w-4 h-4 shrink-0" /> : <ChevronRight className="w-4 h-4 shrink-0 text-slate-500" />}
-                  </button>
-                  {isOpen && (
-                    <div className="p-4 bg-slate-50/70 border-t border-black/5 space-y-3 text-[14px] leading-relaxed">
-                      <p className="font-extrabold text-ink text-[15px]">{item.verdict}</p>
-                      <ol className="space-y-1.5 text-slate-700 text-[13.5px]">
-                        {item.route.map((step, idx) => (
-                          <li key={idx} className="flex items-start gap-2">
-                            <CheckCircle2 className="w-4 h-4 text-[#2A7050] shrink-0 mt-0.5" />
-                            <span>{step}</span>
-                          </li>
-                        ))}
-                      </ol>
-                      <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-[13px] font-medium flex items-start gap-2">
-                        <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-                        <span>{item.warning}</span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+        </section>
+        <section aria-labelledby="caso" className="flex-[1_1_400px] rounded-[28px] sm:rounded-[36px] bg-niebla p-6 sm:p-9">
+          <h2 id="caso" className="dsp text-[clamp(2.4rem,5vw,4rem)] mb-5">¿Cuál es tu caso?</h2>
+          <div className="flex flex-wrap gap-2 mb-5" role="group" aria-label="Elige tu caso">
+            {Object.entries(CASES).map(([id, cs]) => (
+              <button key={id} type="button" onClick={() => setSelectedCase(id)} aria-pressed={selectedCase === id} className={`min-h-[44px] px-4 rounded-full text-[15px] font-semibold text-left ${selectedCase === id ? 'bg-ink text-white' : 'bg-white hover:bg-[#E2E5EE]'}`}>
+                {cs.title}
+              </button>
+            ))}
           </div>
-        </div>
+          <div className="rounded-[22px] bg-white p-5 sm:p-6" aria-live="polite">
+            <p className="dsp text-[2rem] sm:text-[2.4rem] text-mada">{c.verdict}</p>
+            <ol className="mt-3 flex flex-col gap-2 list-decimal pl-5 text-[15px]">
+              {c.route.map((r) => <li key={r}>{r}</li>)}
+            </ol>
+            <p className="mt-4 rounded-[14px] bg-[#FFF3D1] px-4 py-3 text-[15px] flex gap-2.5"><AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />{c.warning}</p>
+          </div>
+        </section>
       </div>
+
+      <SourceBadge organismo="Ministerio de Salud" sitio="gov.il" fecha="revisado nov 2026" />
     </div>
   );
 };

@@ -13,7 +13,6 @@ import {
   ArrowRight,
   Building2
 } from 'lucide-react';
-import { PageHero } from './ui';
 
 // Tramos mensuales de impuesto a las ganancias 2026 (Autoridad Tributaria, lehavot ezer 2026)
 const BRACKETS_2026: [number, number][] = [
@@ -83,180 +82,80 @@ export const CrisisCivilGuide: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
+  const fmtN = (n: number) => n.toLocaleString('es-AR');
+  const stage = aliyahMonth <= 6 ? 0 : aliyahMonth <= 30 ? 1 : 2;
+
   return (
-    <div className="flex flex-col gap-6 sm:gap-8">
-      <PageHero
-        tone="sabra"
-        eyebrow="Trámites"
-        title={<>Tu plata<br />como oleh</>}
-        subtitle="Sal Klitá, ayuda de alquiler y qué hacer si tienes dos trabajos."
-      />
-      
-      {/* Chips superiores que llevan a cada tarjeta */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
-        <button
-          onClick={() => scrollToCard('salklita')}
-          className={`min-h-[44px] px-6 py-2.5 rounded-full font-bold text-sm sm:text-[15px] whitespace-nowrap transition-all cursor-pointer ${
-            activeChip === 'salklita'
-              ? 'bg-ink text-white'
-              : 'bg-white hover:bg-slate-50 text-slate-700 border border-black/10'
-          }`}
-        >
-          Sal Klitá y alquiler
-        </button>
+    <div className="flex flex-col gap-5 sm:gap-7">
+      <section aria-label="Encabezado" className="rounded-[28px] sm:rounded-[36px] bg-menta p-6 sm:p-12 flex flex-wrap items-end justify-between gap-8">
+        <div className="flex-[999_1_480px] min-w-0">
+          <p className="mb-3 text-sm font-semibold text-[#136B45]">Con datos del Ministerio de Aliá y la Autoridad Tributaria</p>
+          <h1 className="dsp text-[clamp(3rem,7.4vw,7.5rem)]">Tu plata<br />como oleh</h1>
+          <p className="mt-4 text-lg sm:text-xl max-w-[42ch]">Sal Klitá, ayuda de alquiler y qué hacer si tienes dos trabajos.</p>
+        </div>
+        <div className="flex flex-wrap gap-2 max-w-[320px]" role="group" aria-label="Ir a">
+          {([['salklita', 'Sal Klitá y alquiler'], ['teummas', 'Dos trabajos'], ['pikud', 'Pikud HaOref']] as const).map(([id, label]) => (
+            <button key={id} type="button" onClick={() => scrollToCard(id)} className={`min-h-[44px] px-4 rounded-full text-[15px] font-semibold ${activeChip === id ? 'bg-ink text-white' : 'bg-white hover:bg-[#F4F5F9]'}`}>{label}</button>
+          ))}
+        </div>
+      </section>
 
-        <button
-          onClick={() => scrollToCard('teummas')}
-          className={`min-h-[44px] px-6 py-2.5 rounded-full font-bold text-sm sm:text-[15px] whitespace-nowrap transition-all cursor-pointer ${
-            activeChip === 'teummas'
-              ? 'bg-ink text-white'
-              : 'bg-white hover:bg-slate-50 text-slate-700 border border-black/10'
-          }`}
-        >
-          Dos trabajos
-        </button>
-
-        <button
-          onClick={() => scrollToCard('pikud')}
-          className={`min-h-[44px] px-6 py-2.5 rounded-full font-bold text-sm sm:text-[15px] whitespace-nowrap transition-all cursor-pointer ${
-            activeChip === 'pikud'
-              ? 'bg-ink text-white'
-              : 'bg-white hover:bg-slate-50 text-slate-700 border border-black/10'
-          }`}
-        >
-          Pikud HaOref
-        </button>
-      </div>
-
-      {/* 1. Tarjeta: "¿Qué cobras según tu mes de Aliá?" */}
-      <div id="salklita" className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-8 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
-          <div>
-            <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] text-ink">
-              ¿Qué cobras según tu mes de Aliá?
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 mt-0.5">
-              Los depósitos del Ministerio, mes por mes.
-            </p>
-          </div>
-
-          {/* Campo: Llevo en Israel [N] meses */}
-          <div className="w-full md:w-56 shrink-0">
-            <span className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
-              Llevo en Israel
-            </span>
-            <div className="bg-white border border-black/10 rounded-2xl px-4 py-2 flex items-center justify-between min-h-[50px]">
-              <input
-                type="number"
-                min={1}
-                max={72}
-                value={aliyahMonth}
-                onChange={(e) => setAliyahMonth(Math.max(1, Number(e.target.value) || 1))}
-                aria-label="Meses en Israel"
-                className="w-20 h-10 text-2xl font-black text-ink bg-transparent focus:outline-none"
-              />
-              <span className="text-sm font-semibold text-slate-600">meses</span>
+      {/* Sal Klitá y alquiler */}
+      <section id="salklita" aria-labelledby="mes" className="scroll-mt-24 rounded-[28px] sm:rounded-[36px] bg-niebla p-6 sm:p-9 flex flex-col gap-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+          <h2 id="mes" className="dsp text-[clamp(2.4rem,5vw,4.5rem)]">¿Qué cobras este mes?</h2>
+          <div className="flex items-center gap-3">
+            <label htmlFor="mes-input" className="font-semibold">Llevo en Israel</label>
+            <div className="flex items-center gap-2 rounded-full bg-white pl-4 pr-1.5 py-1.5">
+              <input id="mes-input" type="number" min={1} max={72} value={aliyahMonth} onChange={(e) => setAliyahMonth(Math.max(1, Number(e.target.value) || 1))} className="dsp w-14 text-3xl bg-transparent focus:outline-none" />
+              <span className="text-[15px]">meses</span>
+              <button type="button" aria-label="Un mes menos" onClick={() => setAliyahMonth(Math.max(1, aliyahMonth - 1))} className="w-10 h-10 rounded-full bg-niebla font-bold text-lg">−</button>
+              <button type="button" aria-label="Un mes más" onClick={() => setAliyahMonth(Math.min(72, aliyahMonth + 1))} className="w-10 h-10 rounded-full bg-ink text-white font-bold text-lg">+</button>
             </div>
           </div>
         </div>
 
-        {/* Barra de tiempo de 3 tramos (Notebook) */}
-        <div className="hidden md:block pt-6 pb-2">
-          {/* Marcador "Tú: mes N" */}
-          <div className="relative w-full h-8 mb-1">
-            <div 
-              className="absolute -translate-x-1/2 flex flex-col items-center transition-all duration-300"
-              style={{ left: `${calculateMarkerLeft()}%` }}
-            >
-              <div className="bg-ink text-white text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap">
-                Tú: mes {aliyahMonth}
-              </div>
-              <div className="w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-t-[5px] border-t-[#0E2559]" />
+        <div className="hidden md:block">
+          <div className="relative h-10">
+            <div className="absolute -translate-x-1/2 flex flex-col items-center transition-all duration-300" style={{ left: `${calculateMarkerLeft()}%` }}>
+              <span className="bg-ink text-white text-sm font-bold px-3 py-1 rounded-full whitespace-nowrap">Tú: mes {aliyahMonth}</span>
+              <span className="w-1 h-6 bg-ink" />
             </div>
           </div>
-
-          {/* Barra continua con 3 segmentos */}
-          <div className="w-full flex rounded-2xl overflow-hidden h-16">
-            {/* Tramo 1 */}
-            <div className="w-[28%] bg-mar text-white px-4 py-2.5 flex flex-col justify-center">
-              <span className="font-extrabold text-sm sm:text-base leading-tight">Sal Klitá</span>
-              <span className="text-xs text-white/90">7 pagos en 6 meses</span>
-            </div>
-
-            {/* Tramo 2 */}
-            <div className="w-[58%] bg-mar/20 text-ink px-4 py-2.5 flex flex-col justify-center border-l border-white/20">
-              <span className="font-extrabold text-sm sm:text-base leading-tight">Ayuda de alquiler</span>
-              <span className="text-xs text-slate-700">
-                Meses 7–30 · automática
-              </span>
-            </div>
-
-            {/* Tramo 3 */}
-            <div className="w-[14%] bg-amber-100/60 text-slate-700 px-3 py-2.5 flex flex-col justify-center border-l border-black/5">
-              <span className="font-bold text-sm leading-tight">Fin</span>
-              <span className="text-xs text-slate-600">
-                Mes 31+
-              </span>
-            </div>
+          <div className="flex rounded-[18px] overflow-hidden h-20">
+            <div className="w-[28%] bg-mar text-white px-4 flex flex-col justify-center"><span className="font-bold">Sal Klitá</span><span className="text-sm text-[#DCE3FF]">7 pagos en 6 meses</span></div>
+            <div className="w-[58%] bg-sabra px-4 flex flex-col justify-center"><span className="font-bold">Ayuda de alquiler</span><span className="text-sm">Meses 7 a 30. Llega sola a tu cuenta.</span></div>
+            <div className="w-[14%] bg-[#D9DCE3] px-4 flex flex-col justify-center"><span className="font-bold">Fin</span><span className="text-sm">Desde el mes 31</span></div>
           </div>
-
-          {/* Escala numérica inferior */}
-          <div className="flex justify-between text-xs text-slate-600 font-semibold px-2 mt-2">
-            <span>Mes 1</span>
-            <span>Mes 7</span>
-            <span>Mes 31</span>
-          </div>
+          <div className="flex text-sm text-gris mt-2"><span className="w-[28%]">Mes 1</span><span className="w-[58%]">Mes 7</span><span>Mes 31</span></div>
         </div>
+        <ol className="md:hidden flex flex-col gap-2">
+          {[['Sal Klitá', '7 pagos en 6 meses', 'bg-mar text-white'], ['Ayuda de alquiler', 'Meses 7 a 30. Llega sola a tu cuenta.', 'bg-sabra'], ['Fin', 'Desde el mes 31', 'bg-[#D9DCE3]']].map(([t, d, c], i) => (
+            <li key={t} className={`rounded-[18px] p-4 flex items-center justify-between gap-3 ${c}`}>
+              <span><span className="block font-bold">{t}</span><span className="block text-sm opacity-90">{d}</span></span>
+              {stage === i && <span className="shrink-0 bg-ink text-white text-sm font-bold px-3 py-1 rounded-full">Tú: mes {aliyahMonth}</span>}
+            </li>
+          ))}
+        </ol>
 
-        {/* Barra de tiempo de 3 tramos (Celular - Vertical) */}
-        <div className="block md:hidden rounded-2xl overflow-hidden divide-y divide-black/5">
-          <div className="bg-mar text-white p-4">
-            <span className="font-extrabold text-base block leading-tight">Sal Klitá</span>
-            <span className="text-xs text-white/90">7 pagos en 6 meses</span>
-          </div>
-
-          <div className="bg-mar/20 text-ink p-4">
-            <span className="font-extrabold text-base block leading-tight">Ayuda de alquiler</span>
-            <span className="text-xs text-slate-700">
-              Meses 7–30 · automática
-            </span>
-          </div>
-
-          <div className="bg-amber-100/60 text-slate-700 p-4">
-            <span className="font-bold text-base block leading-tight">Fin</span>
-            <span className="text-xs text-slate-600">
-              Mes 31+
-            </span>
-          </div>
-        </div>
-
-        {/* Mensaje verde según el caso */}
-        <div className="bg-[#E7F6EE] border border-[#2A7050]/20 rounded-2xl p-4 flex items-center gap-3 text-ink text-sm sm:text-[15px] font-semibold">
-          <CheckCircle2 className="w-5 h-5 text-[#2A7050] shrink-0" />
-          <p>
+        <div className="flex flex-wrap gap-4">
+          <p aria-live="polite" className="flex-[2_1_360px] rounded-[20px] bg-white p-5 text-lg leading-snug">
             {aliyahMonth <= 6 ? (
-              <>Mes {aliyahMonth}: estás cobrando el <strong>Sal Klitá</strong> (7 pagos en 6 meses: el 1.º en el aeropuerto y 6 mensuales).</>
+              <><strong>Mes {aliyahMonth}:</strong> estás cobrando el Sal Klitá (7 pagos en 6 meses: el 1.º en el aeropuerto y 6 mensuales).</>
             ) : aliyahMonth <= 30 ? (
-              <>Mes {aliyahMonth}: estás cobrando la <strong>ayuda de alquiler</strong>. Termina en el mes 30.</>
+              <><strong>Mes {aliyahMonth}:</strong> estás cobrando la ayuda de alquiler. Termina en el mes 30.</>
             ) : (
-              <>Mes {aliyahMonth}: ya pasaste el mes 30. El Sal Klitá y la ayuda de alquiler terminaron.</>
+              <><strong>Mes {aliyahMonth}:</strong> ya pasaste el mes 30. El Sal Klitá y la ayuda de alquiler terminaron.</>
             )}
           </p>
-        </div>
-
-        {/* Centro de absorción */}
-        <div className="bg-lavanda rounded-2xl p-4 flex items-start gap-3 text-sm sm:text-[15px] text-ink font-semibold">
-          <Building2 className="w-5 h-5 text-mar shrink-0 mt-0.5" />
-          <p>
+          <p className="flex-[1_1_260px] rounded-[20px] bg-lavanda p-5 text-[15px] leading-snug">
             ¿Vives en un centro de absorción (merkaz klitá)? Mientras vivas ahí no cobras la ayuda de alquiler. Cuando te mudes, pide el <strong>certificado de salida del centro</strong> (ishur azivat merkaz klitá).
           </p>
         </div>
-
-        {/* Detalle desplegable Card 1 */}
         {isDetailOpen1 && (
-          <div className="mt-4 pt-4 border-t border-black/5 text-sm text-slate-700 space-y-3 bg-slate-50/80 p-5 rounded-2xl leading-relaxed">
-            <p className="font-bold text-ink">Detalle normativo del Sal Klitá y la Ayuda de Alquiler:</p>
-            <ul className="list-disc pl-5 space-y-1.5 text-slate-600 text-xs sm:text-sm">
+          <div className="rounded-[20px] bg-white p-5 text-[15px] leading-relaxed space-y-3">
+            <p className="font-bold">Detalle normativo del Sal Klitá y la Ayuda de Alquiler:</p>
+            <ul className="list-disc pl-5 space-y-1.5 ">
               <li>
                 <strong>Sal Klitá:</strong> Consiste en <strong>7 pagos</strong> (el primero en el aeropuerto Ben Gurion con entrega de efectivo inicial y transferencia bancaria, seguido de 6 pagos mensuales directos en tu cuenta israelí).
               </li>
@@ -271,194 +170,86 @@ export const CrisisCivilGuide: React.FC = () => {
           </div>
         )}
 
-        {/* Pie Card 1 */}
-        <div className="pt-4 border-t border-black/5 flex items-center justify-between text-xs text-slate-600 font-medium flex-wrap gap-2">
-          <div className="flex items-center gap-1.5">
-            <ShieldCheck className="w-4 h-4 text-[#2A7050] shrink-0" />
-            <span>Fuente: Procedimiento 429 · Ministerio de Aliá · Guía para el oleh (gov.il) · respaldo: Kol Zchut</span>
-          </div>
-          <button
-            onClick={() => setIsDetailOpen1(!isDetailOpen1)}
-            className="min-h-[44px] text-mar font-bold hover:underline flex items-center gap-1 cursor-pointer"
-          >
-            <span>{isDetailOpen1 ? 'Menos detalle' : 'Ver detalle'}</span>
-            {isDetailOpen1 ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-          </button>
+        <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-gris">
+          <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-verde shrink-0" aria-hidden="true" />Fuente: Procedimiento 429 · Ministerio de Aliá · Guía para el oleh (gov.il) · respaldo: Kol Zchut</span>
+          <button type="button" onClick={() => setIsDetailOpen1(!isDetailOpen1)} aria-expanded={isDetailOpen1} className="min-h-[44px] px-4 rounded-full bg-white text-ink font-semibold">{isDetailOpen1 ? 'Menos detalle' : 'Ver detalle'}</button>
         </div>
-      </div>
+      </section>
 
-      {/* 2. Tarjeta: "¿Tienes dos trabajos? Haz el Teum Mas" */}
-      <div id="teummas" className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-8 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+      {/* Teum Mas */}
+      <section id="teummas" aria-labelledby="teum" className="scroll-mt-24 rounded-[28px] sm:rounded-[36px] bg-ink text-white p-6 sm:p-9 flex flex-col gap-6">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
           <div>
-            <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] text-ink">
-              ¿Tienes dos trabajos? Haz el Teum Mas
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 mt-0.5">
-              Sin él, el segundo empleador te descuenta el 47%. Pon tus sueldos brutos.
-            </p>
+            <p className="font-semibold text-sabra mb-2">¿Tienes dos trabajos?</p>
+            <h2 id="teum" className="dsp text-[clamp(2.6rem,6vw,5.5rem)]">Haz el Teum Mas</h2>
           </div>
-
-          {/* Campos: sueldo del trabajo principal y del 2º trabajo */}
-          <div className="grid grid-cols-2 gap-3 w-full md:w-[26rem] shrink-0">
+          <p className="max-w-[40ch] text-[#C9CCD6]">Sin él, el segundo empleador te descuenta el 47%. Pon tus sueldos brutos y mira la diferencia.</p>
+        </div>
+        <div className="flex flex-wrap gap-4">
+          <div className="flex-[1_1_260px] flex flex-col gap-3">
             {[
-              { label: 'Sueldo principal', value: mainSalary, set: setMainSalary },
-              { label: '2º sueldo', value: secondarySalary, set: setSecondarySalary },
-            ].map(({ label, value, set }) => (
-              <label key={label} className="block min-w-0">
-                <span className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
-                  {label}
-                </span>
-                <span className="bg-white border border-black/10 rounded-2xl px-3 py-2 flex items-center gap-1.5 min-h-[50px]">
-                  <span className="text-lg font-black text-ink">₪</span>
-                  <input
-                    type="number"
-                    min={0}
-                    step={100}
-                    value={value}
-                    onChange={(e) => set(Math.max(0, Number(e.target.value) || 0))}
-                    className="w-full min-w-0 h-10 text-lg sm:text-xl font-black text-ink bg-transparent focus:outline-none"
-                  />
+              { id: 'sueldo-1', label: 'Sueldo principal (bruto)', value: mainSalary, set: setMainSalary },
+              { id: 'sueldo-2', label: 'Segundo sueldo (bruto)', value: secondarySalary, set: setSecondarySalary },
+            ].map(({ id, label, value, set }) => (
+              <label key={id} htmlFor={id} className="rounded-[18px] bg-ink-2 px-5 py-3.5 block">
+                <span className="block text-sm text-[#C9CCD6]">{label}</span>
+                <span className="flex items-baseline gap-2">
+                  <input id={id} type="number" min={0} step={100} value={value} onChange={(e) => set(Math.max(0, Number(e.target.value) || 0))} className="dsp w-full min-w-0 text-4xl bg-transparent focus:outline-none" />
+                  <span className="text-2xl font-bold">₪</span>
                 </span>
               </label>
             ))}
           </div>
-        </div>
-
-        {/* 2 Barras Horizontales Comparativas */}
-        <div className="space-y-4 pt-1">
-          {/* Barra: Sin Teum Mas (47%) */}
-          <div>
-            <span className="block text-xs font-bold text-slate-700 mb-1">Sin Teum Mas · 47% del 2º sueldo</span>
-            <div className="w-full bg-amber-100/60 rounded-2xl h-12 overflow-hidden flex items-center p-1">
-              <div 
-                className="bg-mada text-white font-extrabold h-full rounded-xl flex items-center justify-center px-2 whitespace-nowrap transition-all duration-300 text-sm sm:text-base"
-                style={{ width: '47%' }}
-              >
-                ₪ {taxWithout.toLocaleString('es-ES')}
-              </div>
+          <div aria-live="polite" className="flex-[2_1_380px] flex flex-col gap-3">
+            <div className="rounded-[18px] border-2 border-[#FF6B76] px-5 py-4 flex items-center justify-between gap-4">
+              <span><span className="block font-bold">Sin Teum Mas</span><span className="block text-sm text-[#C9CCD6]">47% del segundo sueldo</span></span>
+              <span className="dsp shrink-0 whitespace-nowrap text-3xl sm:text-5xl text-[#FF8A93]">{fmtN(taxWithout)} <span className="sh">₪</span></span>
             </div>
-          </div>
-
-          {/* Barra: Con Teum Mas (~14%) */}
-          <div>
-            <span className="block text-xs font-bold text-slate-700 mb-1">Con Teum Mas · ~{withPct}% según tus tramos</span>
-            <div className="w-full bg-amber-100/60 rounded-2xl h-12 overflow-hidden flex items-center p-1">
-              <div 
-                className="bg-[#2A7050] text-white font-extrabold h-full rounded-xl flex items-center justify-center px-2 whitespace-nowrap transition-all duration-300 text-sm sm:text-base"
-                style={{ width: `${Math.max(18, (withPct / 47) * 47)}%` }}
-              >
-                ₪ {taxWith.toLocaleString('es-ES')}
-              </div>
+            <div className="rounded-[18px] border-2 border-[#5FD69A] px-5 py-4 flex items-center justify-between gap-4">
+              <span><span className="block font-bold">Con Teum Mas</span><span className="block text-sm text-[#C9CCD6]">Cerca del {withPct}%, según tus tramos</span></span>
+              <span className="dsp shrink-0 whitespace-nowrap text-3xl sm:text-5xl text-[#5FD69A]">{fmtN(taxWith)} <span className="sh">₪</span></span>
             </div>
+            <p className="rounded-[18px] bg-sabra text-ink px-5 py-4 text-lg font-bold">Te ahorras cerca de {fmtN(taxSaved)} ₪ por mes.</p>
+            <p className="text-sm text-[#C9CCD6]">Estimado con los tramos 2026, sin puntos de crédito.</p>
           </div>
         </div>
-
-        {/* Franja de Ahorro */}
-        <div className="bg-[#E7F6EE] border border-[#2A7050]/20 rounded-2xl p-4 flex items-center gap-2.5 text-ink font-bold text-sm sm:text-base">
-          <Wallet className="w-5 h-5 text-[#2A7050] shrink-0" />
-          <span>Te ahorras ~₪{taxSaved.toLocaleString('es-ES')} por mes.</span>
-          <span className="ml-auto text-xs font-semibold text-slate-600 hidden sm:inline">Estimado con los tramos 2026, sin puntos de crédito</span>
-        </div>
-
-        {/* 3 Pasos */}
-        <div className="space-y-3 pt-2">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3 p-3.5 bg-slate-50/70 border border-black/5 rounded-2xl">
-            <div className="flex items-center gap-3">
-              <div className="w-6 h-6 rounded-full bg-mar text-white text-xs font-black flex items-center justify-center shrink-0">
-                1
-              </div>
-              <span className="text-sm sm:text-[15px] font-bold text-slate-800">
-                Pide a cada empleador su Tik Nikuyim
-              </span>
-            </div>
-            <span className="text-xs text-slate-600 font-medium sm:shrink-0 pl-9 sm:pl-0">
-              Número de deducciones de 9 dígitos
-            </span>
-          </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3 p-3.5 bg-slate-50/70 border border-black/5 rounded-2xl">
-            <div className="flex items-center gap-3">
-              <div className="w-6 h-6 rounded-full bg-mar text-white text-xs font-black flex items-center justify-center shrink-0">
-                2
-              </div>
-              <span className="text-sm sm:text-[15px] font-bold text-slate-800">
-                Haz el Teum Mas en gov.il
-              </span>
-            </div>
-            <span className="text-xs text-slate-600 font-medium sm:shrink-0 pl-9 sm:pl-0">
-              Autoridad Tributaria · gratis
-            </span>
-          </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3 p-3.5 bg-slate-50/70 border border-black/5 rounded-2xl">
-            <div className="flex items-center gap-3">
-              <div className="w-6 h-6 rounded-full bg-mar text-white text-xs font-black flex items-center justify-center shrink-0">
-                3
-              </div>
-              <span className="text-sm sm:text-[15px] font-bold text-slate-800">
-                Entrega el certificado al 2º trabajo
-              </span>
-            </div>
-            <span className="text-xs text-slate-600 font-medium sm:shrink-0 pl-9 sm:pl-0">
-              Vale por un año fiscal
-            </span>
-          </div>
-        </div>
-
-        {/* Detalle desplegable Card 2 */}
+        <ol className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          {[['Pide a cada empleador su Tik Nikuyim', 'Número de deducciones de 9 dígitos'], ['Haz el Teum Mas en gov.il', 'Autoridad Tributaria, gratis'], ['Entrega el certificado al segundo trabajo', 'Vale por un año fiscal']].map(([t, d], i) => (
+            <li key={t} className="rounded-[18px] bg-ink-2 p-5">
+              <span className="dsp block text-4xl text-sabra">{i + 1}</span>
+              <span className="block mt-1 font-bold">{t}</span>
+              <span className="block text-sm text-[#C9CCD6]">{d}</span>
+            </li>
+          ))}
+        </ol>
         {isDetailOpen2 && (
-          <div className="mt-4 pt-4 border-t border-black/5 text-sm text-slate-700 space-y-2 bg-slate-50/80 p-5 rounded-2xl leading-relaxed">
-            <p className="font-bold text-ink">¿Por qué te descuentan el 47% y cómo evitarlo?</p>
-            <p className="text-xs sm:text-sm text-slate-600">
+          <div className="rounded-[20px] bg-ink-2 text-[#C9CCD6] p-5 text-[15px] leading-relaxed space-y-2">
+            <p className="font-bold text-white">¿Por qué te descuentan el 47% y cómo evitarlo?</p>
+            <p className="">
               Si tienes más de un empleador y no haces el Teum Mas, cada uno te descuenta impuesto a la tasa máxima (47%).
             </p>
-            <p className="text-xs sm:text-sm text-slate-600">
+            <p className="">
               El trámite es gratis y se hace online en el área personal de la Autoridad Tributaria. Vale por un año fiscal; muchas veces se renueva solo en enero. Si ya pagaste de más, el descuento extra vuelve en tu próximo sueldo.
             </p>
-            <p className="text-xs sm:text-sm text-slate-600">
+            <p className="">
               El Teum Mas es solo para el impuesto a las ganancias. Para el Bituaj Leumi hay que coordinar aparte.
             </p>
           </div>
         )}
 
-        {/* Pie Card 2 */}
-        <div className="pt-4 border-t border-black/5 flex items-center justify-between text-xs text-slate-600 font-medium flex-wrap gap-2">
-          <div className="flex items-center gap-1.5">
-            <ShieldCheck className="w-4 h-4 text-[#2A7050] shrink-0" />
-            <span>Fuente: Autoridad Tributaria · tramos 2026 (gov.il) · respaldo: Kol Zchut</span>
-          </div>
-          <button
-            onClick={() => setIsDetailOpen2(!isDetailOpen2)}
-            className="min-h-[44px] text-mar font-bold hover:underline flex items-center gap-1 cursor-pointer"
-          >
-            <span>{isDetailOpen2 ? 'Menos detalle' : 'Ver detalle'}</span>
-            {isDetailOpen2 ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-          </button>
+        <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-[#C9CCD6]">
+          <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-[#5FD69A] shrink-0" aria-hidden="true" />Fuente: Autoridad Tributaria · tramos 2026 (gov.il) · respaldo: Kol Zchut</span>
+          <button type="button" onClick={() => setIsDetailOpen2(!isDetailOpen2)} aria-expanded={isDetailOpen2} className="min-h-[44px] px-4 rounded-full bg-white text-ink font-semibold">{isDetailOpen2 ? 'Menos detalle' : 'Ver detalle'}</button>
         </div>
-      </div>
+      </section>
 
-      {/* 3. Tarjeta: Pikud HaOref → sección Guerra y emergencias */}
-      <div id="pikud" className="bg-[#FFE3E5] rounded-[28px] p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-4">
-        <span className="w-12 h-12 rounded-2xl bg-mada text-white flex items-center justify-center shrink-0">
-          <Bell className="w-6 h-6" />
-        </span>
-        <div className="flex-1">
-          <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] text-ink">Pikud HaOref y guerra</h2>
-          <p className="text-sm sm:text-base text-slate-600 mt-0.5">
-            Qué hacer en una alarma, tus derechos en el trabajo y qué pasa con las clases.
-          </p>
+      <section id="pikud" className="scroll-mt-24 rounded-[28px] sm:rounded-[36px] bg-[#FFE3E5] p-6 sm:p-9 flex flex-wrap items-center justify-between gap-5">
+        <div>
+          <h2 className="dsp text-[clamp(2.2rem,4.5vw,3.6rem)]">Pikud HaOref y guerra</h2>
+          <p className="mt-1">Qué hacer en una alarma, tus derechos en el trabajo y qué pasa con las clases.</p>
         </div>
-        <button
-          type="button"
-          onClick={goToWarSection}
-          className="self-start md:self-center min-h-[44px] px-5 rounded-full bg-ink hover:bg-ink-2 text-white font-bold text-sm inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
-        >
-          <ArrowRight className="w-4 h-4 text-[#E8A33D]" />
-          Ver Guerra y emergencias
-        </button>
-      </div>
-
+        <button type="button" onClick={goToWarSection} className="min-h-[52px] px-6 rounded-full bg-ink text-white font-bold inline-flex items-center gap-2"><ArrowRight className="w-4 h-4 text-sabra" aria-hidden="true" />Ver Guerra y emergencias</button>
+      </section>
     </div>
   );
 };

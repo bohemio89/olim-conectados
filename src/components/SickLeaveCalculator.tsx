@@ -5,7 +5,6 @@ import {
   BriefcaseMedical
 } from 'lucide-react';
 import { SourceBadge } from './SourceBadge';
-import { PageHero } from './ui';
 
 export interface SickLeaveCalculatorProps {
   onNavigateToTab?: (tabId: string) => void;
@@ -79,234 +78,74 @@ export const SickLeaveCalculator: React.FC<SickLeaveCalculatorProps> = ({ onNavi
   const potentialFullIncome = absenceDays * baseDaily;
   const lostIncome = potentialFullIncome - totalPayable;
 
+  const fmt = (n: number) => n.toLocaleString('es-AR');
+  const inl = 'no-spin dsp inline-block mx-1 px-1.5 py-0.5 rounded-[12px] bg-white text-mar text-center border-b-4 border-mar focus:outline-none focus:ring-2 focus:ring-mar';
+  const tile = (d: { day: number; percentage: number; isCovered: boolean }) =>
+    !d.isCovered || d.percentage === 0 ? 'bg-[#FFE3E5] text-mada' : d.percentage === 50 ? 'bg-sabra' : 'bg-verde text-white';
+  const fmtDays = (n: number) => n.toLocaleString('es-AR', { maximumFractionDigits: 1 });
+
   return (
-    <div className="flex flex-col gap-6 sm:gap-8">
-      <PageHero
-        tone="lavanda"
-        eyebrow="Calculadora"
-        title={<>Me enfermé.<br />¿Cuánto cobro?</>}
-        subtitle="Pon tu sueldo y tus días de reposo, y te decimos cuánto te paga tu empleador por cada día."
-      />
-      
-      {/* 2 Column Layout (Notebook: side by side, Celular: stacked) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        
-        {/* Columna Izquierda: Tus datos */}
-        <div className="lg:col-span-5 bg-[#F4F5F9] rounded-[28px] p-6 sm:p-7 space-y-5">
-          <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] text-ink">
-            Tus datos
-          </h2>
+    <div className="flex flex-col gap-5 sm:gap-7">
+      <section aria-label="Calculadora" className="rounded-[28px] sm:rounded-[36px] bg-lavanda p-6 sm:p-12">
+        <p className="mb-3 text-sm font-semibold text-mar">Calculadora según la Ley de Pago por Enfermedad (1976)</p>
+        <h1 className="dsp text-[clamp(3rem,7.4vw,7.5rem)]">Me enfermé.<br />¿Cuánto cobro?</h1>
+        <p className="mt-6 text-xl sm:text-3xl leading-[1.9] max-w-[34ch] sm:max-w-[38ch]">
+          {calculationMode === 'monthly' ? (<>
+            Gano<input type="number" inputMode="numeric" aria-label="Sueldo bruto mensual en shekels" value={monthlySalary || ''} onChange={(e) => setMonthlySalary(Math.max(0, Number(e.target.value)))} className={`${inl} w-[3.3em]`} /><span className="sh">₪</span> brutos por mes, trabajo
+            <input type="number" inputMode="numeric" aria-label="Días laborales por mes" value={workingDaysPerMonth || ''} onChange={(e) => setWorkingDaysPerMonth(Math.max(1, Number(e.target.value)))} className={`${inl} w-[1.9em]`} />días al mes,
+          </>) : (<>
+            Cobro<input type="number" inputMode="numeric" aria-label="Jornal diario bruto en shekels" value={dailyRate || ''} onChange={(e) => setDailyRate(Math.max(0, Number(e.target.value)))} className={`${inl} w-[2.6em]`} /><span className="sh">₪</span> brutos por día,
+          </>)}{' '}
+          el médico me dio<input type="number" inputMode="numeric" min={1} max={30} aria-label="Días de reposo (ishur majalá)" value={absenceDays || ''} onChange={(e) => setAbsenceDays(Math.max(1, Math.min(30, Number(e.target.value))))} className={`${inl} w-[1.9em]`} />días de reposo y llevo
+          <input type="number" inputMode="numeric" min={0} max={60} aria-label="Meses trabajando en la empresa" value={monthsWorked || ''} onChange={(e) => setMonthsWorked(Math.max(0, Number(e.target.value)))} className={`${inl} w-[1.9em]`} />meses en la empresa.
+        </p>
+        <button type="button" onClick={() => setCalculationMode(calculationMode === 'monthly' ? 'daily' : 'monthly')} className="mt-4 min-h-[44px] text-[15px] font-semibold underline underline-offset-4">
+          {calculationMode === 'monthly' ? '¿Cobras por día? Pon tu jornal diario' : '¿Cobras por mes? Pon tu sueldo mensual'}
+        </button>
+      </section>
 
-          {/* Selector de tipo de remuneración */}
-          <div className="grid grid-cols-2 gap-2 bg-[#F8F9FB] p-1.5 rounded-2xl">
-            <button
-              type="button"
-              onClick={() => setCalculationMode('monthly')}
-              className={`min-h-[44px] py-2.5 px-3 text-sm font-bold rounded-xl transition ${
-                calculationMode === 'monthly'
-                  ? 'bg-white border-2 border-mar text-ink'
-                  : 'bg-transparent border border-transparent text-neutral-600 hover:text-ink'
-              }`}
-            >
-              Sueldo mensual
-            </button>
-            <button
-              type="button"
-              onClick={() => setCalculationMode('daily')}
-              className={`min-h-[44px] py-2.5 px-3 text-sm font-bold rounded-xl transition ${
-                calculationMode === 'daily'
-                  ? 'bg-white border-2 border-mar text-ink'
-                  : 'bg-transparent border border-transparent text-neutral-600 hover:text-ink'
-              }`}
-            >
-              Jornal diario
-            </button>
-          </div>
-
-          {/* Campos según modo */}
-          {calculationMode === 'monthly' ? (
-            <>
-              <div>
-                <label className="block text-sm font-bold text-ink mb-1.5">
-                  Sueldo bruto mensual
-                </label>
-                <div className="flex items-center bg-white border border-neutral-300 rounded-2xl px-4 py-2.5 focus-within:ring-2 focus-within:ring-mar focus-within:border-mar transition">
-                  <span className="text-xl font-black text-ink mr-2 select-none">₪</span>
-                  <input
-                    type="number"
-                    aria-label="Sueldo bruto mensual"
-                    value={monthlySalary || ''}
-                    onChange={(e) => setMonthlySalary(Math.max(0, Number(e.target.value)))}
-                    className="h-10 w-full font-black text-xl text-ink outline-none bg-transparent"
-                    placeholder="8500"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-bold text-ink mb-1.5">
-                  Días laborales por mes
-                </label>
-                <div className="flex items-center bg-white border border-neutral-300 rounded-2xl px-4 py-2.5 focus-within:ring-2 focus-within:ring-mar focus-within:border-mar transition">
-                  <input
-                    type="number"
-                    aria-label="Días laborales por mes"
-                    value={workingDaysPerMonth || ''}
-                    onChange={(e) => setWorkingDaysPerMonth(Math.max(1, Number(e.target.value)))}
-                    className="h-10 w-full font-black text-xl text-ink outline-none bg-transparent"
-                    placeholder="22"
-                  />
-                </div>
-              </div>
-            </>
-          ) : (
-            <div>
-              <label className="block text-sm font-bold text-ink mb-1.5">
-                Jornal diario bruto
-              </label>
-              <div className="flex items-center bg-white border border-neutral-300 rounded-2xl px-4 py-2.5 focus-within:ring-2 focus-within:ring-mar focus-within:border-mar transition">
-                <span className="text-xl font-black text-ink mr-2 select-none">₪</span>
-                <input
-                  type="number"
-                    aria-label="Jornal diario bruto"
-                  value={dailyRate || ''}
-                  onChange={(e) => setDailyRate(Math.max(0, Number(e.target.value)))}
-                  className="h-10 w-full font-black text-xl text-ink outline-none bg-transparent"
-                  placeholder="386"
-                />
-              </div>
-            </div>
-          )}
-
-          {/* Días de reposo */}
-          <div>
-            <label className="block text-sm font-bold text-ink mb-1.5">
-              Días de reposo (ishur majalá)
-            </label>
-            <div className="flex items-center justify-between bg-white border border-neutral-300 rounded-2xl px-4 py-2.5 focus-within:ring-2 focus-within:ring-mar focus-within:border-mar transition">
-              <input
-                type="number"
-                    aria-label="Días de reposo (ishur majalá)"
-                min="1"
-                max="30"
-                value={absenceDays || ''}
-                onChange={(e) => setAbsenceDays(Math.max(1, Math.min(30, Number(e.target.value))))}
-                className="h-10 w-full font-black text-xl text-ink outline-none bg-transparent"
-                placeholder="5"
-              />
-              <span className="text-neutral-600 font-semibold text-sm ml-2 shrink-0 select-none">
-                días
-              </span>
-            </div>
-          </div>
-
-          {/* Meses trabajando */}
-          <div>
-            <label className="block text-sm font-bold text-ink mb-1.5">
-              Meses trabajando en la empresa
-            </label>
-            <div className="flex items-center justify-between bg-white border border-neutral-300 rounded-2xl px-4 py-2.5 focus-within:ring-2 focus-within:ring-mar focus-within:border-mar transition">
-              <input
-                type="number"
-                    aria-label="Meses trabajando en la empresa"
-                min="0"
-                max="60"
-                value={monthsWorked || ''}
-                onChange={(e) => setMonthsWorked(Math.max(0, Number(e.target.value)))}
-                className="h-10 w-full font-black text-xl text-ink outline-none bg-transparent"
-                placeholder="4"
-              />
-              <span className="text-neutral-600 font-semibold text-sm ml-2 shrink-0 select-none">
-                = {accumulatedDays} días acumulados
-              </span>
-            </div>
-          </div>
+      <div aria-live="polite" className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-7">
+        <div className="rounded-[28px] sm:rounded-[36px] bg-verde text-white p-6 sm:p-9">
+          <p className="font-semibold">Cobras por ley</p>
+          <p className="dsp text-[clamp(3.6rem,8vw,6.5rem)] leading-none mt-3">{fmt(totalPayable)} <span className="sh">₪</span></p>
         </div>
-
-        {/* Columna Derecha: Resultados y Gráfico de Barras */}
-        <div className="lg:col-span-7 bg-[#F4F5F9] rounded-[28px] p-6 sm:p-7 space-y-6">
-          
-          {/* Header de Totales: Cobras por ley vs Pierdes */}
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <span className="text-xs sm:text-sm font-medium text-neutral-500 block">
-                Cobras por ley
-              </span>
-              <p className="text-2xl sm:text-4xl font-black text-[#2A7050] tracking-tight mt-0.5">
-                ₪ {totalPayable.toLocaleString('es-AR')}
-              </p>
-            </div>
-            <div className="text-right">
-              <span className="text-xs sm:text-sm font-medium text-neutral-500 block">
-                Pierdes
-              </span>
-              <p className="text-2xl sm:text-4xl font-black text-mada tracking-tight mt-0.5">
-                ₪ {lostIncome.toLocaleString('es-AR')}
-              </p>
-            </div>
-          </div>
-
-          {/* Resumen por tramos */}
-          <div className="space-y-2.5">
-            {groups.filter((g) => g.days > 0).map((g) => (
-              <div key={g.label} className="flex items-center gap-3">
-                <div className="w-24 sm:w-28 shrink-0">
-                  <p className="text-sm font-bold text-ink leading-tight">{g.label}</p>
-                  <p className="text-xs text-neutral-500">{g.days} {g.days === 1 ? 'día' : 'días'} · {g.pct}%</p>
-                </div>
-                <div className="flex-1 h-7 bg-neutral-100 rounded-full overflow-hidden">
-                  <div
-                    className="h-full rounded-full"
-                    style={{ width: `${Math.max(g.pct, 4)}%`, background: g.color }}
-                  />
-                </div>
-                <p className={`w-20 text-right text-sm font-black shrink-0 ${g.pct === 0 ? 'text-mada' : 'text-ink'}`}>
-                  ₪ {g.amount.toLocaleString('es-AR')}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* Alerta de días acumulados */}
-          <div className="bg-[#FEF6E9] border border-sabra/30 rounded-2xl p-4 flex items-center gap-3">
-            <AlertTriangle className="w-5 h-5 text-[#E8A33D] shrink-0" />
-            <p className="font-bold text-[#8A5612] text-xs sm:text-sm leading-snug">
-              Solo cobras los días que tienes acumulados: 1,5 por mes, hasta 90.
-            </p>
-          </div>
-
-          {/* Banner de Bituaj Leumi con enlace */}
-          <button
-            type="button"
-            onClick={() => onNavigateToTab?.('bituaj')}
-            className="w-full text-left bg-[#F3EFFC] border border-mar/15 hover:bg-[#EAE4F8] transition rounded-2xl p-4 sm:p-4.5 flex items-center justify-between group min-h-[56px] cursor-pointer"
-          >
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-mar/10 flex items-center justify-center shrink-0">
-                <BriefcaseMedical className="w-5 h-5 text-mar" />
-              </div>
-              <p className="font-bold text-xs sm:text-sm text-ink leading-snug">
-                ¿Te lesionaste trabajando? Bituaj Leumi paga el 75% desde el día siguiente.
-              </p>
-            </div>
-            <ArrowRight className="w-5 h-5 text-mar shrink-0 group-hover:translate-x-1 transition-transform ml-2" />
-          </button>
-
-          {/* Fuente oficial */}
-          <div className="pt-2 border-t border-black/5">
-            <SourceBadge
-              organismo="Ley de Dmei Majalá 1976 · texto oficial"
-              sitio="btl.gov.il"
-              fecha="revisado nov 2026"
-            />
-          </div>
-
+        <div className="rounded-[28px] sm:rounded-[36px] bg-[#FFE3E5] text-mada p-6 sm:p-9">
+          <p className="font-semibold">Pierdes</p>
+          <p className="dsp text-[clamp(3.6rem,8vw,6.5rem)] leading-none mt-3">{fmt(lostIncome)} <span className="sh">₪</span></p>
         </div>
-
       </div>
 
+      <section aria-labelledby="dias" className="rounded-[28px] sm:rounded-[36px] bg-niebla p-6 sm:p-9">
+        <h2 id="dias" className="font-bold text-lg mb-4">Tus {absenceDays} {absenceDays === 1 ? 'día' : 'días'} de reposo, uno por uno</h2>
+        <ol className="grid gap-2.5" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(112px, 1fr))' }}>
+          {dayBreakdown.map((d) => (
+            <li key={d.day} className={`rounded-[18px] p-4 ${tile(d)}`}>
+              <p className="text-sm font-semibold">Día {d.day}</p>
+              <p className="dsp text-4xl mt-1">{d.isCovered ? `${d.percentage}%` : '0%'}</p>
+              <p className="text-sm font-semibold mt-1">{fmt(d.amount)} ₪</p>
+              {!d.isCovered && <p className="text-xs mt-1">Sin días acumulados</p>}
+            </li>
+          ))}
+        </ol>
+        <p className="mt-4 text-[15px] text-gris">Día 1 sin pago, días 2 y 3 al 50%, y desde el día 4 al 100%.</p>
+      </section>
+
+      <div className="flex flex-wrap gap-5 sm:gap-7">
+        <button type="button" onClick={() => onNavigateToTab?.('bituaj')} className="flex-[1_1_340px] text-left rounded-[28px] sm:rounded-[36px] bg-ink text-white p-6 sm:p-9 flex flex-wrap items-center gap-6 hover:bg-ink-2">
+          <span className="dsp text-[clamp(4rem,9vw,6rem)] text-sabra leading-none">75%</span>
+          <span className="flex-1 min-w-[200px]">
+            <span className="block text-xl font-bold">¿Te lesionaste trabajando?</span>
+            <span className="block mt-1 text-[#C9CCD6]">Ahí paga el Bituaj Leumi: el 75% desde el día siguiente. <span className="text-sabra underline underline-offset-4 font-semibold">Ver accidente de trabajo</span></span>
+          </span>
+        </button>
+        <div className="flex-[1_1_300px] rounded-[28px] sm:rounded-[36px] bg-sabra p-6 sm:p-9">
+          <p className="dsp text-[clamp(3.4rem,7vw,5rem)] leading-none">{fmtDays(accumulatedDays)} {accumulatedDays === 1 ? 'día' : 'días'}</p>
+          <p className="mt-3 text-[15px]">Es lo que acumulaste con {monthsWorked} {monthsWorked === 1 ? 'mes' : 'meses'} en la empresa. Solo cobras los días que tienes acumulados: 1,5 por mes, hasta 90.</p>
+        </div>
+      </div>
+
+      <SourceBadge organismo="Ley de Dmei Majalá 1976 · texto oficial" sitio="btl.gov.il" fecha="revisado nov 2026" />
     </div>
   );
 };
-
 export default SickLeaveCalculator;
