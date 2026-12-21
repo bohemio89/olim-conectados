@@ -12,7 +12,9 @@ import {
   Heart,
   Route
 } from 'lucide-react';
-import { LogoSymbol } from './LogoSymbol';
+import { GlobalSearchBar } from './GlobalSearchBar';
+import { INITIAL_DOCTORS, COMMUNITY_STORES } from '../data/mockData';
+import { Panel, SectionTitle } from './ui';
 import { ASSISTANT_ENABLED } from '../config';
 
 interface IndexViewProps {
@@ -287,453 +289,239 @@ export const IndexView: React.FC<IndexViewProps> = ({
   const firstIncompleteIndex = stageStatuses.findIndex(s => !s.isComplete);
   const activeStageIndex = firstIncompleteIndex === -1 ? currentStages.length - 1 : firstIncompleteIndex;
 
-  // 4. "Las preguntas de siempre" con etiquetas de color oficiales
+  const verifiedDoctors = INITIAL_DOCTORS.filter((d) => d.consultationFocus?.includes('VERIFICADO'));
+  const kupaCount = (k: string) => verifiedDoctors.filter((d) => d.kupot?.includes(k as any)).length;
+  const fmt = (n: number) => n.toLocaleString('es-AR');
+
   const frequentQuestions = [
-    {
-      topic: 'SALUD',
-      topicBg: 'bg-[#1F5F8B]',
-      question: '¿Hay médicos que hablen español en mi Kupá?',
-      tabId: 'doctors',
-    },
-    {
-      topic: 'URGENTE',
-      topicBg: 'bg-[#C0392B]',
-      question: '¿Puedo ir al Miún sin derivación?',
-      tabId: 'emergency',
-    },
-    {
-      topic: 'TRÁMITES',
-      topicBg: 'bg-[#6B4FA0]',
-      question: '¿Mi licencia vencida se canjea o empiezo de cero?',
-      tabId: 'license',
-    },
-    {
-      topic: 'COMUNIDAD',
-      topicBg: 'bg-[#2A7050]',
-      question: '¿Dónde compro alfajores y productos latinos?',
-      tabId: 'community',
-    },
-    {
-      topic: 'SALUD',
-      topicBg: 'bg-[#1F5F8B]',
-      question: '¿Cómo elijo o cambio de Kupat Jolim?',
-      tabId: 'checklist',
-    },
-    {
-      topic: 'TRÁMITES',
-      topicBg: 'bg-[#6B4FA0]',
-      question: 'Me lesioné trabajando: ¿qué hago con Bituaj Leumi?',
-      tabId: 'bituaj',
-    },
+    { question: '¿Hay médicos que hablen español en mi Kupá?', tabId: 'doctors' },
+    { question: '¿Puedo ir al Miún sin derivación?', tabId: 'emergency' },
+    { question: '¿Mi licencia vencida se canjea o empiezo de cero?', tabId: 'license' },
+    { question: '¿Dónde compro alfajores y productos latinos?', tabId: 'community' },
+    { question: '¿Cómo elijo o cambio de Kupat Jolim?', tabId: 'checklist' },
+    { question: 'Me lesioné trabajando: ¿qué hago con Bituaj Leumi?', tabId: 'bituaj' },
   ];
 
+  const go = (tab: string) => (e: React.MouseEvent) => { e.preventDefault(); onNavigateToTab(tab); };
+
   return (
-    <div className="space-y-8 sm:space-y-10 font-sans">
-      
-      {/* ========================================================
-          BLOQUE 1: SALUDO & MARCA
-          ======================================================== */}
-      <section className="relative overflow-hidden rounded-[28px] bg-[#FFF5DF] border border-[#F2DEB0] p-6 sm:p-10 md:p-12 shadow-xs">
-        <div className="flex items-center justify-between gap-8">
-          {/* Contenido textual a la izquierda */}
-          <div className="max-w-2xl">
-            {/* Saludo en hebreo con mano saludando */}
-            <div className="inline-flex items-center gap-1.5 text-base sm:text-lg font-bold text-[#0E2559]">
-              <span lang="he" dir="rtl">שלום</span>
-              <span>👋</span>
-            </div>
-
-            {/* Título principal */}
-            <h1 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-black text-[#0E2559] tracking-tight leading-tight">
-              Tu vida en Israel,<br />más simple.
-            </h1>
-
-            {/* Subtítulo */}
-            <p className="mt-3 text-base sm:text-lg text-[#0E2559]/80 font-medium leading-relaxed">
-              Médicos, trámites y comunidad, todo en español.
-            </p>
-
-            {/* 3 Sellos chicos en una sola línea */}
-            <div className="mt-5 flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm font-bold text-[#0E2559]">
-              <div className="inline-flex items-center gap-1.5">
-                <Languages className="w-4 h-4 text-[#2A7050] shrink-0" />
-                <span>Todo en español</span>
-              </div>
-              <div className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-[#2A7050] shrink-0" />
-                <span>Fuentes oficiales</span>
-              </div>
-              <div className="inline-flex items-center gap-1.5">
-                <Heart className="w-4 h-4 text-[#2A7050] fill-[#2A7050]/20 shrink-0" />
-                <span>Por y para olim</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Logo grande a la derecha: SOLO EN NOTEBOOK */}
-          <div className="hidden lg:flex items-center justify-center shrink-0">
-            <div className="w-44 h-44 rounded-full bg-[#F5D59A]/60 flex items-center justify-center p-3 shadow-xs">
-              <LogoSymbol className="w-28 h-28 drop-shadow-xs" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================
-          BLOQUE 2: "¿QUÉ NECESITAS HOY?" (4 tarjetas + franja amarilla)
-          ======================================================== */}
-      <section className="space-y-4">
-        <h2 className="text-2xl font-black text-[#0E2559] tracking-tight">
-          ¿Qué necesitas hoy?
-        </h2>
-
-        {/* 4 Tarjetas: 2x2 en celular, 4 en una fila en notebook */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          {/* Tarjeta 1: Necesito un médico */}
-          <button
-            type="button"
-            onClick={() => onNavigateToTab('doctors')}
-            className="text-left bg-[#E8F3FA] hover:bg-[#deeff8] rounded-2xl p-4 sm:p-5 border border-sky-100 transition-all hover:shadow-xs cursor-pointer min-h-[44px] flex flex-col justify-between"
-          >
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-[#1F5F8B] text-white flex items-center justify-center shadow-xs">
-                <Stethoscope className="w-5 h-5" />
-              </div>
-              <h3 className="text-sm sm:text-base font-bold text-[#0E2559] mt-3 leading-snug">
-                Necesito un médico
-              </h3>
-              <p className="text-xs text-[#0E2559]/70 mt-1">
-                Verificados en tu Kupá
-              </p>
-            </div>
-          </button>
-
-          {/* Tarjeta 2: Es urgente */}
-          <button
-            type="button"
-            onClick={() => onNavigateToTab('emergency')}
-            className="text-left bg-[#FDE8E8] hover:bg-[#fadcdc] rounded-2xl p-4 sm:p-5 border border-red-100 transition-all hover:shadow-xs cursor-pointer min-h-[44px] flex flex-col justify-between"
-          >
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-[#C0392B] text-white flex items-center justify-center shadow-xs">
-                <Siren className="w-5 h-5" />
-              </div>
-              <h3 className="text-sm sm:text-base font-bold text-[#0E2559] mt-3 leading-snug">
-                Es urgente
-              </h3>
-              <p className="text-xs text-[#0E2559]/70 mt-1">
-                A dónde ir y a quién llamar
-              </p>
-            </div>
-          </button>
-
-          {/* Tarjeta 3: Tengo un trámite */}
-          <button
-            type="button"
-            onClick={() => onNavigateToTab('bureaucracy')}
-            className="text-left bg-[#F1EDF9] hover:bg-[#eae3f7] rounded-2xl p-4 sm:p-5 border border-purple-100 transition-all hover:shadow-xs cursor-pointer min-h-[44px] flex flex-col justify-between"
-          >
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-[#6B4FA0] text-white flex items-center justify-center shadow-xs">
-                <FileText className="w-5 h-5" />
-              </div>
-              <h3 className="text-sm sm:text-base font-bold text-[#0E2559] mt-3 leading-snug">
-                Tengo un trámite
-              </h3>
-              <p className="text-xs text-[#0E2559]/70 mt-1">
-                Tofes 101, Ulpán, Arnoná
-              </p>
-            </div>
-          </button>
-
-          {/* Tarjeta 4: Quiero conectar */}
-          <button
-            type="button"
-            onClick={() => onNavigateToTab('community')}
-            className="text-left bg-[#EAF5EE] hover:bg-[#e0f0e5] rounded-2xl p-4 sm:p-5 border border-emerald-100 transition-all hover:shadow-xs cursor-pointer min-h-[44px] flex flex-col justify-between"
-          >
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-[#2A7050] text-white flex items-center justify-center shadow-xs">
-                <Users className="w-5 h-5" />
-              </div>
-              <h3 className="text-sm sm:text-base font-bold text-[#0E2559] mt-3 leading-snug">
-                Quiero conectar
-              </h3>
-              <p className="text-xs text-[#0E2559]/70 mt-1">
-                Comercios, fiestas, negocios
-              </p>
-            </div>
-          </button>
-        </div>
-
-        {/* Franja Amarilla: Alerta guardia sin hafniá */}
-        <div className="bg-[#FFF5DF] border border-amber-200/90 rounded-2xl p-4 sm:p-4.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
-          <div className="flex items-center gap-3">
-            <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0" />
-            <p className="text-xs sm:text-sm font-semibold text-amber-950">
-              Antes de ir a la guardia: sin hafniá te pueden cobrar más de 1.100 ₪.
-            </p>
-          </div>
-
-          {/* Botón Ver a dónde ir (solo notebook) */}
-          <button
-            type="button"
-            onClick={() => onNavigateToTab('emergency')}
-            className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-full bg-[#0E2559] hover:bg-[#16336f] text-white font-bold text-xs sm:text-sm shadow-xs transition shrink-0 cursor-pointer"
-          >
-            Ver a dónde ir
-          </button>
-        </div>
-      </section>
-
-      {/* ========================================================
-          BLOQUE 3: "TU CAMINO COMO OLEH" (Roadmap resumido)
-          ======================================================== */}
-      <section className="bg-white rounded-3xl p-5 sm:p-7 lg:p-8 border border-slate-200/80 shadow-xs space-y-6">
-        {/* Encabezado del Roadmap */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="flex flex-col gap-5 sm:gap-7">
+      {/* Portada: herramienta + foto real */}
+      <Panel tone="mar" className="flex flex-wrap overflow-hidden" aria-label="Portada">
+        <div className="flex-[999_1_540px] min-w-0 p-6 sm:p-12 lg:p-14 flex flex-col justify-between gap-10">
           <div>
-            <h2 className="text-2xl font-black text-slate-900 tracking-tight">
-              Tu camino como Oleh
-            </h2>
-            <p className="text-sm text-slate-600 mt-0.5">
-              Marca lo que ya hiciste. Se guarda en tu dispositivo.
+            <p className="mb-4 text-[#DCE3FF] text-base sm:text-lg">
+              Para olim que llegan hablando español <span lang="he" dir="rtl" className="ml-2">ברוכים הבאים</span>
             </p>
+            <h1 className="dsp text-[clamp(3.6rem,7.8vw,8rem)]">Llegaste.<br />Ahora, lo<br />que sigue.</h1>
           </div>
-
-          {/* Barra de progreso */}
-          <div className="flex items-center gap-3 shrink-0 self-start sm:self-auto">
-            <div className="w-28 sm:w-36 h-2.5 bg-stone-200 rounded-full overflow-hidden">
-              <div 
-                className="h-full bg-[#2A7050] transition-all duration-300 rounded-full"
-                style={{ width: `${Math.round((completedCount / totalSteps) * 100)}%` }}
-              />
-            </div>
-            <span className="text-sm sm:text-base font-bold text-slate-900 tabular-nums">
-              {completedCount} de {totalSteps}
-            </span>
-          </div>
-        </div>
-
-        {/* Línea: Tu camino: [tipo] · Cambiar */}
-        <div className="flex items-center gap-2 text-sm text-slate-700 font-medium">
-          <Route className="w-4 h-4 text-[#6B4FA0] shrink-0" />
-          <span>Tu camino: <strong>{aliyahType}</strong></span>
-          <span>·</span>
-          <button
-            type="button"
-            onClick={cycleAliyahType}
-            className="inline-flex items-center min-h-[44px] px-2 -mx-2 text-[#6B4FA0] hover:text-[#523A7E] font-bold hover:underline cursor-pointer"
-          >
-            Cambiar
-          </button>
-        </div>
-
-        {/* ROADMAP EN NOTEBOOK: Horizontal con etapas y 2 pasos debajo */}
-        <div className="hidden lg:block">
-          <div 
-            className="grid gap-4"
-            style={{
-              gridTemplateColumns: `repeat(${currentStages.length}, minmax(0, 1fr))`
-            }}
-          >
-            {currentStages.map((stage, idx) => {
-              const isComplete = stageStatuses[idx]?.isComplete;
-              const isCurrent = idx === activeStageIndex && !isComplete;
-
-              return (
-                <div key={stage.id} className="relative flex flex-col items-center">
-                  {/* Línea conectora */}
-                  {idx > 0 && (
-                    <div 
-                      className={`absolute top-[22px] -left-1/2 w-full h-[3px] -z-0 transition-colors ${
-                        stageStatuses[idx - 1]?.isComplete ? 'bg-[#2A7050]' : 'bg-slate-200'
-                      }`}
-                    />
-                  )}
-
-                  {/* Círculo indicador */}
-                  <div className="relative z-10 flex flex-col items-center">
-                    <div 
-                      className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-base transition-all shadow-xs ${
-                        isComplete
-                          ? 'bg-[#2A7050] text-white'
-                          : isCurrent
-                          ? 'bg-[#E8A33D] text-white ring-4 ring-amber-100 font-black'
-                          : 'bg-white border-[2.5px] border-[#0E2559] text-[#0E2559] font-black'
-                      }`}
-                    >
-                      {isComplete ? (
-                        <Check className="w-6 h-6 stroke-[3]" />
-                      ) : (
-                        stage.stageNumber
-                      )}
-                    </div>
-
-                    <div className="mt-2 text-center">
-                      <p className="text-sm font-bold text-slate-900">
-                        {stage.name}
-                      </p>
-                      <p className={`text-xs mt-0.5 ${
-                        isComplete 
-                          ? 'text-slate-600 font-medium' 
-                          : isCurrent 
-                          ? 'text-[#9A5B13] font-bold' 
-                          : 'text-slate-600'
-                      }`}>
-                        {isComplete 
-                          ? 'Completo' 
-                          : isCurrent 
-                          ? 'Estás acá' 
-                          : `${stage.steps.length} pasos`}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* 2 Pasos apilados debajo */}
-                  <div className="w-full mt-4 space-y-2.5">
-                    {stage.steps.map((step) => {
-                      const isChecked = !!completedSteps[step.id];
-
-                      return (
-                        <button
-                          key={step.id}
-                          type="button"
-                          onClick={() => toggleStepCompleted(step.id)}
-                          className="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/60 text-left flex items-center gap-2.5 transition-all cursor-pointer"
-                        >
-                          <div className="w-5 h-5 rounded-md flex items-center justify-center shrink-0">
-                            {isChecked ? (
-                              <div className="w-5 h-5 rounded-md bg-[#2A7050] text-white flex items-center justify-center">
-                                <Check className="w-3.5 h-3.5 stroke-[3]" />
-                              </div>
-                            ) : (
-                              <div className="w-5 h-5 rounded-md border-2 border-slate-300 bg-white" />
-                            )}
-                          </div>
-                          <span className={`text-sm truncate font-medium ${
-                            isChecked ? 'line-through text-slate-500' : 'text-slate-800'
-                          }`}>
-                            {step.shortTitle}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })}
+          <div className="max-w-[640px]">
+            <p className="mb-3 font-semibold">¿Qué necesitas resolver?</p>
+            <GlobalSearchBar onNavigateToTab={onNavigateToTab} onSendToChat={onOpenAssistantWithQuery} className="w-full" />
+            <ul className="mt-4 flex flex-wrap gap-2.5">
+              {[
+                ['doctors', 'Médico que hable español'],
+                ['emergency', 'Miún sin derivación'],
+                ['bureaucracy', 'Tofes 101'],
+                ['license', 'Canje de licencia'],
+              ].map(([tab, label]) => (
+                <li key={label}>
+                  <a href="#" onClick={go(tab)} className="inline-flex min-h-[44px] items-center px-4 rounded-full border-[1.5px] border-white/55 text-[15px] hover:bg-white/10">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-
-        {/* ROADMAP EN CELULAR: Solo los círculos con título (sin botones de paso) */}
-        <div className="block lg:hidden space-y-4">
-          {currentStages.map((stage, idx) => {
-            const isComplete = stageStatuses[idx]?.isComplete;
-            const isCurrent = idx === activeStageIndex && !isComplete;
-
-            return (
-              <div key={stage.id} className="relative flex items-center gap-4">
-                <div className="flex flex-col items-center">
-                  <div 
-                    className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm shrink-0 transition-all shadow-xs ${
-                      isComplete
-                        ? 'bg-[#2A7050] text-white'
-                        : isCurrent
-                        ? 'bg-[#E8A33D] text-white ring-4 ring-amber-100 font-black'
-                        : 'bg-white border-[2.5px] border-[#0E2559] text-[#0E2559] font-black'
-                    }`}
-                  >
-                    {isComplete ? (
-                      <Check className="w-5 h-5 stroke-[3]" />
-                    ) : (
-                      stage.stageNumber
-                    )}
-                  </div>
-                  {idx < currentStages.length - 1 && (
-                    <div 
-                      className={`w-[2.5px] h-6 my-1 transition-colors ${
-                        isComplete ? 'bg-[#2A7050]' : 'bg-slate-200'
-                      }`}
-                    />
-                  )}
-                </div>
-
-                <div className="flex-1 pb-1">
-                  <h3 className="text-base font-bold text-slate-900 leading-snug">
-                    {stage.name}
-                  </h3>
-                  <p className={`text-xs mt-0.5 ${
-                    isComplete 
-                      ? 'text-slate-600' 
-                      : isCurrent 
-                      ? 'text-[#9A5B13] font-bold' 
-                      : 'text-slate-600'
-                  }`}>
-                    {isComplete ? 'Completo' : isCurrent ? 'Estás acá' : `${stage.steps.length} pasos`}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
+        <div className="flex-[1_1_380px] relative min-h-[360px] sm:min-h-[560px]">
+          <img src="/img/telaviv.webp" alt="La tayelet de Tel Aviv con palmeras, bicicletas y el mar al fondo" className="absolute inset-0 w-full h-full object-cover" />
+          <div className="absolute left-5 top-6 sm:left-7 sm:top-9 max-w-[290px] flex flex-col gap-3">
+            <a href="#" onClick={go('doctors')} className="bubble px-4 py-3 text-[15px] leading-snug hover:-translate-y-0.5 transition">{frequentQuestions[0].question}</a>
+            <a href="#" onClick={go('emergency')} className="bubble px-4 py-3 text-[15px] leading-snug ml-8 !bg-sabra hover:-translate-y-0.5 transition">{frequentQuestions[1].question}</a>
+          </div>
+          <p className="absolute left-5 bottom-5 sm:left-7 text-[13px] bg-ink/55 text-white px-3 py-1.5 rounded-full">Preguntas frecuentes de la comunidad</p>
         </div>
+      </Panel>
 
-        {/* Botón Ver mi roadmap completo */}
-        <div className="pt-2">
-          <button
-            type="button"
-            onClick={() => onNavigateToTab('checklist')}
-            className="min-h-[44px] px-6 py-3 rounded-full bg-[#0E2559] hover:bg-[#16336f] text-white font-bold text-sm sm:text-base shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
-          >
-            <span>Ver mi roadmap completo</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
-      </section>
+      {/* Urgencias */}
+      <Panel tone="mada" className="px-5 py-6 sm:px-9 sm:py-7 flex flex-wrap items-center gap-x-10 gap-y-5" aria-labelledby="urgente">
+        <h2 id="urgente" className="dsp text-5xl sm:text-6xl shrink-0">¿Es urgente?</h2>
+        <ul className="flex flex-wrap gap-2.5 flex-[1_1_520px]">
+          {[
+            ['101', 'Ambulancia', true],
+            ['100', 'Policía', false],
+            ['102', 'Bomberos', false],
+            ['104', 'Pikud HaOref', false],
+          ].map(([n, label, main]) => (
+            <li key={n as string}>
+              <a href={`tel:${n}`} className={`flex items-baseline gap-2.5 rounded-[18px] px-4 py-2 ${main ? 'bg-white text-mada' : 'bg-white/15'}`}>
+                <span className="dsp text-4xl sm:text-5xl">{n}</span>
+                <span className={`font-medium ${main ? 'text-ink' : ''}`}>{label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="flex-[1_1_260px] max-w-[330px] text-[15px] leading-snug">
+          Sin derivación de tu médico, el Miún cobra más de 1.100 ₪.{' '}
+          <a href="#" onClick={go('emergency')} className="font-semibold underline underline-offset-4">Cuándo puedes ir igual</a>
+        </p>
+      </Panel>
 
-      {/* ========================================================
-          BLOQUE 4: "LAS PREGUNTAS DE SIEMPRE" (6 Tarjetas con Etiqueta de Color)
-          ======================================================== */}
-      <section className="space-y-4">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="text-2xl font-black text-[#0E2559] tracking-tight">
-            Las preguntas de siempre
-          </h2>
-          <span className="hidden sm:inline text-xs sm:text-sm text-slate-600 font-medium">
-            Respondidas con fuente oficial
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-          {frequentQuestions.map((item, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => (ASSISTANT_ENABLED ? onOpenAssistantWithQuery(item.question) : onNavigateToTab(item.tabId))}
-              className="text-left bg-white hover:bg-slate-50/80 rounded-2xl p-5 border border-slate-200/80 hover:border-slate-300 transition-all shadow-xs flex flex-col justify-between min-h-[140px] cursor-pointer group"
-            >
-              <div>
-                {/* Etiqueta / Badge de color */}
-                <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold text-white tracking-wide ${item.topicBg}`}>
-                  {item.topic}
-                </span>
-
-                {/* Pregunta */}
-                <h3 className="text-base font-bold text-slate-900 mt-3.5 leading-snug group-hover:text-[#0E2559]">
-                  {item.question}
-                </h3>
-              </div>
-
-              {/* Enlace con flecha */}
-              <div className="mt-4 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#6B4FA0] group-hover:translate-x-0.5 transition-transform">
-                <span>Ver respuesta</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </div>
-            </button>
+      {/* Entradas por situación */}
+      <section aria-labelledby="busco" className="pt-6 sm:pt-10">
+        <SectionTitle id="busco" title="¿En qué andas?" lead="Elige tu situación y vas directo a lo que te sirve." />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          {[
+            { tab: 'checklist', tag: 'Primer año', title: 'Recién llegué', text: 'Kupá, banco, Sal Klitá y Ulpán, en el orden en que te los van a pedir.', cls: 'bg-mar text-white', art: 'valija' },
+            { tab: 'bureaucracy', tag: 'Trabajo', title: 'Ya trabajo', text: 'Tofes 101, días de enfermedad, accidentes y dos trabajos.', cls: 'bg-lavanda', art: 'form' },
+            { tab: 'business-plan', tag: 'Negocios', title: 'Quiero emprender', text: 'Asesoría gratuita del Ministerio de Aliá para abrir tu negocio.', cls: 'bg-sabra', art: 'local' },
+            { tab: 'community', tag: 'Comunidad', title: 'Busco comunidad', text: 'Comercios latinos, salidas y fiestas en todo Israel.', cls: 'bg-menta', art: 'mate' },
+          ].map((p) => (
+            <a key={p.tab} href="#" onClick={go(p.tab)} className={`rounded-[24px] sm:rounded-[28px] p-5 sm:p-7 min-h-[230px] sm:min-h-[300px] flex flex-col justify-between gap-5 hover:-translate-y-1 transition ${p.cls}`}>
+              <span className="text-sm font-semibold">{p.tag}</span>
+              <svg aria-hidden="true" viewBox="0 0 120 96" className="w-24 sm:w-28 h-auto">
+                {p.art === 'valija' && (<><rect x="22" y="30" width="76" height="58" rx="12" fill="#FFC23D" /><rect x="44" y="16" width="32" height="18" rx="6" fill="none" stroke="#fff" strokeWidth="6" /><rect x="22" y="52" width="76" height="8" fill="#121318" opacity=".18" /><path d="M96 20l6-8M104 28l10-2" stroke="#fff" strokeWidth="4" strokeLinecap="round" /></>)}
+                {p.art === 'form' && (<><rect x="30" y="8" width="60" height="80" rx="6" fill="#fff" /><rect x="40" y="22" width="40" height="6" rx="3" fill="#121318" /><rect x="40" y="38" width="12" height="12" rx="3" fill="#2148D6" /><path d="M42 44l3 3 6-6" stroke="#fff" strokeWidth="3" fill="none" /><rect x="56" y="41" width="24" height="6" rx="3" fill="#121318" opacity=".35" /><rect x="40" y="58" width="40" height="6" rx="3" fill="#121318" opacity=".35" /><circle cx="92" cy="74" r="16" fill="#FFC23D" /><path d="M86 74h12M92 68v12" stroke="#121318" strokeWidth="4" strokeLinecap="round" /></>)}
+                {p.art === 'local' && (<><path d="M18 40l10-24h64l10 24z" fill="#E0192B" /><rect x="22" y="40" width="76" height="48" fill="#fff" /><rect x="34" y="54" width="22" height="34" fill="#2148D6" /><rect x="64" y="54" width="22" height="16" rx="2" fill="#121318" opacity=".2" /></>)}
+                {p.art === 'mate' && (<><path d="M36 40h48l-6 44a8 8 0 0 1-8 7H50a8 8 0 0 1-8-7z" fill="#2148D6" /><path d="M70 40l14-30" stroke="#121318" strokeWidth="5" strokeLinecap="round" /><ellipse cx="60" cy="40" rx="24" ry="6" fill="#1E9E66" /></>)}
+              </svg>
+              <span>
+                <span className="dsp block text-[2.1rem] sm:text-[2.8rem]">{p.title}</span>
+                <span className="block mt-2 text-[15px] leading-snug">{p.text}</span>
+              </span>
+            </a>
           ))}
         </div>
       </section>
 
+      {/* Línea de Aliá */}
+      <Panel tone="ink" className="p-6 sm:p-12" aria-labelledby="linea">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 mb-10">
+          <div>
+            <p className="mb-2 text-sabra font-semibold">
+              Línea: {aliyahType.toLowerCase()}{' '}
+              <button type="button" onClick={cycleAliyahType} className="ml-2 underline underline-offset-4 text-white/80 hover:text-white">Cambiar</button>
+            </p>
+            <h2 id="linea" className="dsp text-[clamp(2.6rem,6vw,5.75rem)]">Tu línea de Aliá</h2>
+          </div>
+          <p className="max-w-[44ch] text-[#C9CCD6]">
+            Cada parada es una etapa de tu primer año. Vas {completedCount} de {totalSteps}. Lo que marcas se guarda en tu teléfono, nadie más lo ve.
+          </p>
+        </div>
+        <div className="relative">
+          <div aria-hidden="true" className="hidden md:block absolute left-0 right-0 top-[27px] h-2.5 rounded-full bg-[#33363F]" />
+          <div aria-hidden="true" className="hidden md:block absolute left-0 top-[27px] h-2.5 rounded-full bg-sabra" style={{ width: `${Math.max(4, (activeStageIndex / Math.max(1, currentStages.length - 1)) * 100)}%` }} />
+          <ol className="relative grid gap-6 md:gap-5" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(180px, 1fr))` }}>
+            {currentStages.map((stg, i) => {
+              const done = stageStatuses[i].isComplete;
+              const here = i === activeStageIndex && !done;
+              return (
+                <li key={stg.id}>
+                  <span className={`flex items-center justify-center w-[62px] h-[62px] rounded-full border-[6px] font-bold text-ink ${done ? 'bg-sabra border-sabra' : here ? 'bg-white border-sabra' : 'bg-ink border-[#4A4D57]'}`}>{done ? '✓' : ''}</span>
+                  <p className={`mt-4 text-sm font-semibold ${done || here ? 'text-sabra' : 'text-[#8A8E99]'}`}>{here ? 'Estás acá' : `Etapa ${stg.stageNumber}`}</p>
+                  <h3 className="text-xl font-bold mb-3">{stg.name}</h3>
+                  <ul className="flex flex-col gap-1.5">
+                    {stg.steps.map((st) => (
+                      <li key={st.id}>
+                        <button type="button" onClick={() => toggleStepCompleted(st.id)} aria-pressed={!!completedSteps[st.id]} className="flex gap-2 items-start text-left text-[15px] text-[#C9CCD6] hover:text-white min-h-[32px]">
+                          <span aria-hidden="true" className={completedSteps[st.id] ? 'text-sabra' : 'text-[#6B6F7B]'}>{completedSteps[st.id] ? '✓' : '○'}</span>
+                          <span className={completedSteps[st.id] ? 'line-through' : ''}>{st.shortTitle}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+        <a href="#" onClick={go('checklist')} className="inline-flex mt-10 min-h-[48px] items-center px-6 rounded-full bg-white text-ink font-bold">Ver cada paso en detalle</a>
+      </Panel>
+
+      {/* Papeles */}
+      <Panel tone="lavanda" className="p-6 sm:p-12" aria-labelledby="papeles">
+        <SectionTitle id="papeles" title={<>Los papeles<br />que vas a usar</>} lead='Si te piden "el teudat", "la Kupá" o "el 101", acá ves cuál es y para qué sirve.' leadClassName="text-ink" />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9">
+          {[
+            { tab: 'checklist', title: 'Teudat Olé', text: 'Te la dan en el aeropuerto, el primer día. La vas a mostrar en casi todos los trámites.', rot: '-5deg',
+              svg: (<svg viewBox="0 0 170 200" className="h-[170px] w-auto"><rect x="10" y="6" width="150" height="188" rx="10" fill="#1B3487" /><rect x="22" y="18" width="126" height="164" rx="6" fill="none" stroke="#8EA2E8" strokeWidth="2" /><text x="85" y="78" textAnchor="middle" fontFamily="Rubik" fontWeight="700" fontSize="22" fill="#fff">תעודת עולה</text><circle cx="85" cy="118" r="22" fill="none" stroke="#FFC23D" strokeWidth="3" /><text x="85" y="166" textAnchor="middle" fontFamily="Rubik" fontSize="12" fill="#B9C6F2">Teudat Olé</text></svg>) },
+            { tab: 'doctors', title: 'Tarjeta de la Kupá', text: 'Eliges tu Kupat Jolim el primer día. Con ella te atienden los médicos de tu Kupá.', rot: '4deg',
+              svg: (<svg viewBox="0 0 230 150" className="h-[130px] w-auto"><rect x="4" y="4" width="222" height="142" rx="16" fill="#fff" /><rect x="4" y="4" width="222" height="44" rx="16" fill="#2148D6" /><rect x="4" y="32" width="222" height="16" fill="#2148D6" /><text x="206" y="33" textAnchor="end" fontFamily="Rubik" fontWeight="700" fontSize="18" fill="#fff">קופת חולים</text><rect x="22" y="66" width="34" height="26" rx="5" fill="#FFC23D" /><rect x="22" y="108" width="120" height="8" rx="4" fill="#121318" opacity=".7" /><rect x="22" y="124" width="80" height="8" rx="4" fill="#121318" opacity=".3" /></svg>) },
+            { tab: 'bureaucracy', title: 'Tofes 101', text: 'Lo llenas al entrar a un trabajo y cada enero. Marca "olé jadash" y pagas menos impuesto.', rot: '5deg',
+              svg: (<svg viewBox="0 0 170 210" className="h-[170px] w-auto"><rect x="6" y="6" width="158" height="198" rx="6" fill="#fff" /><text x="146" y="38" textAnchor="end" fontFamily="Rubik" fontWeight="700" fontSize="20" fill="#121318">טופס 101</text><rect x="22" y="56" width="126" height="6" rx="3" fill="#121318" opacity=".2" /><rect x="18" y="94" width="134" height="34" rx="6" fill="#FFC23D" /><rect x="126" y="102" width="18" height="18" rx="3" fill="#fff" stroke="#121318" strokeWidth="2" /><path d="M130 111l4 4 7-8" stroke="#121318" strokeWidth="3" fill="none" /><text x="118" y="117" textAnchor="end" fontFamily="Rubik" fontWeight="600" fontSize="14" fill="#121318">עולה חדש</text><rect x="22" y="146" width="126" height="6" rx="3" fill="#121318" opacity=".2" /><rect x="22" y="162" width="90" height="6" rx="3" fill="#121318" opacity=".2" /></svg>) },
+            { tab: 'license', title: 'Licencia de conducir', text: 'Con la de tu país manejas hasta un año. Para canjearla tienes tus primeros 5 años.', rot: '-3deg',
+              svg: (<svg viewBox="0 0 260 168" className="h-[130px] w-auto"><rect x="2" y="2" width="256" height="164" rx="16" fill="#FDE7EE" /><rect x="2" y="2" width="256" height="40" rx="16" fill="#D94F7A" /><rect x="2" y="26" width="256" height="16" fill="#D94F7A" /><text x="238" y="30" textAnchor="end" fontFamily="Rubik" fontWeight="700" fontSize="18" fill="#fff">רישיון נהיגה</text><rect x="20" y="58" width="62" height="78" rx="8" fill="#F3C2D2" /><rect x="96" y="62" width="120" height="9" rx="4" fill="#121318" opacity=".7" /><rect x="96" y="80" width="90" height="9" rx="4" fill="#121318" opacity=".3" /><rect x="96" y="120" width="34" height="22" rx="5" fill="#121318" /></svg>) },
+          ].map((d) => (
+            <a key={d.title} href="#" onClick={go(d.tab)} className="flex flex-col gap-4 group">
+              <span className="h-[190px] flex items-center justify-center" style={{ transform: `rotate(${d.rot})` }} aria-hidden="true">{d.svg}</span>
+              <span>
+                <span className="block text-xl font-bold group-hover:underline underline-offset-4">{d.title}</span>
+                <span className="block mt-1 text-[15px] text-[#3F3D56]">{d.text}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </Panel>
+
+      {/* Médicos */}
+      <section className="flex flex-wrap gap-4 sm:gap-6" aria-labelledby="medicos-home">
+        <div className="flex-[1_1_480px] min-w-0 relative rounded-[28px] sm:rounded-[36px] overflow-hidden min-h-[380px] sm:min-h-[500px]">
+          <img src="/img/medico.webp" alt="Un médico le explica algo a una madre y su hijo en el consultorio" className="absolute inset-0 w-full h-full object-cover" />
+        </div>
+        <Panel as="div" tone="menta" className="flex-[1_1_420px] min-w-0 p-6 sm:p-11 flex flex-col justify-between gap-8">
+          <div>
+            <h2 id="medicos-home" className="dsp text-[clamp(2.8rem,6vw,5.75rem)] mb-4">{fmt(verifiedDoctors.length)} médicos<br />en español</h2>
+            <p className="text-lg max-w-[38ch]">De las cuatro Kupot. Cada uno con el link a su ficha oficial, para que confirmes dirección y horario antes de ir.</p>
+          </div>
+          <div>
+            <p className="mb-3 font-semibold">¿De qué Kupá eres?</p>
+            <div className="flex flex-wrap gap-2.5">
+              {['Maccabi', 'Clalit', 'Leumit', 'Meuhedet'].map((k) => (
+                <a key={k} href="#" onClick={go('doctors')} className="min-h-[48px] inline-flex items-center gap-2 px-5 rounded-full bg-white font-semibold">
+                  {k} <span className="font-normal text-gris">{kupaCount(k)}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </Panel>
+      </section>
+
+      {/* Comunidad */}
+      <section aria-labelledby="comunidad-home" className="pt-6 sm:pt-10">
+        <SectionTitle id="comunidad-home" title={<>De la comunidad,<br />para la comunidad</>} lead="Comercios, salidas y las preguntas que más se hacen entre olim." />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          <a href="#" onClick={go('community')} className="md:col-span-2 relative block rounded-[28px] sm:rounded-[32px] overflow-hidden min-h-[380px] sm:min-h-[460px] text-white">
+            <img src="/img/cafe.webp" alt="Mostrador de un café con gente pidiendo" className="absolute inset-0 w-full h-full object-cover" />
+            <span className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-ink/80" />
+            <span className="absolute left-6 right-6 bottom-6 sm:left-8 sm:bottom-8">
+              <span className="inline-block mb-3 px-3 py-1.5 rounded-full bg-sabra text-ink text-sm font-semibold">{COMMUNITY_STORES.length} comercios</span>
+              <span className="dsp block text-[clamp(2.6rem,5vw,4.5rem)]">Alfajores, yerba<br />y empanadas</span>
+              <span className="block mt-2 text-[17px]">Dónde comprar productos latinos en Israel.</span>
+            </span>
+          </a>
+          <Panel as="div" tone="mar" className="p-6 sm:p-7 flex flex-col gap-3">
+            <p className="dsp text-[2.6rem] mb-1">La comunidad pregunta</p>
+            {frequentQuestions.slice(2, 6).map((q, i) => (
+              <a key={q.question} href="#" onClick={go(q.tabId)} className={`bubble px-4 py-3 text-[15px] leading-snug ${i % 2 ? 'self-end !bg-sabra !rounded-[22px_22px_6px_22px]' : ''} max-w-[92%]`}>
+                {q.question}
+              </a>
+            ))}
+          </Panel>
+          <a href="#" onClick={go('nightlife')} className="relative block rounded-[28px] sm:rounded-[32px] overflow-hidden min-h-[300px] text-white">
+            <img src="/img/amigos.webp" alt="Tres amigos sentados frente al mar al atardecer" className="absolute inset-0 w-full h-full object-cover" />
+            <span className="absolute inset-0 bg-gradient-to-b from-transparent to-ink/75" />
+            <span className="dsp absolute left-6 bottom-6 text-5xl">Fiestas y<br />salidas</span>
+          </a>
+          <Panel as="div" tone="sabra" className="md:col-span-2 p-6 sm:p-9 flex flex-wrap items-center justify-between gap-5">
+            <div className="max-w-[48ch]">
+              <p className="dsp text-[2.6rem] sm:text-5xl mb-2">¿Quieres abrir tu negocio?</p>
+              <p className="text-[17px]">El Ministerio de Aliá asesora gratis a olim para emprender. Información de negocios e impuestos, en español, al *2994.</p>
+            </div>
+            <a href="#" onClick={go('business-plan')} className="min-h-[52px] inline-flex items-center px-6 rounded-full bg-ink text-white font-bold">Ver cómo empezar</a>
+          </Panel>
+        </div>
+      </section>
     </div>
   );
 };

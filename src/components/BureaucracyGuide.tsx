@@ -12,6 +12,7 @@ import {
   HeartHandshake,
   ExternalLink
 } from 'lucide-react';
+import { PageHero } from './ui';
 
 interface ProcedureCard {
   id: string;
@@ -154,7 +155,13 @@ export const BureaucracyGuide: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <PageHero
+        tone="menta"
+        eyebrow="Trámites"
+        title={<>Trámites<br />y vouchers</>}
+        subtitle="Los papeles que te ahorran plata: impuestos, hebreo, vivienda y turnos."
+      />
       
       {/* 1. Chips de Filtro (Todos, Impuestos, Hebreo, Vivienda, Turnos) */}
       <div className="flex flex-wrap items-center gap-2">
@@ -166,7 +173,7 @@ export const BureaucracyGuide: React.FC = () => {
               onClick={() => setActiveFilter(tab.id)}
               className={`min-h-[44px] px-4 sm:px-6 py-2.5 rounded-full font-bold text-sm sm:text-[15px] whitespace-nowrap transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-[#0E2559] text-white shadow-2xs'
+                  ? 'bg-ink text-white'
                   : 'bg-white hover:bg-slate-50 text-slate-700 border border-black/10'
               }`}
             >
@@ -185,16 +192,16 @@ export const BureaucracyGuide: React.FC = () => {
           return (
             <div 
               key={card.id}
-              className="bg-white rounded-3xl border border-black/10 p-6 sm:p-7 shadow-2xs flex flex-col justify-between transition-shadow hover:shadow-xs"
+              className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-7 flex flex-col justify-between transition-shadow hover:"
             >
               <div>
                 {/* Encabezado: Ícono púrpura de grupo + Título + Línea gris de cuándo */}
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-[#6B4FA0] text-white flex items-center justify-center shrink-0 shadow-2xs">
+                  <div className="w-12 h-12 rounded-2xl bg-mar text-white flex items-center justify-center shrink-0">
                     <Icon className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="text-lg sm:text-xl font-extrabold text-[#0E2559] leading-snug">
+                    <h3 className="text-lg sm:text-xl font-extrabold text-ink leading-snug">
                       {card.title}
                     </h3>
                     <p className="text-[14px] text-slate-600 mt-0.5">
@@ -207,7 +214,7 @@ export const BureaucracyGuide: React.FC = () => {
                 <div className="mt-5 space-y-3">
                   {card.steps.map((step, idx) => (
                     <div key={idx} className="flex items-center gap-3">
-                      <div className="w-6 h-6 rounded-full bg-[#6B4FA0] text-white text-xs font-black flex items-center justify-center shrink-0">
+                      <div className="w-6 h-6 rounded-full bg-mar text-white text-xs font-black flex items-center justify-center shrink-0">
                         {idx + 1}
                       </div>
                       <span className="text-[15px] sm:text-base text-slate-800 font-medium">
@@ -260,7 +267,7 @@ export const BureaucracyGuide: React.FC = () => {
 
                 <button
                   onClick={() => toggleDetails(card.id)}
-                  className="min-h-[44px] text-[#6B4FA0] font-bold hover:underline flex items-center gap-1 focus:outline-none cursor-pointer"
+                  className="min-h-[44px] text-mar font-bold hover:underline flex items-center gap-1 focus:outline-none cursor-pointer"
                 >
                   <span>{isExpanded ? 'Menos detalle' : 'Ver detalle'}</span>
                   {isExpanded ? (
@@ -277,12 +284,12 @@ export const BureaucracyGuide: React.FC = () => {
       </div>
 
       {/* 3. Franja verde al pie: "¿Quieres que alguien te acompañe? OLEI tiene voluntarios que hablan español." */}
-      <div className="bg-[#E7F6EE] border border-[#2A7050]/20 rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
+      <div className="bg-[#E7F6EE] border border-[#2A7050]/20 rounded-[28px] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#2A7050]/15 text-[#2A7050] flex items-center justify-center shrink-0">
             <HeartHandshake className="w-6 h-6" />
           </div>
-          <p className="text-[15px] sm:text-base font-semibold text-[#0E2559] leading-snug">
+          <p className="text-[15px] sm:text-base font-semibold text-ink leading-snug">
             ¿Quieres que alguien te acompañe? OLEI tiene voluntarios que hablan español.
           </p>
         </div>
@@ -291,7 +298,7 @@ export const BureaucracyGuide: React.FC = () => {
           href="https://olei.org.il"
           target="_blank"
           rel="noopener noreferrer"
-          className="min-h-[44px] px-6 py-2.5 bg-[#2A7050] hover:bg-[#235e43] text-white font-bold rounded-xl whitespace-nowrap transition shadow-2xs flex items-center justify-center gap-2 text-sm sm:text-[15px] shrink-0"
+          className="min-h-[44px] px-6 py-2.5 bg-[#2A7050] hover:bg-[#235e43] text-white font-bold rounded-full whitespace-nowrap transition flex items-center justify-center gap-2 text-sm sm:text-[15px] shrink-0"
         >
           <span>Contactar OLEI</span>
           <ExternalLink className="w-4 h-4" />

@@ -10,6 +10,7 @@ import {
   CheckSquare
 } from 'lucide-react';
 import { SourceBadge } from './SourceBadge';
+import { PageHero } from './ui';
 
 export const BituajLeumiGuide: React.FC = () => {
   const [selectedInjuryType, setSelectedInjuryType] = useState<'accident' | 'repetitive'>('accident');
@@ -73,10 +74,16 @@ export const BituajLeumiGuide: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <PageHero
+        tone="niebla"
+        eyebrow="Bituaj Leumi"
+        title={<>Me lastimé<br />trabajando</>}
+        subtitle="Qué hacer, qué formularios pedir y cómo reclamar al Bituaj Leumi."
+      />
       
       {/* 1. Franja roja */}
-      <div className="bg-rose-50/90 border border-rose-200 text-rose-950 rounded-2xl p-4 sm:p-5 flex items-center gap-3.5 shadow-2xs">
+      <div className="bg-rose-50/90 border border-rose-200 text-rose-950 rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
         <AlertTriangle className="w-5 h-5 text-rose-700 shrink-0" />
         <p className="font-bold text-sm sm:text-base leading-snug">
           Sin documentos médicos, Bituaj Leumi te devuelve el reclamo sin tratarlo.
@@ -84,12 +91,12 @@ export const BituajLeumiGuide: React.FC = () => {
       </div>
 
       {/* 2. Card: Qué hacer si te lesionas trabajando con roadmap de 4 pasos */}
-      <div className="bg-white rounded-3xl border border-black/10 p-6 sm:p-8 shadow-2xs space-y-6">
-        <h2 className="text-xl sm:text-2xl font-extrabold text-[#0E2559]">
+      <div className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-8 space-y-6">
+        <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] text-ink">
           Qué hacer si te lesionas trabajando
         </h2>
 
-        <p className="text-sm sm:text-[15px] font-bold text-[#0E2559]">
+        <p className="text-sm sm:text-[15px] font-bold text-ink">
           Los pasos son distintos según el tipo de lesión. Elige el tuyo:
         </p>
         <div className="grid grid-cols-2 bg-slate-100/70 p-1 rounded-2xl border border-black/5 gap-1 max-w-xl">
@@ -100,7 +107,7 @@ export const BituajLeumiGuide: React.FC = () => {
               onClick={() => setSelectedInjuryType(id)}
               className={`min-h-[56px] py-2 px-3 rounded-xl transition cursor-pointer text-center ${
                 selectedInjuryType === id
-                  ? 'bg-white text-[#0E2559] border border-[#6B4FA0] shadow-2xs'
+                  ? 'bg-white text-ink border border-mar'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -115,9 +122,9 @@ export const BituajLeumiGuide: React.FC = () => {
           {steps.map((st, idx) => (
             <React.Fragment key={st.num}>
               {st.isFinal ? (
-                <div className="bg-[#6B4FA0] text-white rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+                <div className="bg-mar text-white rounded-2xl p-5 flex flex-col justify-between">
                   <div>
-                    <div className="w-7 h-7 rounded-full bg-white text-[#6B4FA0] flex items-center justify-center font-black text-sm mb-3">
+                    <div className="w-7 h-7 rounded-full bg-white text-mar flex items-center justify-center font-black text-sm mb-3">
                       <Check className="w-4 h-4 stroke-[3]" />
                     </div>
                     <h3 className="text-base font-extrabold leading-snug">
@@ -129,12 +136,12 @@ export const BituajLeumiGuide: React.FC = () => {
                   </div>
                 </div>
               ) : (
-                <div className="bg-white border border-black/10 rounded-2xl p-5 shadow-2xs flex flex-col justify-between">
+                <div className="bg-white border border-black/10 rounded-2xl p-5 flex flex-col justify-between">
                   <div>
-                    <div className="w-7 h-7 rounded-full bg-[#6B4FA0] text-white flex items-center justify-center font-black text-xs mb-3">
+                    <div className="w-7 h-7 rounded-full bg-mar text-white flex items-center justify-center font-black text-xs mb-3">
                       {st.num}
                     </div>
-                    <h3 className="text-base font-extrabold text-[#0E2559] leading-snug">
+                    <h3 className="text-base font-extrabold text-ink leading-snug">
                       {st.title}
                     </h3>
                     <p className="text-xs sm:text-[13px] text-slate-600 mt-2 leading-relaxed">
@@ -158,8 +165,8 @@ export const BituajLeumiGuide: React.FC = () => {
           {steps.map((st, idx) => (
             <React.Fragment key={st.num}>
               {st.isFinal ? (
-                <div className="bg-[#6B4FA0] text-white rounded-2xl p-5 shadow-xs">
-                  <div className="w-7 h-7 rounded-full bg-white text-[#6B4FA0] flex items-center justify-center font-black text-sm mb-2.5">
+                <div className="bg-mar text-white rounded-2xl p-5">
+                  <div className="w-7 h-7 rounded-full bg-white text-mar flex items-center justify-center font-black text-sm mb-2.5">
                     <Check className="w-4 h-4 stroke-[3]" />
                   </div>
                   <h3 className="text-base font-extrabold leading-snug">
@@ -170,11 +177,11 @@ export const BituajLeumiGuide: React.FC = () => {
                   </p>
                 </div>
               ) : (
-                <div className="bg-white border border-black/10 rounded-2xl p-5 shadow-2xs">
-                  <div className="w-7 h-7 rounded-full bg-[#6B4FA0] text-white flex items-center justify-center font-black text-xs mb-2.5">
+                <div className="bg-white border border-black/10 rounded-2xl p-5">
+                  <div className="w-7 h-7 rounded-full bg-mar text-white flex items-center justify-center font-black text-xs mb-2.5">
                     {st.num}
                   </div>
-                  <h3 className="text-base font-extrabold text-[#0E2559] leading-snug">
+                  <h3 className="text-base font-extrabold text-ink leading-snug">
                     {st.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
@@ -195,7 +202,7 @@ export const BituajLeumiGuide: React.FC = () => {
         {/* Detalle desplegable */}
         {isDetailOpen && (
           <div className="mt-4 pt-4 border-t border-black/5 text-sm text-slate-700 space-y-2 bg-slate-50/80 p-5 rounded-2xl leading-relaxed">
-            <p className="font-bold text-[#0E2559]">Cuánto te pagan (Dmei Pgiá):</p>
+            <p className="font-bold text-ink">Cuánto te pagan (Dmei Pgiá):</p>
             <ul className="list-disc pl-5 space-y-1 text-slate-600 text-xs sm:text-sm">
               <li>Bituaj Leumi paga el 75% de tu sueldo promedio de los 3 meses previos, con un tope diario.</li>
               <li>Se paga desde el día siguiente al accidente, hasta 91 días (13 semanas).</li>
@@ -215,7 +222,7 @@ export const BituajLeumiGuide: React.FC = () => {
           </div>
           <button
             onClick={() => setIsDetailOpen(!isDetailOpen)}
-            className="min-h-[44px] text-[#6B4FA0] font-bold hover:underline flex items-center gap-1 cursor-pointer"
+            className="min-h-[44px] text-mar font-bold hover:underline flex items-center gap-1 cursor-pointer"
           >
             <span>{isDetailOpen ? 'Menos detalle' : 'Ver detalle'}</span>
             {isDetailOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -227,14 +234,14 @@ export const BituajLeumiGuide: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
         {/* Columna 1: Frase para el médico */}
-        <div className="bg-white rounded-3xl border border-black/10 p-6 sm:p-7 shadow-2xs flex flex-col justify-between space-y-5">
+        <div className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-7 flex flex-col justify-between space-y-5">
           <div className="space-y-4">
-            <h3 className="text-lg sm:text-xl font-extrabold text-[#0E2559]">
+            <h3 className="text-lg sm:text-xl font-extrabold text-ink">
               Frase para el médico{selectedInjuryType === 'repetitive' ? ' de familia' : ''}
             </h3>
 
             {/* Caja hebreo */}
-            <div className="bg-[#FBF3E6] border border-[#E8A33D]/30 rounded-2xl p-5 text-right font-hebrew text-lg sm:text-xl font-bold text-[#0E2559] leading-relaxed shadow-inner" lang="he" dir="rtl">
+            <div className="bg-[#FFF3D1] border border-sabra/30 rounded-2xl p-5 text-right font-hebrew text-lg sm:text-xl font-bold text-ink leading-relaxed shadow-inner" lang="he" dir="rtl">
               {activePhrase.hebrew}
             </div>
 
@@ -245,7 +252,7 @@ export const BituajLeumiGuide: React.FC = () => {
 
           <button
             onClick={handleCopyPhrase}
-            className="w-full min-h-[44px] bg-[#0E2559] hover:bg-[#1a3875] text-white font-bold rounded-xl flex items-center justify-center gap-2 transition shadow-2xs text-sm sm:text-[15px] cursor-pointer"
+            className="w-full min-h-[44px] bg-ink hover:bg-ink-2 text-white font-bold rounded-full flex items-center justify-center gap-2 transition text-sm sm:text-[15px] cursor-pointer"
           >
             {copiedPhrase ? (
               <>
@@ -262,9 +269,9 @@ export const BituajLeumiGuide: React.FC = () => {
         </div>
 
         {/* Columna 2: Documentos para presentar */}
-        <div className="bg-white rounded-3xl border border-black/10 p-6 sm:p-7 shadow-2xs flex flex-col justify-between space-y-5">
+        <div className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-7 flex flex-col justify-between space-y-5">
           <div className="space-y-4">
-            <h3 className="text-lg sm:text-xl font-extrabold text-[#0E2559]">
+            <h3 className="text-lg sm:text-xl font-extrabold text-ink">
               Documentos para presentar
             </h3>
 

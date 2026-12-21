@@ -188,7 +188,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
   return (
     <div ref={containerRef} className={`relative ${className}`}>
       <form onSubmit={handleAskNaturalLanguage} className="relative">
-        <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <Search className="w-5 h-5 text-gris absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
         <input
           type="text"
           value={searchTerm}
@@ -198,7 +198,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
           }}
           onFocus={() => setIsOpen(true)}
           placeholder="Busca un trámite o un tema: Kupá, Arnoná, Bituaj..."
-          className="w-full min-h-[44px] pl-10 pr-8 py-2.5 bg-white hover:bg-slate-50 focus:bg-white border border-black/10 focus:border-[#0E2559]/30 rounded-full text-xs sm:text-sm text-[#0E2559] placeholder-[#0E2559]/50 focus:outline-none transition shadow-2xs"
+          className="w-full min-h-[56px] pl-12 pr-10 py-3 bg-white border-2 border-ink rounded-full text-base sm:text-lg text-ink placeholder-gris focus:outline-none"
         />
         {searchTerm && (
           <button
@@ -216,7 +216,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
 
       {/* Dropdown Results */}
       {isOpen && searchTerm.trim().length >= 2 && (
-        <div className="absolute top-full left-0 right-0 mt-1.5 bg-white border border-gray-200 rounded-2xl shadow-xl z-50 overflow-hidden divide-y divide-gray-100 max-h-96 overflow-y-auto">
+        <div className="absolute top-full left-0 right-0 mt-2 bg-white text-ink border border-ink/10 rounded-3xl shadow-xl z-50 overflow-hidden divide-y divide-gray-100 max-h-96 overflow-y-auto">
           {/* Ask AI direct natural language action */}
           {ASSISTANT_ENABLED && (<div
             onClick={handleAskNaturalLanguage}

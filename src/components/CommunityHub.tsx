@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { CommunityStore, CommunityGroup, StoreContact } from '../types';
 import { enviarPropuesta } from '../lib/propuestas';
+import { PageHero } from './ui';
 
 interface CommunityHubProps {
   stores: CommunityStore[];
@@ -105,7 +106,15 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({ stores }) => {
   }, []);
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <PageHero
+        tone="sabra"
+        eyebrow="De la comunidad, para la comunidad"
+        title={<>Alfajores, yerba<br />y empanadas</>}
+        subtitle="Comercios latinos y emprendimientos de olim en todo Israel."
+        aside={<img src="/img/cafe.webp" alt="Mostrador de un café con gente pidiendo" className="absolute inset-0 w-full h-full object-cover" />}
+        asideClassName="relative min-h-[280px] sm:min-h-[420px]"
+      />
       
       {/* 1. Dos filas de chips: Categoría y Ciudad */}
       <div className="space-y-3">
@@ -120,8 +129,8 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({ stores }) => {
                 onClick={() => setSelectedCategory(cat)}
                 className={`min-h-[44px] px-4 sm:px-5 py-2.5 rounded-full font-bold whitespace-nowrap transition ${
                   isActive
-                    ? 'bg-[#0E2559] text-white shadow-2xs'
-                    : 'bg-white text-neutral-800 border border-neutral-200/90 hover:bg-neutral-50 shadow-2xs'
+                    ? 'bg-ink text-white'
+                    : 'bg-white text-neutral-800 border border-neutral-200/90 hover:bg-neutral-50'
                 }`}
               >
                 {cat}
@@ -141,8 +150,8 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({ stores }) => {
                 onClick={() => setSelectedCity(city)}
                 className={`min-h-[44px] px-4 py-2.5 rounded-full font-bold whitespace-nowrap flex items-center gap-1.5 transition ${
                   isActive
-                    ? 'bg-[#0E2559] text-white shadow-2xs'
-                    : 'bg-white text-neutral-800 border border-neutral-200/90 hover:bg-neutral-50 shadow-2xs'
+                    ? 'bg-ink text-white'
+                    : 'bg-white text-neutral-800 border border-neutral-200/90 hover:bg-neutral-50'
                 }`}
               >
                 {city !== 'Todo Israel' && (
@@ -171,7 +180,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({ stores }) => {
             return (
               <div
                 key={store.id}
-                className="bg-white rounded-3xl border border-black/10 p-5 sm:p-6 shadow-2xs flex flex-col justify-between hover:border-[#2A7050]/40 transition space-y-4"
+                className="bg-[#F4F5F9] rounded-[28px] p-5 sm:p-6 flex flex-col justify-between hover:border-[#2A7050]/40 transition space-y-4"
               >
                 {/* Cabecera de la ficha */}
                 <div className="space-y-3">
@@ -191,7 +200,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({ stores }) => {
                       </div>
                     )}
                     <div>
-                      <h3 className="font-extrabold text-[#0E2559] text-lg leading-tight">
+                      <h3 className="font-extrabold text-ink text-lg leading-tight">
                         {store.name}
                       </h3>
                       <p className="text-sm text-neutral-500 font-medium">
@@ -236,7 +245,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({ stores }) => {
                         target={c.type === 'phone' || c.type === 'email' ? undefined : '_blank'}
                         rel="noopener noreferrer"
                         className={i === 0
-                          ? 'min-h-[44px] bg-[#2A7050] hover:bg-[#235e43] text-white font-bold text-sm py-2.5 px-3 rounded-full flex items-center justify-center gap-2 transition shadow-2xs'
+                          ? 'min-h-[44px] bg-[#2A7050] hover:bg-[#235e43] text-white font-bold text-sm py-2.5 px-3 rounded-full flex items-center justify-center gap-2 transition'
                           : `min-w-0 min-h-[44px] border border-neutral-300 hover:border-neutral-400 bg-white hover:bg-neutral-50 text-neutral-800 font-bold text-sm py-2.5 px-3 rounded-full flex items-center justify-center gap-2 transition`}
                       >
                         <Icon className="w-4 h-4 shrink-0" />
@@ -253,13 +262,13 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({ stores }) => {
 
       {/* 4. Tarjeta con borde punteado: Grupos de WhatsApp por ciudad (solo con aportes activos) */}
       {SUBMISSIONS_ENABLED && (
-      <div className="border-2 border-dashed border-[#E8A33D]/60 bg-[#FFFDF9] rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xs">
+      <div className="border-2 border-dashed border-sabra/60 bg-[#FFFDF9] rounded-[28px] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <div className="w-12 h-12 rounded-2xl bg-[#2A7050]/10 text-[#2A7050] flex items-center justify-center shrink-0">
             <Users className="w-6 h-6" />
           </div>
           <div>
-            <h4 className="font-extrabold text-[#0E2559] text-base sm:text-lg">
+            <h4 className="font-extrabold text-ink text-base sm:text-lg">
               Grupos de WhatsApp por ciudad
             </h4>
             <p className="text-neutral-600 text-sm mt-0.5">
@@ -271,7 +280,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({ stores }) => {
         <button
           type="button"
           onClick={() => handleOpenAdd('group')}
-          className="min-h-[44px] border border-neutral-300 hover:border-neutral-400 bg-white hover:bg-neutral-50 text-[#0E2559] font-bold text-sm px-6 py-2.5 rounded-full transition shadow-2xs shrink-0 w-full sm:w-auto"
+          className="min-h-[44px] border border-neutral-300 hover:border-neutral-400 bg-white hover:bg-neutral-50 text-ink font-bold text-sm px-6 py-2.5 rounded-full transition shrink-0 w-full sm:w-auto"
         >
           Sumar mi grupo
         </button>
@@ -281,9 +290,9 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({ stores }) => {
       {/* Modal para sumar comercio o grupo */}
       {SUBMISSIONS_ENABLED && isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-xl space-y-4">
+          <div className="bg-white rounded-[28px] max-w-md w-full p-6 sm:p-7 shadow-xl space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-extrabold text-[#0E2559] text-xl">
+              <h3 className="font-extrabold text-ink text-xl">
                 {modalType === 'store' ? 'Sumar un comercio' : 'Sumar un grupo de WhatsApp'}
               </h3>
               <button
@@ -300,7 +309,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({ stores }) => {
                 <div className="w-12 h-12 rounded-full bg-green-100 text-[#2A7050] flex items-center justify-center mx-auto">
                   <Check className="w-6 h-6" />
                 </div>
-                <p className="font-extrabold text-[#0E2559] text-lg">
+                <p className="font-extrabold text-ink text-lg">
                   ¡Gracias por sumar a la comunidad!
                 </p>
                 <p className="text-sm text-neutral-600">
@@ -309,7 +318,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({ stores }) => {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="min-h-[44px] px-6 py-2 bg-[#2A7050] text-white font-bold rounded-xl text-sm"
+                  className="min-h-[44px] px-6 py-2 bg-[#2A7050] text-white font-bold rounded-full text-sm"
                 >
                   Entendido
                 </button>
@@ -349,7 +358,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({ stores }) => {
                     minLength={2}
                     maxLength={120}
                     placeholder={modalType === 'store' ? 'Ej. Alfajores del Sur' : 'Ej. Olim de Haifa'}
-                    className="w-full min-h-[44px] px-3.5 py-2 border border-neutral-300 rounded-xl focus:ring-2 focus:ring-[#2A7050] outline-none"
+                    className="w-full min-h-[44px] px-3.5 py-2 border border-neutral-300 rounded-full focus:ring-2 focus:ring-[#2A7050] outline-none"
                   />
                 </div>
                 <div>
@@ -363,7 +372,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({ stores }) => {
                     minLength={2}
                     maxLength={120}
                     placeholder="Ej. Tel Aviv / Merkaz"
-                    className="w-full min-h-[44px] px-3.5 py-2 border border-neutral-300 rounded-xl focus:ring-2 focus:ring-[#2A7050] outline-none"
+                    className="w-full min-h-[44px] px-3.5 py-2 border border-neutral-300 rounded-full focus:ring-2 focus:ring-[#2A7050] outline-none"
                   />
                 </div>
                 <div>
@@ -377,7 +386,7 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({ stores }) => {
                     minLength={3}
                     maxLength={300}
                     placeholder="https://..."
-                    className="w-full min-h-[44px] px-3.5 py-2 border border-neutral-300 rounded-xl focus:ring-2 focus:ring-[#2A7050] outline-none"
+                    className="w-full min-h-[44px] px-3.5 py-2 border border-neutral-300 rounded-full focus:ring-2 focus:ring-[#2A7050] outline-none"
                   />
                 </div>
                 <div>
@@ -393,20 +402,20 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({ stores }) => {
                   />
                 </div>
                 {sendError && (
-                  <p className="text-[#C0392B] font-bold text-sm">No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.</p>
+                  <p className="text-mada font-bold text-sm">No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.</p>
                 )}
                 <div className="pt-2 flex gap-2">
                   <button
                     type="button"
                     onClick={() => setIsModalOpen(false)}
-                    className="flex-1 min-h-[44px] border border-neutral-300 rounded-xl font-bold text-neutral-700 hover:bg-neutral-50"
+                    className="flex-1 min-h-[44px] border border-neutral-300 rounded-full font-bold text-neutral-700 hover:bg-neutral-50"
                   >
                     Cancelar
                   </button>
                   <button
                     type="submit"
                     disabled={sending}
-                    className="flex-1 min-h-[44px] bg-[#2A7050] text-white rounded-xl font-bold hover:bg-[#235e43] shadow-2xs disabled:opacity-60 flex items-center justify-center gap-2"
+                    className="flex-1 min-h-[44px] bg-[#2A7050] text-white rounded-full font-bold hover:bg-[#235e43] disabled:opacity-60 flex items-center justify-center gap-2"
                   >
                     {sending && <Loader2 className="w-4 h-4 animate-spin" />}
                     Enviar propuesta

@@ -430,260 +430,214 @@ export const DoctorsDirectory: React.FC<DoctorsDirectoryProps> = ({
     }
   };
 
+  const KUPA_TILE: Record<string, string> = { Clalit: 'bg-mar text-white', Maccabi: 'bg-verde text-white', Meuhedet: 'bg-sabra text-ink', Leumit: 'bg-lavanda text-ink', Privado: 'bg-niebla text-ink' };
+  const initials = (name: string) => name.replace(/^(Dra?\.|Lic\.|Prof\.)\s*/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+  const topSpecialties = useMemo(() => {
+    const counts: Record<string, number> = {};
+    verifiedDoctors.forEach((d) => { const g = specialtyGroup(d.specialty); counts[g] = (counts[g] || 0) + 1; });
+    return Object.entries(counts).sort((x, y) => y[1] - x[1]).slice(0, 7);
+  }, [verifiedDoctors]);
+  const topCities = useMemo(() => {
+    const counts: Record<string, number> = {};
+    verifiedDoctors.forEach((d) => { const c = normalizeCity(d.city); if (c) counts[c] = (counts[c] || 0) + 1; });
+    return Object.entries(counts).sort((x, y) => y[1] - x[1]).slice(0, 6);
+  }, [verifiedDoctors]);
+  const maxCity = topCities[0]?.[1] || 1;
+  const fmt = (n: number) => n.toLocaleString('es-AR');
+
   return (
-    <div className="space-y-6">
-      
-      {/* 2. Tarjeta de Filtros Superior */}
-      <div className="bg-white rounded-3xl p-5 sm:p-6 border border-black/10 shadow-2xs space-y-4">
-        
-        {/* Chips de Kupá */}
-        <div>
-          <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block mb-3">
-            TU KUPÁ
-          </span>
-          <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2">
-            {/* Todas */}
-            <button
-              onClick={() => setSelectedKupa('Todas')}
-              className={`min-h-[44px] px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition whitespace-nowrap cursor-pointer ${
-                selectedKupa === 'Todas'
-                  ? 'bg-[#0E2559] text-white shadow-2xs'
-                  : 'bg-white border border-black/10 text-slate-700 hover:bg-slate-50'
-              }`}
-            >
-              <span>Todas</span>
-              <span className={`text-[11px] sm:text-xs px-1.5 py-0.5 rounded-full ${selectedKupa === 'Todas' ? 'bg-white/20 text-white' : 'text-slate-600'}`}>
-                {kupaCounts.Todas}
-              </span>
-            </button>
-
-            {/* Kupot específicas */}
-            {(['Clalit', 'Maccabi', 'Meuhedet', 'Leumit', 'Privado'] as const).map((kupa) => {
-              const isSelected = selectedKupa === kupa;
-              const count = kupaCounts[kupa];
-              return (
-                <button
-                  key={kupa}
-                  onClick={() => setSelectedKupa(kupa)}
-                  className={`min-h-[44px] px-2.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 sm:gap-2 transition whitespace-nowrap cursor-pointer ${
-                    isSelected
-                      ? 'bg-[#0E2559] text-white shadow-2xs'
-                      : 'bg-white border border-black/10 text-slate-700 hover:bg-slate-50'
-                  }`}
-                >
-                  {kupa === 'Privado' ? (
-                    <span className={`w-2 h-2 rounded-full shrink-0 ${isSelected ? 'bg-white' : getKupaDotColor(kupa)}`} />
-                  ) : (
-                    <KupaMark kupa={kupa} light={isSelected} />
-                  )}
-                  <span>{kupa}</span>
-                  <span className={`text-[11px] sm:text-xs ${isSelected ? 'text-white/80' : 'text-slate-600'}`}>
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
+    <div className="flex flex-col gap-5 sm:gap-7">
+      {/* Encabezado con foto y elección de Kupá */}
+      <section className="flex flex-wrap rounded-[28px] sm:rounded-[36px] overflow-hidden bg-menta" aria-label="Encabezado">
+        <div className="flex-[999_1_560px] min-w-0 p-6 sm:p-12 flex flex-col gap-8">
+          <div>
+            <p className="mb-3 text-sm font-semibold text-[#136B45]">Directorio revisado contra las cartillas oficiales de cada Kupá</p>
+            <h1 className="dsp text-[clamp(3rem,7.4vw,7.5rem)]">Médicos que<br />hablan español</h1>
+            <p className="mt-4 text-lg sm:text-xl max-w-[46ch]">{fmt(kupaCounts.Todas)} médicos de las cuatro Kupot. Cada uno con el link a su ficha oficial, para que confirmes dirección y horario antes de ir.</p>
           </div>
-        </div>
-
-        {/* 3 Campos: Ciudad, Especialidad y Buscar por nombre */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
-          {/* Campo Ciudad */}
-          <div className="relative flex items-center bg-white border border-black/10 rounded-2xl px-3.5 py-2 min-h-[52px] hover:border-black/20 transition shadow-2xs">
-            <MapPin className="w-4 h-4 text-slate-600 shrink-0 mr-2.5" />
-            <div className="flex-1 min-w-0">
-              <span className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider leading-none">Ciudad</span>
-              <span className="block text-sm font-bold text-slate-900 truncate leading-tight mt-0.5">
-                {selectedCity === 'Todas' ? 'Todas' : selectedCity}
-              </span>
+          <div>
+            <p className="mb-3 font-semibold">¿De qué Kupá eres?</p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              {(['Maccabi', 'Clalit', 'Leumit', 'Meuhedet'] as const).map((kupa) => {
+                const on = selectedKupa === kupa;
+                return (
+                  <button
+                    key={kupa}
+                    type="button"
+                    onClick={() => setSelectedKupa(on ? 'Todas' : kupa)}
+                    aria-pressed={on}
+                    className={`text-left rounded-[22px] px-4 py-3.5 flex flex-col gap-1 transition ${on ? 'bg-ink text-white' : 'bg-white hover:-translate-y-0.5'}`}
+                  >
+                    <span className="dsp text-[2.6rem]">{kupaCounts[kupa]}</span>
+                    <span className="font-semibold">{kupa}</span>
+                  </button>
+                );
+              })}
             </div>
-            <ChevronDown className="w-4 h-4 text-slate-500 shrink-0 ml-2" />
-            <select
-              value={selectedCity}
-              onChange={(e) => setSelectedCity(e.target.value)}
-              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-              aria-label="Filtrar por ciudad"
-            >
-              {cities.map((c) => (
-                <option key={c} value={c}>
-                  {c === 'Todas' ? 'Todas las Ciudades' : c}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Campo Especialidad */}
-          <div className="relative flex items-center bg-white border border-black/10 rounded-2xl px-3.5 py-2 min-h-[52px] hover:border-black/20 transition shadow-2xs">
-            <Stethoscope className="w-4 h-4 text-slate-600 shrink-0 mr-2.5" />
-            <div className="flex-1 min-w-0">
-              <span className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider leading-none">Especialidad</span>
-              <span className="block text-sm font-bold text-slate-900 truncate leading-tight mt-0.5">
-                {selectedSpecialty === 'Todas' ? 'Todas' : selectedSpecialty}
-              </span>
-            </div>
-            <ChevronDown className="w-4 h-4 text-slate-500 shrink-0 ml-2" />
-            <select
-              value={selectedSpecialty}
-              onChange={(e) => setSelectedSpecialty(e.target.value)}
-              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-              aria-label="Filtrar por especialidad"
-            >
-              {specialties.map((s) => (
-                <option key={s} value={s}>
-                  {s === 'Todas' ? 'Todas las Especialidades' : s}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Campo Buscar por nombre */}
-          <div className="relative flex items-center bg-white border border-black/10 rounded-2xl px-3.5 py-2 min-h-[52px] hover:border-black/20 transition shadow-2xs">
-            <Search className="w-4 h-4 text-slate-600 shrink-0 mr-2.5" />
-            <input
-              type="text"
-              placeholder="Buscar por nombre"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full h-10 text-sm font-bold text-slate-900 placeholder:text-slate-500 placeholder:font-normal bg-transparent focus:outline-none"
-            />
-          </div>
-        </div>
-
-      </div>
-
-      {/* 4. Encabezado de Resultados: "Médicos en X" y "Mostrando X de Y" */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pt-2">
-        <h2 className="text-xl sm:text-2xl font-extrabold text-[#0E2559]">
-          {selectedCity === 'Todas' ? 'Médicos en Español' : `Médicos en ${selectedCity}`}
-        </h2>
-        <p className="text-sm font-medium text-slate-600">
-          Mostrando {Math.min(visibleCount, filteredDoctors.length)} de {filteredDoctors.length}
-        </p>
-      </div>
-
-      {/* 5. Grilla de Fichas Compactas (3 por fila en notebook, 1 en celular) */}
-      {filteredDoctors.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          {filteredDoctors.slice(0, visibleCount).map((doc) => {
-            const primaryKupa = doc.kupot[0] || 'Clalit';
-            const cleanPhone = (doc.phone || '').replace(/[^0-9*]/g, '');
-
-            return (
-              <div
-                key={doc.id}
-                className="bg-white rounded-3xl border border-black/10 p-5 sm:p-6 shadow-2xs flex flex-col justify-between hover:border-black/20 transition"
-              >
-                <div>
-                  {/* Fila superior: Chip de la Kupá y "Verificado en [Kupá]" */}
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className={`text-xs font-bold pl-1 pr-3 py-1 rounded-full inline-flex items-center gap-1.5 ${getKupaBadgeColor(primaryKupa)}`}>
-                      <KupaMark kupa={primaryKupa} light />
-                      {primaryKupa}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-[#2A7050]">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#2A7050]" />
-                      <span>Verificado en {primaryKupa}</span>
-                    </span>
-                  </div>
-
-                  {/* Nombre del profesional */}
-                  <h3 className="text-lg font-extrabold text-[#0E2559] mt-3 leading-snug">
-                    {doc.name}
-                  </h3>
-
-                  {/* Especialidad */}
-                  <p className="text-sm font-medium text-slate-600 mt-1">
-                    {doc.specialty}
-                  </p>
-
-                  {/* Ciudad */}
-                  <div className="flex items-center gap-1.5 text-xs sm:text-[13px] text-slate-600 mt-2.5">
-                    <MapPin className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                    <span>{normalizeCity(doc.city)}</span>
-                  </div>
-                </div>
-
-                {/* Botones: Llamar (al médico o a su Kupá) y Ficha oficial (solo si existe) */}
-                <div className={`grid gap-2.5 mt-5 pt-2 ${doc.officialLink ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                  {(cleanPhone || KUPA_PHONE[primaryKupa]) && (
-                    <a
-                      href={`tel:${cleanPhone || KUPA_PHONE[primaryKupa]}`}
-                      className="min-h-[44px] bg-[#0E2559] hover:bg-[#1a3875] text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 transition shadow-2xs"
-                    >
-                      <Phone className="w-4 h-4 fill-current" />
-                      <span>{cleanPhone ? 'Llamar' : `Llamar a ${primaryKupa}`}</span>
-                    </a>
-                  )}
-                  {doc.officialLink && (
-                    <a
-                      href={doc.officialLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="min-h-[44px] bg-white border border-black/10 hover:bg-slate-50 text-slate-800 font-bold text-sm rounded-xl flex items-center justify-center gap-2 transition"
-                    >
-                      <ExternalLink className="w-4 h-4 text-slate-600" />
-                      <span>Ficha oficial</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      ) : (
-        <div className="text-center py-12 bg-white rounded-3xl border border-black/10 p-8 max-w-xl mx-auto shadow-2xs">
-          <Stethoscope className="w-12 h-12 text-[#1F5F8B] mx-auto mb-3" />
-          <h3 className="text-lg font-extrabold text-[#0E2559]">
-            No encontramos médicos con los filtros seleccionados
-          </h3>
-          <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-            Intenta cambiar de Kupá o seleccionar "Todas las Ciudades".
-          </p>
-          <button
-            onClick={() => {
-              setSelectedKupa('Todas');
-              setSelectedCity('Todas');
-              setSelectedSpecialty('Todas');
-              setSearchTerm('');
-            }}
-            className="mt-5 min-h-[44px] px-5 bg-[#0E2559] hover:bg-[#1a3875] text-white font-bold text-sm rounded-xl transition"
-          >
-            Restablecer filtros
-          </button>
-        </div>
-      )}
-
-      {/* Botón "Ver más médicos" que suma 12 más */}
-      {visibleCount < filteredDoctors.length && (
-        <div className="flex justify-center pt-2">
-          <button
-            onClick={() => setVisibleCount((prev) => prev + 12)}
-            className="min-h-[44px] px-6 py-2.5 bg-white border border-black/10 hover:bg-slate-50 text-[#0E2559] font-bold text-sm rounded-full flex items-center gap-2 shadow-2xs transition cursor-pointer"
-          >
-            <span>Ver más médicos</span>
-            <ChevronDown className="w-4 h-4 text-slate-600" />
-          </button>
-        </div>
-      )}
-
-      {/* 7. Franja al pie de verificación y recomendación */}
-      <div className="bg-[#1F5F8B]/10 border border-[#1F5F8B]/20 rounded-2xl p-4 sm:p-5 flex items-center gap-3 text-slate-800 text-sm sm:text-base font-medium mt-6">
-        <CheckCircle2 className="w-5 h-5 text-[#1F5F8B] shrink-0" />
-        <p className="flex-1">
-          Cada médico está verificado en la ficha oficial de su Kupá.
-          {SUBMISSIONS_ENABLED && (
-            <>
-              {' '}¿Te atendió otro que habla español?{' '}
-              <button
-                onClick={openAddDoctorModal}
-                className="text-[#1F5F8B] font-bold underline hover:text-[#0E2559] cursor-pointer"
-              >
-                Recomiéndalo.
+            {kupaCounts.Privado > 0 && (
+              <button type="button" onClick={() => setSelectedKupa(selectedKupa === 'Privado' ? 'Todas' : 'Privado')} aria-pressed={selectedKupa === 'Privado'} className={`mt-3 min-h-[44px] px-4 rounded-full text-[15px] font-semibold ${selectedKupa === 'Privado' ? 'bg-ink text-white' : 'bg-white/70'}`}>
+                Consulta privada ({kupaCounts.Privado})
               </button>
-            </>
+            )}
+          </div>
+        </div>
+        <div className="flex-[1_1_360px] relative min-h-[300px] sm:min-h-[420px]">
+          <img src="/img/medico.webp" alt="Un médico le explica algo a una madre y su hijo en el consultorio" className="absolute inset-0 w-full h-full object-cover" />
+          <div className="absolute left-5 right-5 bottom-5 sm:left-6 sm:bottom-6 max-w-[310px] bg-white rounded-[22px] p-4 shadow-[0_14px_36px_rgba(18,19,24,0.25)] text-[15px] leading-snug">
+            <p className="font-bold mb-1">Cómo revisamos cada médico</p>
+            <p className="text-[#3F3D56]">Comparamos sus datos con la cartilla oficial de su Kupá. Si ya no figura, lo sacamos del directorio.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Filtros */}
+      <section aria-label="Filtros" className="flex flex-col gap-4 pt-2">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <label className="sr-only" htmlFor="doc-city">Ciudad</label>
+          <select
+            id="doc-city"
+            value={selectedCity}
+            onChange={(e) => setSelectedCity(e.target.value)}
+            className="min-h-[52px] pl-5 pr-10 rounded-full border-2 border-ink bg-white font-semibold text-base"
+          >
+            {cities.map((c) => (
+              <option key={c} value={c}>{c === 'Todas' ? 'Todas las ciudades' : c}</option>
+            ))}
+          </select>
+          <label className="sr-only" htmlFor="doc-search">Buscar por nombre</label>
+          <input
+            id="doc-search"
+            type="search"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="Buscar por nombre o especialidad"
+            className="min-h-[52px] px-5 rounded-full border-2 border-[#D9DCE3] bg-white text-base flex-[1_1_240px] min-w-0 max-w-[420px]"
+          />
+          <p className="ml-auto text-gris" aria-live="polite">
+            <strong className="text-ink">{fmt(filteredDoctors.length)} {filteredDoctors.length === 1 ? 'médico' : 'médicos'}</strong>
+            {selectedCity !== 'Todas' ? ` en ${selectedCity}` : ''}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => setSelectedSpecialty('Todas')} aria-pressed={selectedSpecialty === 'Todas'} className={`min-h-[44px] px-4 rounded-full text-[15px] font-semibold ${selectedSpecialty === 'Todas' ? 'bg-ink text-white' : 'bg-niebla hover:bg-[#E2E5EE]'}`}>
+            Todas las especialidades
+          </button>
+          {topSpecialties.map(([sp, n]) => (
+            <button key={sp} type="button" onClick={() => setSelectedSpecialty(selectedSpecialty === sp ? 'Todas' : sp)} aria-pressed={selectedSpecialty === sp} className={`min-h-[44px] px-4 rounded-full text-[15px] font-semibold ${selectedSpecialty === sp ? 'bg-ink text-white' : 'bg-niebla hover:bg-[#E2E5EE]'}`}>
+              {sp} <span className={selectedSpecialty === sp ? 'text-white/70 font-normal' : 'text-gris font-normal'}>{n}</span>
+            </button>
+          ))}
+          <label className="sr-only" htmlFor="doc-spec">Otra especialidad</label>
+          <select
+            id="doc-spec"
+            value={topSpecialties.some(([sp]) => sp === selectedSpecialty) || selectedSpecialty === 'Todas' ? '' : selectedSpecialty}
+            onChange={(e) => setSelectedSpecialty(e.target.value || 'Todas')}
+            className="min-h-[44px] pl-4 pr-9 rounded-full bg-niebla text-[15px] font-semibold"
+          >
+            <option value="">Otra especialidad…</option>
+            {specialties.filter((sp) => sp !== 'Todas').map((sp) => (
+              <option key={sp} value={sp}>{sp}</option>
+            ))}
+          </select>
+        </div>
+      </section>
+
+      {/* Resultados + columna de ayuda */}
+      <section className="flex flex-wrap gap-5 sm:gap-6 items-start">
+        <div className="flex-[999_1_600px] min-w-0">
+          {filteredDoctors.length > 0 ? (
+            <ul className="flex flex-col gap-3">
+              {filteredDoctors.slice(0, visibleCount).map((doc) => {
+                const primaryKupa = doc.kupot[0] || 'Clalit';
+                const cleanPhone = (doc.phone || '').replace(/[^0-9*]/g, '');
+                const callNumber = cleanPhone || KUPA_PHONE[primaryKupa];
+                return (
+                  <li key={doc.id} className="flex flex-wrap items-center gap-x-5 gap-y-4 rounded-[26px] bg-[#F4F5F9] p-5 sm:px-6">
+                    <span aria-hidden="true" className={`dsp shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center text-2xl ${KUPA_TILE[primaryKupa] || 'bg-niebla'}`} style={{ fontStretch: '75%' }}>
+                      {initials(doc.name)}
+                    </span>
+                    <div className="flex-[1_1_240px] min-w-0">
+                      <h3 className="text-xl font-bold leading-tight">{doc.name}</h3>
+                      <p className="text-[#3F3D56]">{doc.specialty}</p>
+                      <div className="flex flex-wrap gap-1.5 mt-2">
+                        {doc.kupot.map((k) => (
+                          <span key={k} className={`text-[13px] font-semibold px-2.5 py-1 rounded-full ${KUPA_TILE[k] || 'bg-white'}`}>{k}</span>
+                        ))}
+                        <span className="text-[13px] font-semibold px-2.5 py-1 rounded-full bg-white text-[#136B45]">Habla español</span>
+                        <span className="text-[13px] px-2.5 py-1 rounded-full bg-white text-[#3F3D56]">{normalizeCity(doc.city)}</span>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-2 w-full sm:w-auto">
+                      {callNumber && (
+                        <a href={`tel:${callNumber}`} className="flex-1 sm:flex-none min-h-[48px] px-5 inline-flex items-center justify-center gap-2 rounded-full bg-ink text-white font-semibold whitespace-nowrap">
+                          <Phone className="w-4 h-4" aria-hidden="true" />
+                          {cleanPhone ? `Llamar ${doc.phone}` : `Llamar a ${primaryKupa} ${KUPA_PHONE[primaryKupa]}`}
+                        </a>
+                      )}
+                      {doc.officialLink && (
+                        <a href={doc.officialLink} target="_blank" rel="noopener noreferrer" className="flex-1 sm:flex-none min-h-[48px] px-5 inline-flex items-center justify-center gap-2 rounded-full bg-white font-semibold whitespace-nowrap">
+                          Ficha oficial <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <div className="rounded-[28px] bg-sabra p-8">
+              <p className="dsp text-4xl mb-3">No hay médicos con esos filtros</p>
+              <p className="mb-5">Prueba con otra Kupá, con todas las ciudades o con otra especialidad.</p>
+              <button
+                type="button"
+                onClick={() => { setSelectedKupa('Todas'); setSelectedCity('Todas'); setSelectedSpecialty('Todas'); setSearchTerm(''); }}
+                className="min-h-[48px] px-6 rounded-full bg-ink text-white font-bold"
+              >
+                Ver todos los médicos
+              </button>
+            </div>
           )}
-        </p>
-      </div>
+          {visibleCount < filteredDoctors.length && (
+            <div className="text-center pt-5">
+              <button type="button" onClick={() => setVisibleCount((prev) => prev + 12)} className="min-h-[52px] px-7 rounded-full border-2 border-ink font-semibold">
+                Ver {Math.min(12, filteredDoctors.length - visibleCount)} más ({fmt(filteredDoctors.length - visibleCount)} restantes)
+              </button>
+            </div>
+          )}
+        </div>
+
+        <aside className="flex-[1_1_320px] min-w-0 flex flex-col gap-4">
+          <div className="rounded-[28px] bg-ink text-white p-6 sm:p-7">
+            <p className="dsp text-[2.6rem] mb-4">Antes de ir</p>
+            <ol className="flex flex-col gap-3.5 text-[15px] leading-snug">
+              <li className="flex gap-3"><span className="dsp text-sabra text-2xl w-5 shrink-0">1</span><span>Llama o mira la ficha oficial: los médicos cambian de clínica.</span></li>
+              <li className="flex gap-3"><span className="dsp text-sabra text-2xl w-5 shrink-0">2</span><span>Pide turno por la línea de tu Kupá: Clalit {KUPA_PHONE.Clalit}, Maccabi {KUPA_PHONE.Maccabi}, Meuhedet {KUPA_PHONE.Meuhedet} y Leumit {KUPA_PHONE.Leumit}.</span></li>
+              <li className="flex gap-3"><span className="dsp text-sabra text-2xl w-5 shrink-0">3</span><span>Lleva tu Teudat Zehut o la tarjeta de la Kupá.</span></li>
+            </ol>
+          </div>
+          <div className="rounded-[28px] bg-lavanda p-6">
+            <p className="font-bold text-lg mb-4">Dónde hay más médicos en español</p>
+            <ul className="flex flex-col gap-2.5">
+              {topCities.map(([city, n]) => (
+                <li key={city}>
+                  <button type="button" onClick={() => setSelectedCity(city)} className="w-full grid grid-cols-[110px_1fr_34px] items-center gap-2.5 text-[15px] text-left">
+                    <span className="truncate">{city}</span>
+                    <span className="h-3 rounded-full bg-white overflow-hidden"><span className="block h-full rounded-full bg-mar" style={{ width: `${(n / maxCity) * 100}%` }} /></span>
+                    <span className="text-right font-semibold">{n}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {SUBMISSIONS_ENABLED && (
+            <div className="rounded-[28px] bg-sabra p-6">
+              <p className="dsp text-4xl mb-2">¿Falta tu médico?</p>
+              <p className="mb-4 text-[15px]">Si conoces a un médico que atiende en español y no está acá, recomiéndalo. Lo verificamos en la ficha oficial antes de sumarlo.</p>
+              <button type="button" onClick={openAddDoctorModal} className="min-h-[48px] px-5 rounded-full bg-ink text-white font-semibold">Recomendar un médico</button>
+            </div>
+          )}
+        </aside>
+      </section>
 
       {/* Modal para Recomendar Médico */}
       {SUBMISSIONS_ENABLED && modalMode && (
