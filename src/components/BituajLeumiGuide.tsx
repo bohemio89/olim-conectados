@@ -112,7 +112,7 @@ export const BituajLeumiGuide: React.FC = () => {
               }`}
             >
               <span className="block text-sm sm:text-[15px] font-bold">{label}</span>
-              <span className="block text-[11px] sm:text-xs font-medium text-slate-600">{hint}</span>
+              <span className="block text-xs font-medium text-slate-600">{hint}</span>
             </button>
           ))}
         </div>

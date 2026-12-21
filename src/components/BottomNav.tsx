@@ -57,7 +57,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
             type="button"
             onClick={() => onNavigateToTab(item.id)}
             aria-current={isActive ? 'page' : undefined}
-            className={`flex flex-col items-center justify-center gap-0.5 min-h-[44px] rounded-full text-[11px] font-semibold ${
+            className={`flex flex-col items-center justify-center gap-0.5 min-h-[44px] rounded-full text-xs font-semibold ${
               isActive ? 'text-sabra' : item.isEmergency ? 'text-[#FF8A93]' : 'text-white/85'
             }`}
           >

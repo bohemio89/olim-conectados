@@ -142,7 +142,7 @@ export const CrisisCivilGuide: React.FC = () => {
 
           {/* Campo: Llevo en Israel [N] meses */}
           <div className="w-full md:w-56 shrink-0">
-            <span className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">
+            <span className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
               Llevo en Israel
             </span>
             <div className="bg-white border border-black/10 rounded-2xl px-4 py-2 flex items-center justify-between min-h-[50px]">
@@ -306,7 +306,7 @@ export const CrisisCivilGuide: React.FC = () => {
               { label: '2º sueldo', value: secondarySalary, set: setSecondarySalary },
             ].map(({ label, value, set }) => (
               <label key={label} className="block min-w-0">
-                <span className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">
+                <span className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">
                   {label}
                 </span>
                 <span className="bg-white border border-black/10 rounded-2xl px-3 py-2 flex items-center gap-1.5 min-h-[50px]">

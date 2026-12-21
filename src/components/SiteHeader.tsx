@@ -80,18 +80,18 @@ export const SiteHeader: React.FC<Props> = ({ activeTab, onNavigateToTab, onSend
     <a
       href="/"
       onClick={(e) => { e.preventDefault(); go('home'); }}
-      className="flex items-center gap-2 shrink-0 rounded-xl"
+      className="flex items-center gap-1.5 sm:gap-2 shrink-0 rounded-xl min-h-[44px]"
       aria-label="Olim Conectados, ir al inicio"
     >
-      <LogoSymbol className="w-9 h-9 shrink-0" />
-      <span className="font-extrabold text-[17px] sm:text-lg tracking-tight text-[#0E2559] whitespace-nowrap">Olim Conectados</span>
+      <LogoSymbol className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
+      <span className="font-extrabold text-[16px] sm:text-lg tracking-tight text-[#0E2559] whitespace-nowrap">Olim Conectados</span>
     </a>
   );
 
   return (
     <>
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-ink/[0.06]">
-        <div ref={navRef} className="max-w-[1360px] mx-auto px-4 sm:px-8 h-[68px] flex items-center gap-4 lg:gap-6">
+        <div ref={navRef} className="max-w-[1360px] mx-auto px-3 sm:px-8 h-[64px] sm:h-[68px] flex items-center gap-2 sm:gap-4 lg:gap-6">
           {Logo}
 
           {/* Navegación de escritorio */}
@@ -143,11 +143,11 @@ export const SiteHeader: React.FC<Props> = ({ activeTab, onNavigateToTab, onSend
             })}
           </nav>
 
-          <div className="flex items-center gap-2 ml-auto">
+          <div className="flex items-center gap-1.5 sm:gap-2 ml-auto shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="w-11 h-11 rounded-full bg-niebla flex items-center justify-center hover:bg-[#E2E5EE]"
+              className="hidden min-[380px]:flex w-11 h-11 rounded-full bg-niebla items-center justify-center hover:bg-[#E2E5EE]"
               aria-label="Buscar en el sitio"
             >
               <Search className="w-5 h-5" aria-hidden="true" />
@@ -161,7 +161,7 @@ export const SiteHeader: React.FC<Props> = ({ activeTab, onNavigateToTab, onSend
             >
               {isLargeText ? 'Texto normal' : 'Texto grande'}
             </button>
-            <a href="tel:101" className="min-h-[44px] px-4 inline-flex items-center rounded-full bg-mada text-white font-bold text-sm whitespace-nowrap">
+            <a href="tel:101" aria-label="Urgencia médica: llamar al 101" className="min-h-[44px] min-w-[44px] px-3.5 sm:px-4 inline-flex items-center justify-center rounded-full bg-mada text-white font-bold text-sm whitespace-nowrap">
               <span className="hidden sm:inline">Urgencia&nbsp;</span>101
             </a>
             <button
@@ -179,13 +179,21 @@ export const SiteHeader: React.FC<Props> = ({ activeTab, onNavigateToTab, onSend
       {/* Menú completo en celular y tablet */}
       {menuOpen && (
         <div className="fixed inset-0 z-50 bg-white overflow-y-auto lg:hidden" role="dialog" aria-modal="true" aria-label="Menú">
-          <div className="px-4 sm:px-8 h-[68px] flex items-center justify-between border-b border-ink/[0.06]">
+          <div className="px-3 sm:px-8 h-[64px] sm:h-[68px] flex items-center justify-between border-b border-ink/[0.06]">
             {Logo}
             <button type="button" onClick={() => setMenuOpen(false)} className="w-11 h-11 rounded-full bg-niebla flex items-center justify-center" aria-label="Cerrar el menú">
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
           <div className="px-4 sm:px-8 py-6 flex flex-col gap-7 pb-28">
+            <button
+              type="button"
+              onClick={() => { setMenuOpen(false); setSearchOpen(true); }}
+              className="w-full min-h-[56px] px-5 flex items-center gap-3 rounded-full border-2 border-ink text-left text-[17px] text-gris"
+            >
+              <Search className="w-5 h-5 text-ink" aria-hidden="true" />
+              Buscar en el sitio
+            </button>
             {NAV.map((g) => (
               <div key={g.label}>
                 {g.tab ? (
@@ -231,6 +239,7 @@ export const SiteHeader: React.FC<Props> = ({ activeTab, onNavigateToTab, onSend
               onNavigateToTab={(t) => go(t)}
               onSendToChat={(q) => { setSearchOpen(false); onSendQueryToChat?.(q); }}
               className="w-full"
+              autoFocus
             />
             <p className="mt-6 mb-2 text-sm font-semibold text-gris">Lo más buscado</p>
             <div className="flex flex-wrap gap-2">

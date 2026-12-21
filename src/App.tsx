@@ -215,7 +215,7 @@ export default function App() {
             {/* Dirección que no existe */}
             {activeTab === 'notfound' && (
               <div className="rounded-[36px] bg-sabra p-8 sm:p-12">
-                <h1 className="dsp text-[clamp(3rem,7vw,6rem)]">No encontramos esta página</h1>
+                <h1 className="dsp text-[clamp(2.4rem,7vw,6rem)] break-words">No encontramos esta página</h1>
                 <p className="mt-4 text-lg max-w-[46ch]">Puede que el enlace esté mal escrito o que la sección haya cambiado de lugar.</p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   {[['home', 'Ir al inicio'], ['doctors', 'Médicos en español'], ['bureaucracy', 'Trámites'], ['emergency', 'Guardia y Miún']].map(([id, label]) => (
@@ -287,7 +287,7 @@ export default function App() {
         </main>
         <footer className="mt-6">
           <CityLine className="block w-full h-[70px] sm:h-[110px]" />
-          <div className="bg-mar text-white pb-24 lg:pb-0">
+          <div className="bg-mar text-white pb-16 lg:pb-0">
             <div className="max-w-[1360px] mx-auto px-5 sm:px-8 py-10 sm:py-12 flex flex-wrap gap-x-16 gap-y-8">
               <div className="flex-[999_1_460px] min-w-0">
                 <div className="flex items-center gap-3 mb-4">

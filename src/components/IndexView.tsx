@@ -378,7 +378,7 @@ export const IndexView: React.FC<IndexViewProps> = ({
             { tab: 'business-plan', tag: 'Negocios', title: 'Quiero emprender', text: 'Asesoría gratuita del Ministerio de Aliá para abrir tu negocio.', cls: 'bg-sabra', art: 'local' },
             { tab: 'community', tag: 'Comunidad', title: 'Busco comunidad', text: 'Comercios latinos, salidas y fiestas en todo Israel.', cls: 'bg-menta', art: 'mate' },
           ].map((p) => (
-            <a key={p.tab} href="#" onClick={go(p.tab)} className={`rounded-[24px] sm:rounded-[28px] p-5 sm:p-7 min-h-[230px] sm:min-h-[300px] flex flex-col justify-between gap-5 hover:-translate-y-1 transition ${p.cls}`}>
+            <a key={p.tab} href="#" onClick={go(p.tab)} className={`rounded-[24px] sm:rounded-[28px] p-4 sm:p-7 min-h-[230px] sm:min-h-[300px] flex flex-col justify-between gap-5 hover:-translate-y-1 transition ${p.cls}`}>
               <span className="text-sm font-semibold">{p.tag}</span>
               <svg aria-hidden="true" viewBox="0 0 120 96" className="w-24 sm:w-28 h-auto">
                 {p.art === 'valija' && (<><rect x="22" y="30" width="76" height="58" rx="12" fill="#FFC23D" /><rect x="44" y="16" width="32" height="18" rx="6" fill="none" stroke="#fff" strokeWidth="6" /><rect x="22" y="52" width="76" height="8" fill="#121318" opacity=".18" /><path d="M96 20l6-8M104 28l10-2" stroke="#fff" strokeWidth="4" strokeLinecap="round" /></>)}
@@ -387,7 +387,7 @@ export const IndexView: React.FC<IndexViewProps> = ({
                 {p.art === 'mate' && (<><path d="M36 40h48l-6 44a8 8 0 0 1-8 7H50a8 8 0 0 1-8-7z" fill="#2148D6" /><path d="M70 40l14-30" stroke="#121318" strokeWidth="5" strokeLinecap="round" /><ellipse cx="60" cy="40" rx="24" ry="6" fill="#1E9E66" /></>)}
               </svg>
               <span>
-                <span className="dsp block text-[2.1rem] sm:text-[2.8rem]">{p.title}</span>
+                <span className="dsp block text-[clamp(1.4rem,7.2vw,2.8rem)]">{p.title}</span>
                 <span className="block mt-2 text-[15px] leading-snug">{p.text}</span>
               </span>
             </a>
@@ -401,7 +401,7 @@ export const IndexView: React.FC<IndexViewProps> = ({
           <div>
             <p className="mb-2 text-sabra font-semibold">
               Línea: {aliyahType.toLowerCase()}{' '}
-              <button type="button" onClick={cycleAliyahType} className="ml-2 underline underline-offset-4 text-white/80 hover:text-white">Cambiar</button>
+              <button type="button" onClick={cycleAliyahType} className="ml-1 min-h-[44px] px-2 inline-flex items-center underline underline-offset-4 text-white/80 hover:text-white">Cambiar</button>
             </p>
             <h2 id="linea" className="dsp text-[clamp(2.6rem,6vw,5.75rem)]">Tu línea de Aliá</h2>
           </div>
@@ -421,10 +421,10 @@ export const IndexView: React.FC<IndexViewProps> = ({
                   <span className={`flex items-center justify-center w-[62px] h-[62px] rounded-full border-[6px] font-bold text-ink ${done ? 'bg-sabra border-sabra' : here ? 'bg-white border-sabra' : 'bg-ink border-[#4A4D57]'}`}>{done ? '✓' : ''}</span>
                   <p className={`mt-4 text-sm font-semibold ${done || here ? 'text-sabra' : 'text-[#8A8E99]'}`}>{here ? 'Estás acá' : `Etapa ${stg.stageNumber}`}</p>
                   <h3 className="text-xl font-bold mb-3">{stg.name}</h3>
-                  <ul className="flex flex-col gap-1.5">
+                  <ul className="flex flex-col">
                     {stg.steps.map((st) => (
                       <li key={st.id}>
-                        <button type="button" onClick={() => toggleStepCompleted(st.id)} aria-pressed={!!completedSteps[st.id]} className="flex gap-2 items-start text-left text-[15px] text-[#C9CCD6] hover:text-white min-h-[32px]">
+                        <button type="button" onClick={() => toggleStepCompleted(st.id)} aria-pressed={!!completedSteps[st.id]} className="flex gap-2 items-start text-left text-[15px] text-[#C9CCD6] hover:text-white min-h-[44px] py-2">
                           <span aria-hidden="true" className={completedSteps[st.id] ? 'text-sabra' : 'text-[#6B6F7B]'}>{completedSteps[st.id] ? '✓' : '○'}</span>
                           <span className={completedSteps[st.id] ? 'line-through' : ''}>{st.shortTitle}</span>
                         </button>

@@ -35,7 +35,7 @@ const KUPA_DOT: Record<string, string> = {
 };
 
 const KupaMark: React.FC<{ kupa: string; size?: 'sm' | 'md'; light?: boolean }> = ({ kupa, size = 'sm', light = false }) => {
-  const dim = size === 'md' ? 'w-7 h-7 text-xs' : 'w-5 h-5 text-[10px]';
+  const dim = size === 'md' ? 'w-7 h-7 text-xs' : 'w-5 h-5 text-xs';
   const logo = KUPA_LOGO[kupa];
   if (logo) {
     return <img src={logo} alt={kupa} className={`${dim} rounded-full bg-white object-contain shrink-0`} />;
@@ -567,9 +567,9 @@ export const DoctorsDirectory: React.FC<DoctorsDirectoryProps> = ({
                         <span className="text-[13px] px-2.5 py-1 rounded-full bg-white text-[#3F3D56]">{normalizeCity(doc.city)}</span>
                       </div>
                     </div>
-                    <div className="flex flex-wrap gap-2 w-full sm:w-auto">
+                    <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
                       {callNumber && (
-                        <a href={`tel:${callNumber}`} className="flex-1 sm:flex-none min-h-[48px] px-5 inline-flex items-center justify-center gap-2 rounded-full bg-ink text-white font-semibold whitespace-nowrap">
+                        <a href={`tel:${callNumber}`} className="flex-1 sm:flex-none min-h-[48px] px-5 py-2 inline-flex items-center justify-center gap-2 rounded-full bg-ink text-white font-semibold text-center leading-tight sm:whitespace-nowrap">
                           <Phone className="w-4 h-4" aria-hidden="true" />
                           {cleanPhone ? `Llamar ${doc.phone}` : `Llamar a ${primaryKupa} ${KUPA_PHONE[primaryKupa]}`}
                         </a>
@@ -617,10 +617,10 @@ export const DoctorsDirectory: React.FC<DoctorsDirectoryProps> = ({
           </div>
           <div className="rounded-[28px] bg-lavanda p-6">
             <p className="font-bold text-lg mb-4">Dónde hay más médicos en español</p>
-            <ul className="flex flex-col gap-2.5">
+            <ul className="flex flex-col">
               {topCities.map(([city, n]) => (
                 <li key={city}>
-                  <button type="button" onClick={() => setSelectedCity(city)} className="w-full grid grid-cols-[110px_1fr_34px] items-center gap-2.5 text-[15px] text-left">
+                  <button type="button" onClick={() => setSelectedCity(city)} className="w-full min-h-[44px] grid grid-cols-[110px_1fr_34px] items-center gap-2.5 text-[15px] text-left">
                     <span className="truncate">{city}</span>
                     <span className="h-3 rounded-full bg-white overflow-hidden"><span className="block h-full rounded-full bg-mar" style={{ width: `${(n / maxCity) * 100}%` }} /></span>
                     <span className="text-right font-semibold">{n}</span>
@@ -645,7 +645,7 @@ export const DoctorsDirectory: React.FC<DoctorsDirectoryProps> = ({
           <div className="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-black/10 my-8">
             <div className="flex items-start justify-between border-b border-black/5 pb-3">
               <div>
-                <span className="text-[11px] font-bold text-[#1F5F8B] bg-[#1F5F8B]/10 px-2.5 py-0.5 rounded-full">
+                <span className="text-xs font-bold text-[#1F5F8B] bg-[#1F5F8B]/10 px-2.5 py-0.5 rounded-full">
                   Aporte Comunitario
                 </span>
                 <h3 className="text-xl font-extrabold text-[#0E2559] mt-1.5">
@@ -833,20 +833,20 @@ export const DoctorsDirectory: React.FC<DoctorsDirectoryProps> = ({
                       </>
                     )}
                   </div>
-                  <p className="text-[11px] leading-relaxed">{moderationFeedback.reason}</p>
+                  <p className="text-xs leading-relaxed">{moderationFeedback.reason}</p>
 
                   {moderationFeedback.suggestedRewrite && moderationFeedback.flagged && (
                     <div className="mt-2.5 pt-2 border-t border-rose-200/60 bg-white/70 p-2.5 rounded-xl">
-                      <p className="text-[10px] font-bold text-slate-700 flex items-center gap-1">
+                      <p className="text-xs font-bold text-slate-700 flex items-center gap-1">
                         <Sparkles className="w-3.5 h-3.5 text-[#1F5F8B]" />
                         Versión Factual Sugerida:
                       </p>
-                      <p className="text-[11px] text-slate-800 italic mt-1">
+                      <p className="text-xs text-slate-800 italic mt-1">
                         "{moderationFeedback.suggestedRewrite}"
                       </p>
                       <button
                         onClick={applySuggestedRewrite}
-                        className="mt-2 text-[11px] font-bold bg-[#1F5F8B] text-white px-3 py-1.5 rounded-lg hover:bg-[#194c70] transition"
+                        className="mt-2 text-xs font-bold bg-[#1F5F8B] text-white px-3 py-1.5 rounded-lg hover:bg-[#194c70] transition"
                       >
                         Adoptar esta redacción factual
                       </button>

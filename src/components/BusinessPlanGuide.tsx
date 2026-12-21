@@ -69,16 +69,6 @@ export const BusinessPlanGuide: React.FC = () => {
         asideClassName=""
       />
       
-      {/* Botón de llamada en celular (en notebook ya figura en el SectionHeader) */}
-      <div className="sm:hidden">
-        <a
-          href="tel:*2994"
-          className="w-full min-h-[48px] bg-[#2A7050] hover:bg-[#235e43] text-white font-bold text-base px-5 py-3 rounded-full flex items-center justify-center gap-2 transition"
-        >
-          <Phone className="w-5 h-5 text-white" />
-          <span>Llamar *2994 (Ministerio de Aliá)</span>
-        </a>
-      </div>
 
       {/* Tarjeta Principal: De la idea a tu negocio con Roadmap de 4 pasos */}
       <div className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-8 space-y-6">
