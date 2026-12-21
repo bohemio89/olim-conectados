@@ -31,7 +31,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
     },
     {
       id: 'checklist',
-      label: 'Checklist',
+      label: 'Mi año',
       icon: ClipboardCheck,
       isEmergency: false,
     },
@@ -45,40 +45,24 @@ export const BottomNav: React.FC<BottomNavProps> = ({
 
   return (
     <nav
-      aria-label="Navegación inferior móvil"
-      className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-[#0E2559]/10 shadow-[0_-4px_16px_rgba(14,37,89,0.08)] flex items-center justify-around px-2 h-16 pb-[env(safe-area-inset-bottom,0px)]"
+      aria-label="Accesos rápidos"
+      className="fixed bottom-3 inset-x-3 z-40 lg:hidden h-[68px] rounded-full bg-ink text-white shadow-[0_10px_30px_rgba(18,19,24,0.35)] grid grid-cols-5 px-1 mb-[env(safe-area-inset-bottom,0px)]"
     >
       {items.map((item) => {
         const Icon = item.icon;
         const isActive = activeTab === item.id;
-
         return (
           <button
             key={item.id}
             type="button"
             onClick={() => onNavigateToTab(item.id)}
-            className={`flex flex-col items-center justify-center min-w-[56px] min-h-[44px] px-2 py-1 rounded-xl transition-all ${
-              isActive
-                ? 'bg-[#0E2559] text-white shadow-xs'
-                : item.isEmergency
-                ? 'text-[#C0392B] hover:bg-red-50'
-                : 'text-[#0E2559]/70 hover:text-[#0E2559] hover:bg-slate-100/60'
+            aria-current={isActive ? 'page' : undefined}
+            className={`flex flex-col items-center justify-center gap-0.5 min-h-[44px] rounded-full text-[11px] font-semibold ${
+              isActive ? 'text-sabra' : item.isEmergency ? 'text-[#FF8A93]' : 'text-white/85'
             }`}
           >
-            <Icon className={`w-6 h-6 shrink-0 ${
-              isActive 
-                ? (item.isEmergency ? 'text-[#E8A33D]' : 'text-white') 
-                : item.isEmergency ? 'text-[#C0392B]' : 'currentColor'
-            }`} />
-            <span className={`text-[10px] font-bold mt-0.5 leading-none ${
-              isActive
-                ? 'text-white'
-                : item.isEmergency
-                ? 'text-[#C0392B]'
-                : 'text-[#0E2559]'
-            }`}>
-              {item.label}
-            </span>
+            <Icon className="w-[22px] h-[22px] shrink-0" aria-hidden="true" />
+            <span className="leading-none">{item.label}</span>
           </button>
         );
       })}

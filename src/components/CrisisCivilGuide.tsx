@@ -13,6 +13,7 @@ import {
   ArrowRight,
   Building2
 } from 'lucide-react';
+import { PageHero } from './ui';
 
 // Tramos mensuales de impuesto a las ganancias 2026 (Autoridad Tributaria, lehavot ezer 2026)
 const BRACKETS_2026: [number, number][] = [
@@ -83,7 +84,13 @@ export const CrisisCivilGuide: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <PageHero
+        tone="sabra"
+        eyebrow="Trámites"
+        title={<>Tu plata<br />como oleh</>}
+        subtitle="Sal Klitá, ayuda de alquiler y qué hacer si tienes dos trabajos."
+      />
       
       {/* Chips superiores que llevan a cada tarjeta */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
@@ -91,7 +98,7 @@ export const CrisisCivilGuide: React.FC = () => {
           onClick={() => scrollToCard('salklita')}
           className={`min-h-[44px] px-6 py-2.5 rounded-full font-bold text-sm sm:text-[15px] whitespace-nowrap transition-all cursor-pointer ${
             activeChip === 'salklita'
-              ? 'bg-[#0E2559] text-white shadow-2xs'
+              ? 'bg-ink text-white'
               : 'bg-white hover:bg-slate-50 text-slate-700 border border-black/10'
           }`}
         >
@@ -102,7 +109,7 @@ export const CrisisCivilGuide: React.FC = () => {
           onClick={() => scrollToCard('teummas')}
           className={`min-h-[44px] px-6 py-2.5 rounded-full font-bold text-sm sm:text-[15px] whitespace-nowrap transition-all cursor-pointer ${
             activeChip === 'teummas'
-              ? 'bg-[#0E2559] text-white shadow-2xs'
+              ? 'bg-ink text-white'
               : 'bg-white hover:bg-slate-50 text-slate-700 border border-black/10'
           }`}
         >
@@ -113,7 +120,7 @@ export const CrisisCivilGuide: React.FC = () => {
           onClick={() => scrollToCard('pikud')}
           className={`min-h-[44px] px-6 py-2.5 rounded-full font-bold text-sm sm:text-[15px] whitespace-nowrap transition-all cursor-pointer ${
             activeChip === 'pikud'
-              ? 'bg-[#0E2559] text-white shadow-2xs'
+              ? 'bg-ink text-white'
               : 'bg-white hover:bg-slate-50 text-slate-700 border border-black/10'
           }`}
         >
@@ -122,10 +129,10 @@ export const CrisisCivilGuide: React.FC = () => {
       </div>
 
       {/* 1. Tarjeta: "¿Qué cobras según tu mes de Aliá?" */}
-      <div id="salklita" className="bg-white rounded-3xl border border-black/10 p-6 sm:p-8 shadow-2xs space-y-6">
+      <div id="salklita" className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-8 space-y-6">
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
           <div>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0E2559]">
+            <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] text-ink">
               ¿Qué cobras según tu mes de Aliá?
             </h2>
             <p className="text-sm sm:text-base text-slate-600 mt-0.5">
@@ -138,7 +145,7 @@ export const CrisisCivilGuide: React.FC = () => {
             <span className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">
               Llevo en Israel
             </span>
-            <div className="bg-white border border-black/10 rounded-2xl px-4 py-2 flex items-center justify-between min-h-[50px] shadow-2xs">
+            <div className="bg-white border border-black/10 rounded-2xl px-4 py-2 flex items-center justify-between min-h-[50px]">
               <input
                 type="number"
                 min={1}
@@ -146,7 +153,7 @@ export const CrisisCivilGuide: React.FC = () => {
                 value={aliyahMonth}
                 onChange={(e) => setAliyahMonth(Math.max(1, Number(e.target.value) || 1))}
                 aria-label="Meses en Israel"
-                className="w-20 h-10 text-2xl font-black text-[#0E2559] bg-transparent focus:outline-none"
+                className="w-20 h-10 text-2xl font-black text-ink bg-transparent focus:outline-none"
               />
               <span className="text-sm font-semibold text-slate-600">meses</span>
             </div>
@@ -161,7 +168,7 @@ export const CrisisCivilGuide: React.FC = () => {
               className="absolute -translate-x-1/2 flex flex-col items-center transition-all duration-300"
               style={{ left: `${calculateMarkerLeft()}%` }}
             >
-              <div className="bg-[#0E2559] text-white text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap shadow-xs">
+              <div className="bg-ink text-white text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap">
                 Tú: mes {aliyahMonth}
               </div>
               <div className="w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-t-[5px] border-t-[#0E2559]" />
@@ -169,15 +176,15 @@ export const CrisisCivilGuide: React.FC = () => {
           </div>
 
           {/* Barra continua con 3 segmentos */}
-          <div className="w-full flex rounded-2xl overflow-hidden h-16 shadow-2xs">
+          <div className="w-full flex rounded-2xl overflow-hidden h-16">
             {/* Tramo 1 */}
-            <div className="w-[28%] bg-[#6B4FA0] text-white px-4 py-2.5 flex flex-col justify-center">
+            <div className="w-[28%] bg-mar text-white px-4 py-2.5 flex flex-col justify-center">
               <span className="font-extrabold text-sm sm:text-base leading-tight">Sal Klitá</span>
               <span className="text-xs text-white/90">7 pagos en 6 meses</span>
             </div>
 
             {/* Tramo 2 */}
-            <div className="w-[58%] bg-[#6B4FA0]/20 text-[#0E2559] px-4 py-2.5 flex flex-col justify-center border-l border-white/20">
+            <div className="w-[58%] bg-mar/20 text-ink px-4 py-2.5 flex flex-col justify-center border-l border-white/20">
               <span className="font-extrabold text-sm sm:text-base leading-tight">Ayuda de alquiler</span>
               <span className="text-xs text-slate-700">
                 Meses 7–30 · automática
@@ -202,13 +209,13 @@ export const CrisisCivilGuide: React.FC = () => {
         </div>
 
         {/* Barra de tiempo de 3 tramos (Celular - Vertical) */}
-        <div className="block md:hidden rounded-2xl overflow-hidden shadow-2xs divide-y divide-black/5">
-          <div className="bg-[#6B4FA0] text-white p-4">
+        <div className="block md:hidden rounded-2xl overflow-hidden divide-y divide-black/5">
+          <div className="bg-mar text-white p-4">
             <span className="font-extrabold text-base block leading-tight">Sal Klitá</span>
             <span className="text-xs text-white/90">7 pagos en 6 meses</span>
           </div>
 
-          <div className="bg-[#6B4FA0]/20 text-[#0E2559] p-4">
+          <div className="bg-mar/20 text-ink p-4">
             <span className="font-extrabold text-base block leading-tight">Ayuda de alquiler</span>
             <span className="text-xs text-slate-700">
               Meses 7–30 · automática
@@ -224,7 +231,7 @@ export const CrisisCivilGuide: React.FC = () => {
         </div>
 
         {/* Mensaje verde según el caso */}
-        <div className="bg-[#E7F6EE] border border-[#2A7050]/20 rounded-2xl p-4 flex items-center gap-3 text-[#0E2559] text-sm sm:text-[15px] font-semibold">
+        <div className="bg-[#E7F6EE] border border-[#2A7050]/20 rounded-2xl p-4 flex items-center gap-3 text-ink text-sm sm:text-[15px] font-semibold">
           <CheckCircle2 className="w-5 h-5 text-[#2A7050] shrink-0" />
           <p>
             {aliyahMonth <= 6 ? (
@@ -238,8 +245,8 @@ export const CrisisCivilGuide: React.FC = () => {
         </div>
 
         {/* Centro de absorción */}
-        <div className="bg-[#F1ECF9] rounded-2xl p-4 flex items-start gap-3 text-sm sm:text-[15px] text-[#0E2559] font-semibold">
-          <Building2 className="w-5 h-5 text-[#6B4FA0] shrink-0 mt-0.5" />
+        <div className="bg-lavanda rounded-2xl p-4 flex items-start gap-3 text-sm sm:text-[15px] text-ink font-semibold">
+          <Building2 className="w-5 h-5 text-mar shrink-0 mt-0.5" />
           <p>
             ¿Vives en un centro de absorción (merkaz klitá)? Mientras vivas ahí no cobras la ayuda de alquiler. Cuando te mudes, pide el <strong>certificado de salida del centro</strong> (ishur azivat merkaz klitá).
           </p>
@@ -248,7 +255,7 @@ export const CrisisCivilGuide: React.FC = () => {
         {/* Detalle desplegable Card 1 */}
         {isDetailOpen1 && (
           <div className="mt-4 pt-4 border-t border-black/5 text-sm text-slate-700 space-y-3 bg-slate-50/80 p-5 rounded-2xl leading-relaxed">
-            <p className="font-bold text-[#0E2559]">Detalle normativo del Sal Klitá y la Ayuda de Alquiler:</p>
+            <p className="font-bold text-ink">Detalle normativo del Sal Klitá y la Ayuda de Alquiler:</p>
             <ul className="list-disc pl-5 space-y-1.5 text-slate-600 text-xs sm:text-sm">
               <li>
                 <strong>Sal Klitá:</strong> Consiste en <strong>7 pagos</strong> (el primero en el aeropuerto Ben Gurion con entrega de efectivo inicial y transferencia bancaria, seguido de 6 pagos mensuales directos en tu cuenta israelí).
@@ -272,7 +279,7 @@ export const CrisisCivilGuide: React.FC = () => {
           </div>
           <button
             onClick={() => setIsDetailOpen1(!isDetailOpen1)}
-            className="min-h-[44px] text-[#6B4FA0] font-bold hover:underline flex items-center gap-1 cursor-pointer"
+            className="min-h-[44px] text-mar font-bold hover:underline flex items-center gap-1 cursor-pointer"
           >
             <span>{isDetailOpen1 ? 'Menos detalle' : 'Ver detalle'}</span>
             {isDetailOpen1 ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -281,10 +288,10 @@ export const CrisisCivilGuide: React.FC = () => {
       </div>
 
       {/* 2. Tarjeta: "¿Tienes dos trabajos? Haz el Teum Mas" */}
-      <div id="teummas" className="bg-white rounded-3xl border border-black/10 p-6 sm:p-8 shadow-2xs space-y-6">
+      <div id="teummas" className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-8 space-y-6">
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
           <div>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0E2559]">
+            <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] text-ink">
               ¿Tienes dos trabajos? Haz el Teum Mas
             </h2>
             <p className="text-sm sm:text-base text-slate-600 mt-0.5">
@@ -302,15 +309,15 @@ export const CrisisCivilGuide: React.FC = () => {
                 <span className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">
                   {label}
                 </span>
-                <span className="bg-white border border-black/10 rounded-2xl px-3 py-2 flex items-center gap-1.5 min-h-[50px] shadow-2xs">
-                  <span className="text-lg font-black text-[#0E2559]">₪</span>
+                <span className="bg-white border border-black/10 rounded-2xl px-3 py-2 flex items-center gap-1.5 min-h-[50px]">
+                  <span className="text-lg font-black text-ink">₪</span>
                   <input
                     type="number"
                     min={0}
                     step={100}
                     value={value}
                     onChange={(e) => set(Math.max(0, Number(e.target.value) || 0))}
-                    className="w-full min-w-0 h-10 text-lg sm:text-xl font-black text-[#0E2559] bg-transparent focus:outline-none"
+                    className="w-full min-w-0 h-10 text-lg sm:text-xl font-black text-ink bg-transparent focus:outline-none"
                   />
                 </span>
               </label>
@@ -325,7 +332,7 @@ export const CrisisCivilGuide: React.FC = () => {
             <span className="block text-xs font-bold text-slate-700 mb-1">Sin Teum Mas · 47% del 2º sueldo</span>
             <div className="w-full bg-amber-100/60 rounded-2xl h-12 overflow-hidden flex items-center p-1">
               <div 
-                className="bg-[#C0392B] text-white font-extrabold h-full rounded-xl flex items-center justify-center px-2 whitespace-nowrap transition-all duration-300 shadow-2xs text-sm sm:text-base"
+                className="bg-mada text-white font-extrabold h-full rounded-xl flex items-center justify-center px-2 whitespace-nowrap transition-all duration-300 text-sm sm:text-base"
                 style={{ width: '47%' }}
               >
                 ₪ {taxWithout.toLocaleString('es-ES')}
@@ -338,7 +345,7 @@ export const CrisisCivilGuide: React.FC = () => {
             <span className="block text-xs font-bold text-slate-700 mb-1">Con Teum Mas · ~{withPct}% según tus tramos</span>
             <div className="w-full bg-amber-100/60 rounded-2xl h-12 overflow-hidden flex items-center p-1">
               <div 
-                className="bg-[#2A7050] text-white font-extrabold h-full rounded-xl flex items-center justify-center px-2 whitespace-nowrap transition-all duration-300 shadow-2xs text-sm sm:text-base"
+                className="bg-[#2A7050] text-white font-extrabold h-full rounded-xl flex items-center justify-center px-2 whitespace-nowrap transition-all duration-300 text-sm sm:text-base"
                 style={{ width: `${Math.max(18, (withPct / 47) * 47)}%` }}
               >
                 ₪ {taxWith.toLocaleString('es-ES')}
@@ -348,7 +355,7 @@ export const CrisisCivilGuide: React.FC = () => {
         </div>
 
         {/* Franja de Ahorro */}
-        <div className="bg-[#E7F6EE] border border-[#2A7050]/20 rounded-2xl p-4 flex items-center gap-2.5 text-[#0E2559] font-bold text-sm sm:text-base">
+        <div className="bg-[#E7F6EE] border border-[#2A7050]/20 rounded-2xl p-4 flex items-center gap-2.5 text-ink font-bold text-sm sm:text-base">
           <Wallet className="w-5 h-5 text-[#2A7050] shrink-0" />
           <span>Te ahorras ~₪{taxSaved.toLocaleString('es-ES')} por mes.</span>
           <span className="ml-auto text-xs font-semibold text-slate-600 hidden sm:inline">Estimado con los tramos 2026, sin puntos de crédito</span>
@@ -358,7 +365,7 @@ export const CrisisCivilGuide: React.FC = () => {
         <div className="space-y-3 pt-2">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3 p-3.5 bg-slate-50/70 border border-black/5 rounded-2xl">
             <div className="flex items-center gap-3">
-              <div className="w-6 h-6 rounded-full bg-[#6B4FA0] text-white text-xs font-black flex items-center justify-center shrink-0">
+              <div className="w-6 h-6 rounded-full bg-mar text-white text-xs font-black flex items-center justify-center shrink-0">
                 1
               </div>
               <span className="text-sm sm:text-[15px] font-bold text-slate-800">
@@ -372,7 +379,7 @@ export const CrisisCivilGuide: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3 p-3.5 bg-slate-50/70 border border-black/5 rounded-2xl">
             <div className="flex items-center gap-3">
-              <div className="w-6 h-6 rounded-full bg-[#6B4FA0] text-white text-xs font-black flex items-center justify-center shrink-0">
+              <div className="w-6 h-6 rounded-full bg-mar text-white text-xs font-black flex items-center justify-center shrink-0">
                 2
               </div>
               <span className="text-sm sm:text-[15px] font-bold text-slate-800">
@@ -386,7 +393,7 @@ export const CrisisCivilGuide: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3 p-3.5 bg-slate-50/70 border border-black/5 rounded-2xl">
             <div className="flex items-center gap-3">
-              <div className="w-6 h-6 rounded-full bg-[#6B4FA0] text-white text-xs font-black flex items-center justify-center shrink-0">
+              <div className="w-6 h-6 rounded-full bg-mar text-white text-xs font-black flex items-center justify-center shrink-0">
                 3
               </div>
               <span className="text-sm sm:text-[15px] font-bold text-slate-800">
@@ -402,7 +409,7 @@ export const CrisisCivilGuide: React.FC = () => {
         {/* Detalle desplegable Card 2 */}
         {isDetailOpen2 && (
           <div className="mt-4 pt-4 border-t border-black/5 text-sm text-slate-700 space-y-2 bg-slate-50/80 p-5 rounded-2xl leading-relaxed">
-            <p className="font-bold text-[#0E2559]">¿Por qué te descuentan el 47% y cómo evitarlo?</p>
+            <p className="font-bold text-ink">¿Por qué te descuentan el 47% y cómo evitarlo?</p>
             <p className="text-xs sm:text-sm text-slate-600">
               Si tienes más de un empleador y no haces el Teum Mas, cada uno te descuenta impuesto a la tasa máxima (47%).
             </p>
@@ -423,7 +430,7 @@ export const CrisisCivilGuide: React.FC = () => {
           </div>
           <button
             onClick={() => setIsDetailOpen2(!isDetailOpen2)}
-            className="min-h-[44px] text-[#6B4FA0] font-bold hover:underline flex items-center gap-1 cursor-pointer"
+            className="min-h-[44px] text-mar font-bold hover:underline flex items-center gap-1 cursor-pointer"
           >
             <span>{isDetailOpen2 ? 'Menos detalle' : 'Ver detalle'}</span>
             {isDetailOpen2 ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -432,12 +439,12 @@ export const CrisisCivilGuide: React.FC = () => {
       </div>
 
       {/* 3. Tarjeta: Pikud HaOref → sección Guerra y emergencias */}
-      <div id="pikud" className="bg-[#FCE8E5] rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-4">
-        <span className="w-12 h-12 rounded-2xl bg-[#C0392B] text-white flex items-center justify-center shrink-0">
+      <div id="pikud" className="bg-[#FFE3E5] rounded-[28px] p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-4">
+        <span className="w-12 h-12 rounded-2xl bg-mada text-white flex items-center justify-center shrink-0">
           <Bell className="w-6 h-6" />
         </span>
         <div className="flex-1">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#0E2559]">Pikud HaOref y guerra</h2>
+          <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] text-ink">Pikud HaOref y guerra</h2>
           <p className="text-sm sm:text-base text-slate-600 mt-0.5">
             Qué hacer en una alarma, tus derechos en el trabajo y qué pasa con las clases.
           </p>
@@ -445,7 +452,7 @@ export const CrisisCivilGuide: React.FC = () => {
         <button
           type="button"
           onClick={goToWarSection}
-          className="self-start md:self-center min-h-[44px] px-5 rounded-full bg-[#0E2559] hover:bg-[#153477] text-white font-bold text-sm inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
+          className="self-start md:self-center min-h-[44px] px-5 rounded-full bg-ink hover:bg-ink-2 text-white font-bold text-sm inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
         >
           <ArrowRight className="w-4 h-4 text-[#E8A33D]" />
           Ver Guerra y emergencias

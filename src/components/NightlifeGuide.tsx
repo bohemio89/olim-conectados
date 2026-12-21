@@ -11,6 +11,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { NightlifeVenue } from '../types';
+import { PageHero } from './ui';
 
 interface NightlifeGuideProps {
   venues: NightlifeVenue[];
@@ -70,7 +71,15 @@ export const NightlifeGuide: React.FC<NightlifeGuideProps> = ({ venues }) => {
   });
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <PageHero
+        tone="rosa"
+        eyebrow="Comunidad"
+        title={<>Salir<br />en latino</>}
+        subtitle="Fiestas y salidas latinas en Israel."
+        aside={<img src="/img/amigos.webp" alt="Tres amigos sentados frente al mar al atardecer" className="absolute inset-0 w-full h-full object-cover" />}
+        asideClassName="relative min-h-[280px] sm:min-h-[420px]"
+      />
       
       {/* 1. Chips de estilo: Todas, Reggaetón, Salsa & Bachata, Fiestas variadas */}
       <div className="flex flex-wrap items-center gap-2 text-sm">
@@ -83,8 +92,8 @@ export const NightlifeGuide: React.FC<NightlifeGuideProps> = ({ venues }) => {
               onClick={() => setSelectedStyle(style)}
               className={`min-h-[44px] px-4 sm:px-5 py-2.5 rounded-full font-bold whitespace-nowrap transition ${
                 isActive
-                  ? 'bg-[#0E2559] text-white shadow-2xs'
-                  : 'bg-white text-neutral-800 border border-neutral-200/90 hover:bg-neutral-50 shadow-2xs'
+                  ? 'bg-ink text-white'
+                  : 'bg-white text-neutral-800 border border-neutral-200/90 hover:bg-neutral-50'
               }`}
             >
               {style}
@@ -102,7 +111,7 @@ export const NightlifeGuide: React.FC<NightlifeGuideProps> = ({ venues }) => {
           return (
             <div
               key={venue.id}
-              className="bg-white rounded-3xl border border-black/10 overflow-hidden shadow-2xs flex flex-col justify-between hover:border-[#2A7050]/40 transition space-y-4 p-5"
+              className="bg-[#F4F5F9] rounded-[28px] overflow-hidden flex flex-col justify-between hover:border-[#2A7050]/40 transition space-y-4 p-5"
             >
               <div className="space-y-4">
                 {/* Portada de color e ícono */}
@@ -112,7 +121,7 @@ export const NightlifeGuide: React.FC<NightlifeGuideProps> = ({ venues }) => {
 
                 {/* Nombre y Tipo */}
                 <div>
-                  <h3 className="font-extrabold text-[#0E2559] text-xl leading-tight">
+                  <h3 className="font-extrabold text-ink text-xl leading-tight">
                     {venue.name}
                   </h3>
                   <p className="text-sm text-neutral-500 font-medium mt-0.5">
@@ -144,7 +153,7 @@ export const NightlifeGuide: React.FC<NightlifeGuideProps> = ({ venues }) => {
                 <button
                   type="button"
                   onClick={() => setActiveDateModal(venue)}
-                  className="flex-1 min-h-[44px] bg-[#2A7050] hover:bg-[#235e43] text-white font-bold text-sm py-2.5 px-3 rounded-full flex items-center justify-center gap-2 transition shadow-2xs"
+                  className="flex-1 min-h-[44px] bg-[#2A7050] hover:bg-[#235e43] text-white font-bold text-sm py-2.5 px-3 rounded-full flex items-center justify-center gap-2 transition"
                 >
                   <Calendar className="w-4 h-4 text-white" />
                   <span>Días y horarios</span>
@@ -165,7 +174,7 @@ export const NightlifeGuide: React.FC<NightlifeGuideProps> = ({ venues }) => {
       </div>
 
       {/* 3. Franja al pie: Las fechas cambian seguido: confirma en Instagram antes de ir. */}
-      <div className="bg-[#FFF6E5] border border-[#E8A33D]/30 rounded-2xl p-4 flex items-center gap-3 text-sm text-[#8A5612] font-semibold shadow-2xs">
+      <div className="bg-[#FFF6E5] border border-sabra/30 rounded-2xl p-4 flex items-center gap-3 text-sm text-[#8A5612] font-semibold">
         <Info className="w-5 h-5 text-[#E8A33D] shrink-0" />
         <p className="leading-snug">
           Datos de Google Maps y de las cuentas de cada lugar, todavía sin confirmar. Las fechas cambian seguido: confirma en su cuenta antes de ir.
@@ -175,11 +184,11 @@ export const NightlifeGuide: React.FC<NightlifeGuideProps> = ({ venues }) => {
       {/* Modal informativa de próxima fecha */}
       {activeDateModal && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-xl space-y-4">
+          <div className="bg-white rounded-[28px] max-w-md w-full p-6 sm:p-7 shadow-xl space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <Calendar className="w-5 h-5 text-[#2A7050]" />
-                <h3 className="font-extrabold text-[#0E2559] text-xl">
+                <h3 className="font-extrabold text-ink text-xl">
                   {activeDateModal.name}
                 </h3>
               </div>
@@ -194,7 +203,7 @@ export const NightlifeGuide: React.FC<NightlifeGuideProps> = ({ venues }) => {
             </div>
 
             <div className="bg-[#F8F9FB] rounded-2xl p-4 text-sm text-neutral-700 leading-relaxed">
-              <p className="font-bold text-[#0E2559] mb-1">Días y horarios:</p>
+              <p className="font-bold text-ink mb-1">Días y horarios:</p>
               <p>{activeDateModal.schedule}</p>
             </div>
 
@@ -206,7 +215,7 @@ export const NightlifeGuide: React.FC<NightlifeGuideProps> = ({ venues }) => {
               <button
                 type="button"
                 onClick={() => setActiveDateModal(null)}
-                className="flex-1 min-h-[44px] border border-neutral-300 rounded-xl font-bold text-neutral-700 hover:bg-neutral-50 text-sm"
+                className="flex-1 min-h-[44px] border border-neutral-300 rounded-full font-bold text-neutral-700 hover:bg-neutral-50 text-sm"
               >
                 Cerrar
               </button>
@@ -214,7 +223,7 @@ export const NightlifeGuide: React.FC<NightlifeGuideProps> = ({ venues }) => {
                 href={getVenueMeta(activeDateModal).instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 min-h-[44px] bg-[#2A7050] text-white rounded-xl font-bold hover:bg-[#235e43] text-sm flex items-center justify-center gap-2 shadow-2xs"
+                className="flex-1 min-h-[44px] bg-[#2A7050] text-white rounded-full font-bold hover:bg-[#235e43] text-sm flex items-center justify-center gap-2"
               >
                 <Instagram className="w-4 h-4" />
                 <span>Ver su cuenta</span>

@@ -13,6 +13,7 @@ import {
   ChevronDown
 } from 'lucide-react';
 import { SourceBadge } from './SourceBadge';
+import { PageHero } from './ui';
 
 export const BusinessPlanGuide: React.FC = () => {
   const steps = [
@@ -58,13 +59,21 @@ export const BusinessPlanGuide: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <PageHero
+        tone="menta"
+        eyebrow="Negocios"
+        title={<>Tu negocio<br />en Israel</>}
+        subtitle="De la idea al negocio funcionando, con la asesoría gratuita del Ministerio de Aliá."
+        aside={<div className="h-full flex flex-col justify-end p-6 sm:p-10"><a href="tel:*2994" className="rounded-[26px] bg-ink text-white p-5 flex items-center justify-between gap-4"><span><span className="block text-sabra font-semibold">Ministerio de Aliá</span><span className="dsp block text-6xl">*2994</span></span><span className="min-h-[52px] px-6 inline-flex items-center rounded-full bg-sabra text-ink font-bold">Llamar</span></a></div>}
+        asideClassName=""
+      />
       
       {/* Botón de llamada en celular (en notebook ya figura en el SectionHeader) */}
       <div className="sm:hidden">
         <a
           href="tel:*2994"
-          className="w-full min-h-[48px] bg-[#2A7050] hover:bg-[#235e43] text-white font-bold text-base px-5 py-3 rounded-2xl shadow-2xs flex items-center justify-center gap-2 transition"
+          className="w-full min-h-[48px] bg-[#2A7050] hover:bg-[#235e43] text-white font-bold text-base px-5 py-3 rounded-full flex items-center justify-center gap-2 transition"
         >
           <Phone className="w-5 h-5 text-white" />
           <span>Llamar *2994 (Ministerio de Aliá)</span>
@@ -72,9 +81,9 @@ export const BusinessPlanGuide: React.FC = () => {
       </div>
 
       {/* Tarjeta Principal: De la idea a tu negocio con Roadmap de 4 pasos */}
-      <div className="bg-white rounded-3xl border border-black/10 p-6 sm:p-8 shadow-2xs space-y-6">
+      <div className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-8 space-y-6">
         <div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0E2559]">
+          <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] text-ink">
             De la idea a tu negocio
           </h2>
           <p className="text-neutral-600 text-sm sm:text-base mt-1">
@@ -89,8 +98,8 @@ export const BusinessPlanGuide: React.FC = () => {
               <div
                 className={`rounded-2xl p-5 flex flex-col justify-between h-[160px] transition ${
                   st.isHighlight
-                    ? 'bg-[#2A7050] text-white shadow-sm'
-                    : 'bg-white border border-neutral-200 text-[#0E2559]'
+                    ? 'bg-[#2A7050] text-white'
+                    : 'bg-white border border-neutral-200 text-ink'
                 }`}
               >
                 <div>
@@ -105,7 +114,7 @@ export const BusinessPlanGuide: React.FC = () => {
                   </div>
                   <h3
                     className={`font-extrabold text-base mt-3 leading-tight ${
-                      st.isHighlight ? 'text-white' : 'text-[#0E2559]'
+                      st.isHighlight ? 'text-white' : 'text-ink'
                     }`}
                   >
                     {st.title}
@@ -137,8 +146,8 @@ export const BusinessPlanGuide: React.FC = () => {
               <div
                 className={`rounded-2xl p-4 flex items-start gap-3.5 transition ${
                   st.isHighlight
-                    ? 'bg-[#2A7050] text-white shadow-sm'
-                    : 'bg-white border border-neutral-200 text-[#0E2559]'
+                    ? 'bg-[#2A7050] text-white'
+                    : 'bg-white border border-neutral-200 text-ink'
                 }`}
               >
                 <div
@@ -153,7 +162,7 @@ export const BusinessPlanGuide: React.FC = () => {
                 <div>
                   <h3
                     className={`font-extrabold text-base leading-tight ${
-                      st.isHighlight ? 'text-white' : 'text-[#0E2559]'
+                      st.isHighlight ? 'text-white' : 'text-ink'
                     }`}
                   >
                     {st.title}
@@ -188,13 +197,13 @@ export const BusinessPlanGuide: React.FC = () => {
       </div>
 
       {/* Centros Maalot por zona */}
-      <div className="bg-white rounded-3xl border border-black/10 p-6 sm:p-7 shadow-2xs space-y-4">
-        <h3 className="font-extrabold text-xl text-[#0E2559]">Centros Maalot</h3>
+      <div className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-7 space-y-4">
+        <h3 className="font-extrabold text-xl text-ink">Centros Maalot</h3>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
           {centers.map((c) => (
             <div key={c.name} className="rounded-2xl border border-neutral-200 p-4 space-y-3">
               <div>
-                <p className="font-extrabold text-[#0E2559]">{c.name}</p>
+                <p className="font-extrabold text-ink">{c.name}</p>
                 <p className="text-xs sm:text-sm text-neutral-600 mt-1 leading-snug">{c.cities}</p>
               </div>
               <a
@@ -211,7 +220,7 @@ export const BusinessPlanGuide: React.FC = () => {
           href="https://www.gov.il/he/service/business-centers-new-immigrants-and-returning-residents"
           target="_blank"
           rel="noopener noreferrer"
-          className="min-h-[44px] w-full border border-neutral-300 hover:bg-neutral-50 text-[#0E2559] font-bold text-sm rounded-full flex items-center justify-center gap-2 transition"
+          className="min-h-[44px] w-full border border-neutral-300 hover:bg-neutral-50 text-ink font-bold text-sm rounded-full flex items-center justify-center gap-2 transition"
         >
           <span>Otras zonas y solicitud online (gov.il)</span>
           <ChevronRight className="w-4 h-4" />
@@ -221,14 +230,14 @@ export const BusinessPlanGuide: React.FC = () => {
       {/* Dos tarjetas: ¿Quién puede usarlo? y Qué incluye */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-        <div className="bg-white rounded-3xl border border-black/10 p-6 sm:p-7 shadow-2xs space-y-4">
-          <h3 className="font-extrabold text-xl text-[#0E2559]">¿Quién puede usarlo?</h3>
+        <div className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-7 space-y-4">
+          <h3 className="font-extrabold text-xl text-ink">¿Quién puede usarlo?</h3>
           <div className="space-y-3">
             <div className="rounded-2xl border border-neutral-200 p-4 flex items-center gap-3.5">
               <div className="w-10 h-10 rounded-xl bg-neutral-100 flex items-center justify-center text-[#2A7050] shrink-0">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
-              <p className="font-bold text-sm sm:text-base text-[#0E2559]">
+              <p className="font-bold text-sm sm:text-base text-ink">
                 Olim · hasta 10 años desde la Aliá
               </p>
             </div>
@@ -236,7 +245,7 @@ export const BusinessPlanGuide: React.FC = () => {
               <div className="w-10 h-10 rounded-xl bg-neutral-100 flex items-center justify-center text-[#2A7050] shrink-0">
                 <Repeat className="w-5 h-5" />
               </div>
-              <p className="font-bold text-sm sm:text-base text-[#0E2559]">
+              <p className="font-bold text-sm sm:text-base text-ink">
                 Residentes que vuelven · 5+ años afuera, hasta 2 años de regreso
               </p>
             </div>
@@ -246,8 +255,8 @@ export const BusinessPlanGuide: React.FC = () => {
           </p>
         </div>
 
-        <div className="bg-white rounded-3xl border border-black/10 p-6 sm:p-7 shadow-2xs space-y-4">
-          <h3 className="font-extrabold text-xl text-[#0E2559]">Qué incluye</h3>
+        <div className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-7 space-y-4">
+          <h3 className="font-extrabold text-xl text-ink">Qué incluye</h3>
           <div className="grid grid-cols-2 gap-3">
             {[
               { icon: TrendingUp, label: 'Viabilidad' },
@@ -259,7 +268,7 @@ export const BusinessPlanGuide: React.FC = () => {
                 <div className="w-9 h-9 rounded-xl bg-[#2A7050]/10 text-[#2A7050] flex items-center justify-center shrink-0">
                   <Icon className="w-4 h-4" />
                 </div>
-                <span className="font-bold text-sm sm:text-base text-[#0E2559]">{label}</span>
+                <span className="font-bold text-sm sm:text-base text-ink">{label}</span>
               </div>
             ))}
           </div>

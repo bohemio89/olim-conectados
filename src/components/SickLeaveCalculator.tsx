@@ -5,6 +5,7 @@ import {
   BriefcaseMedical
 } from 'lucide-react';
 import { SourceBadge } from './SourceBadge';
+import { PageHero } from './ui';
 
 export interface SickLeaveCalculatorProps {
   onNavigateToTab?: (tabId: string) => void;
@@ -79,14 +80,20 @@ export const SickLeaveCalculator: React.FC<SickLeaveCalculatorProps> = ({ onNavi
   const lostIncome = potentialFullIncome - totalPayable;
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <PageHero
+        tone="lavanda"
+        eyebrow="Calculadora"
+        title={<>Me enfermé.<br />¿Cuánto cobro?</>}
+        subtitle="Pon tu sueldo y tus días de reposo, y te decimos cuánto te paga tu empleador por cada día."
+      />
       
       {/* 2 Column Layout (Notebook: side by side, Celular: stacked) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
         {/* Columna Izquierda: Tus datos */}
-        <div className="lg:col-span-5 bg-white rounded-3xl border border-black/10 p-6 sm:p-7 shadow-2xs space-y-5">
-          <h2 className="text-xl font-extrabold text-[#0E2559]">
+        <div className="lg:col-span-5 bg-[#F4F5F9] rounded-[28px] p-6 sm:p-7 space-y-5">
+          <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] text-ink">
             Tus datos
           </h2>
 
@@ -97,8 +104,8 @@ export const SickLeaveCalculator: React.FC<SickLeaveCalculatorProps> = ({ onNavi
               onClick={() => setCalculationMode('monthly')}
               className={`min-h-[44px] py-2.5 px-3 text-sm font-bold rounded-xl transition ${
                 calculationMode === 'monthly'
-                  ? 'bg-white border-2 border-[#5B4594] text-[#0E2559] shadow-2xs'
-                  : 'bg-transparent border border-transparent text-neutral-600 hover:text-[#0E2559]'
+                  ? 'bg-white border-2 border-mar text-ink'
+                  : 'bg-transparent border border-transparent text-neutral-600 hover:text-ink'
               }`}
             >
               Sueldo mensual
@@ -108,8 +115,8 @@ export const SickLeaveCalculator: React.FC<SickLeaveCalculatorProps> = ({ onNavi
               onClick={() => setCalculationMode('daily')}
               className={`min-h-[44px] py-2.5 px-3 text-sm font-bold rounded-xl transition ${
                 calculationMode === 'daily'
-                  ? 'bg-white border-2 border-[#5B4594] text-[#0E2559] shadow-2xs'
-                  : 'bg-transparent border border-transparent text-neutral-600 hover:text-[#0E2559]'
+                  ? 'bg-white border-2 border-mar text-ink'
+                  : 'bg-transparent border border-transparent text-neutral-600 hover:text-ink'
               }`}
             >
               Jornal diario
@@ -120,33 +127,33 @@ export const SickLeaveCalculator: React.FC<SickLeaveCalculatorProps> = ({ onNavi
           {calculationMode === 'monthly' ? (
             <>
               <div>
-                <label className="block text-sm font-bold text-[#0E2559] mb-1.5">
+                <label className="block text-sm font-bold text-ink mb-1.5">
                   Sueldo bruto mensual
                 </label>
-                <div className="flex items-center bg-white border border-neutral-300 rounded-2xl px-4 py-2.5 focus-within:ring-2 focus-within:ring-[#5B4594] focus-within:border-[#5B4594] transition">
-                  <span className="text-xl font-black text-[#0E2559] mr-2 select-none">₪</span>
+                <div className="flex items-center bg-white border border-neutral-300 rounded-2xl px-4 py-2.5 focus-within:ring-2 focus-within:ring-mar focus-within:border-mar transition">
+                  <span className="text-xl font-black text-ink mr-2 select-none">₪</span>
                   <input
                     type="number"
                     aria-label="Sueldo bruto mensual"
                     value={monthlySalary || ''}
                     onChange={(e) => setMonthlySalary(Math.max(0, Number(e.target.value)))}
-                    className="h-10 w-full font-black text-xl text-[#0E2559] outline-none bg-transparent"
+                    className="h-10 w-full font-black text-xl text-ink outline-none bg-transparent"
                     placeholder="8500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-[#0E2559] mb-1.5">
+                <label className="block text-sm font-bold text-ink mb-1.5">
                   Días laborales por mes
                 </label>
-                <div className="flex items-center bg-white border border-neutral-300 rounded-2xl px-4 py-2.5 focus-within:ring-2 focus-within:ring-[#5B4594] focus-within:border-[#5B4594] transition">
+                <div className="flex items-center bg-white border border-neutral-300 rounded-2xl px-4 py-2.5 focus-within:ring-2 focus-within:ring-mar focus-within:border-mar transition">
                   <input
                     type="number"
                     aria-label="Días laborales por mes"
                     value={workingDaysPerMonth || ''}
                     onChange={(e) => setWorkingDaysPerMonth(Math.max(1, Number(e.target.value)))}
-                    className="h-10 w-full font-black text-xl text-[#0E2559] outline-none bg-transparent"
+                    className="h-10 w-full font-black text-xl text-ink outline-none bg-transparent"
                     placeholder="22"
                   />
                 </div>
@@ -154,17 +161,17 @@ export const SickLeaveCalculator: React.FC<SickLeaveCalculatorProps> = ({ onNavi
             </>
           ) : (
             <div>
-              <label className="block text-sm font-bold text-[#0E2559] mb-1.5">
+              <label className="block text-sm font-bold text-ink mb-1.5">
                 Jornal diario bruto
               </label>
-              <div className="flex items-center bg-white border border-neutral-300 rounded-2xl px-4 py-2.5 focus-within:ring-2 focus-within:ring-[#5B4594] focus-within:border-[#5B4594] transition">
-                <span className="text-xl font-black text-[#0E2559] mr-2 select-none">₪</span>
+              <div className="flex items-center bg-white border border-neutral-300 rounded-2xl px-4 py-2.5 focus-within:ring-2 focus-within:ring-mar focus-within:border-mar transition">
+                <span className="text-xl font-black text-ink mr-2 select-none">₪</span>
                 <input
                   type="number"
                     aria-label="Jornal diario bruto"
                   value={dailyRate || ''}
                   onChange={(e) => setDailyRate(Math.max(0, Number(e.target.value)))}
-                  className="h-10 w-full font-black text-xl text-[#0E2559] outline-none bg-transparent"
+                  className="h-10 w-full font-black text-xl text-ink outline-none bg-transparent"
                   placeholder="386"
                 />
               </div>
@@ -173,10 +180,10 @@ export const SickLeaveCalculator: React.FC<SickLeaveCalculatorProps> = ({ onNavi
 
           {/* Días de reposo */}
           <div>
-            <label className="block text-sm font-bold text-[#0E2559] mb-1.5">
+            <label className="block text-sm font-bold text-ink mb-1.5">
               Días de reposo (ishur majalá)
             </label>
-            <div className="flex items-center justify-between bg-white border border-neutral-300 rounded-2xl px-4 py-2.5 focus-within:ring-2 focus-within:ring-[#5B4594] focus-within:border-[#5B4594] transition">
+            <div className="flex items-center justify-between bg-white border border-neutral-300 rounded-2xl px-4 py-2.5 focus-within:ring-2 focus-within:ring-mar focus-within:border-mar transition">
               <input
                 type="number"
                     aria-label="Días de reposo (ishur majalá)"
@@ -184,7 +191,7 @@ export const SickLeaveCalculator: React.FC<SickLeaveCalculatorProps> = ({ onNavi
                 max="30"
                 value={absenceDays || ''}
                 onChange={(e) => setAbsenceDays(Math.max(1, Math.min(30, Number(e.target.value))))}
-                className="h-10 w-full font-black text-xl text-[#0E2559] outline-none bg-transparent"
+                className="h-10 w-full font-black text-xl text-ink outline-none bg-transparent"
                 placeholder="5"
               />
               <span className="text-neutral-600 font-semibold text-sm ml-2 shrink-0 select-none">
@@ -195,10 +202,10 @@ export const SickLeaveCalculator: React.FC<SickLeaveCalculatorProps> = ({ onNavi
 
           {/* Meses trabajando */}
           <div>
-            <label className="block text-sm font-bold text-[#0E2559] mb-1.5">
+            <label className="block text-sm font-bold text-ink mb-1.5">
               Meses trabajando en la empresa
             </label>
-            <div className="flex items-center justify-between bg-white border border-neutral-300 rounded-2xl px-4 py-2.5 focus-within:ring-2 focus-within:ring-[#5B4594] focus-within:border-[#5B4594] transition">
+            <div className="flex items-center justify-between bg-white border border-neutral-300 rounded-2xl px-4 py-2.5 focus-within:ring-2 focus-within:ring-mar focus-within:border-mar transition">
               <input
                 type="number"
                     aria-label="Meses trabajando en la empresa"
@@ -206,7 +213,7 @@ export const SickLeaveCalculator: React.FC<SickLeaveCalculatorProps> = ({ onNavi
                 max="60"
                 value={monthsWorked || ''}
                 onChange={(e) => setMonthsWorked(Math.max(0, Number(e.target.value)))}
-                className="h-10 w-full font-black text-xl text-[#0E2559] outline-none bg-transparent"
+                className="h-10 w-full font-black text-xl text-ink outline-none bg-transparent"
                 placeholder="4"
               />
               <span className="text-neutral-600 font-semibold text-sm ml-2 shrink-0 select-none">
@@ -217,7 +224,7 @@ export const SickLeaveCalculator: React.FC<SickLeaveCalculatorProps> = ({ onNavi
         </div>
 
         {/* Columna Derecha: Resultados y Gráfico de Barras */}
-        <div className="lg:col-span-7 bg-white rounded-3xl border border-black/10 p-6 sm:p-7 shadow-2xs space-y-6">
+        <div className="lg:col-span-7 bg-[#F4F5F9] rounded-[28px] p-6 sm:p-7 space-y-6">
           
           {/* Header de Totales: Cobras por ley vs Pierdes */}
           <div className="flex items-start justify-between gap-3">
@@ -233,7 +240,7 @@ export const SickLeaveCalculator: React.FC<SickLeaveCalculatorProps> = ({ onNavi
               <span className="text-xs sm:text-sm font-medium text-neutral-500 block">
                 Pierdes
               </span>
-              <p className="text-2xl sm:text-4xl font-black text-[#C0392B] tracking-tight mt-0.5">
+              <p className="text-2xl sm:text-4xl font-black text-mada tracking-tight mt-0.5">
                 ₪ {lostIncome.toLocaleString('es-AR')}
               </p>
             </div>
@@ -244,7 +251,7 @@ export const SickLeaveCalculator: React.FC<SickLeaveCalculatorProps> = ({ onNavi
             {groups.filter((g) => g.days > 0).map((g) => (
               <div key={g.label} className="flex items-center gap-3">
                 <div className="w-24 sm:w-28 shrink-0">
-                  <p className="text-sm font-bold text-[#0E2559] leading-tight">{g.label}</p>
+                  <p className="text-sm font-bold text-ink leading-tight">{g.label}</p>
                   <p className="text-xs text-neutral-500">{g.days} {g.days === 1 ? 'día' : 'días'} · {g.pct}%</p>
                 </div>
                 <div className="flex-1 h-7 bg-neutral-100 rounded-full overflow-hidden">
@@ -253,7 +260,7 @@ export const SickLeaveCalculator: React.FC<SickLeaveCalculatorProps> = ({ onNavi
                     style={{ width: `${Math.max(g.pct, 4)}%`, background: g.color }}
                   />
                 </div>
-                <p className={`w-20 text-right text-sm font-black shrink-0 ${g.pct === 0 ? 'text-[#C0392B]' : 'text-[#0E2559]'}`}>
+                <p className={`w-20 text-right text-sm font-black shrink-0 ${g.pct === 0 ? 'text-mada' : 'text-ink'}`}>
                   ₪ {g.amount.toLocaleString('es-AR')}
                 </p>
               </div>
@@ -261,7 +268,7 @@ export const SickLeaveCalculator: React.FC<SickLeaveCalculatorProps> = ({ onNavi
           </div>
 
           {/* Alerta de días acumulados */}
-          <div className="bg-[#FEF6E9] border border-[#E8A33D]/30 rounded-2xl p-4 flex items-center gap-3">
+          <div className="bg-[#FEF6E9] border border-sabra/30 rounded-2xl p-4 flex items-center gap-3">
             <AlertTriangle className="w-5 h-5 text-[#E8A33D] shrink-0" />
             <p className="font-bold text-[#8A5612] text-xs sm:text-sm leading-snug">
               Solo cobras los días que tienes acumulados: 1,5 por mes, hasta 90.
@@ -272,17 +279,17 @@ export const SickLeaveCalculator: React.FC<SickLeaveCalculatorProps> = ({ onNavi
           <button
             type="button"
             onClick={() => onNavigateToTab?.('bituaj')}
-            className="w-full text-left bg-[#F3EFFC] border border-[#5B4594]/15 hover:bg-[#EAE4F8] transition rounded-2xl p-4 sm:p-4.5 flex items-center justify-between group min-h-[56px] cursor-pointer"
+            className="w-full text-left bg-[#F3EFFC] border border-mar/15 hover:bg-[#EAE4F8] transition rounded-2xl p-4 sm:p-4.5 flex items-center justify-between group min-h-[56px] cursor-pointer"
           >
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-[#5B4594]/10 flex items-center justify-center shrink-0">
-                <BriefcaseMedical className="w-5 h-5 text-[#5B4594]" />
+              <div className="w-8 h-8 rounded-xl bg-mar/10 flex items-center justify-center shrink-0">
+                <BriefcaseMedical className="w-5 h-5 text-mar" />
               </div>
-              <p className="font-bold text-xs sm:text-sm text-[#0E2559] leading-snug">
+              <p className="font-bold text-xs sm:text-sm text-ink leading-snug">
                 ¿Te lesionaste trabajando? Bituaj Leumi paga el 75% desde el día siguiente.
               </p>
             </div>
-            <ArrowRight className="w-5 h-5 text-[#5B4594] shrink-0 group-hover:translate-x-1 transition-transform ml-2" />
+            <ArrowRight className="w-5 h-5 text-mar shrink-0 group-hover:translate-x-1 transition-transform ml-2" />
           </button>
 
           {/* Fuente oficial */}

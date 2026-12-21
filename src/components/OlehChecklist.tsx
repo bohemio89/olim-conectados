@@ -20,6 +20,7 @@ import {
   Users,
   Info
 } from 'lucide-react';
+import { PageHero } from './ui';
 
 export type AliyahType = 
   | 'Absorción directa' 
@@ -481,9 +482,15 @@ export const OlehChecklist: React.FC<OlehChecklistProps> = ({ onNavigateToTab })
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <PageHero
+        tone="mar"
+        eyebrow="Mi primer año"
+        title={<>Mi primer año<br />en Israel</>}
+        subtitle="Paso a paso, desde el aeropuerto hasta tu vida laboral y civil. Lo que marcas se guarda en tu teléfono."
+      />
       {/* TARJETA PRINCIPAL DEL ROADMAP */}
-      <div className="bg-white rounded-3xl p-5 sm:p-7 lg:p-8 border border-slate-200/80 shadow-xs">
+      <div className="bg-white rounded-[28px] p-5 sm:p-7 lg:p-8 border border-slate-200/80">
         
         {/* 1. Selector de Tipo de Aliá */}
         <div className="mb-7">
@@ -500,7 +507,7 @@ export const OlehChecklist: React.FC<OlehChecklistProps> = ({ onNavigateToTab })
                   onClick={() => handleSelectAliyahType(option)}
                   className={`min-h-[44px] px-2 sm:px-4 py-2.5 rounded-xl text-[13px] sm:text-sm font-semibold transition-all cursor-pointer sm:flex-initial text-center whitespace-nowrap ${
                     isSelected
-                      ? 'bg-white text-[#6B4FA0] border-2 border-[#6B4FA0] shadow-xs font-bold'
+                      ? 'bg-white text-mar border-2 border-mar font-bold'
                       : 'text-slate-700 hover:text-slate-900 hover:bg-white/60'
                   }`}
                 >
@@ -514,7 +521,7 @@ export const OlehChecklist: React.FC<OlehChecklistProps> = ({ onNavigateToTab })
         {/* 2. Encabezado de Tu Roadmap + Barra de Progreso */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
-            <h2 className="text-2xl font-black text-slate-900 tracking-tight">
+            <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] ">
               Tu roadmap
             </h2>
             <p className="text-sm sm:text-base text-slate-600 mt-0.5">
@@ -563,12 +570,12 @@ export const OlehChecklist: React.FC<OlehChecklistProps> = ({ onNavigateToTab })
                   {/* Círculo indicador de etapa */}
                   <div className="relative z-10 flex flex-col items-center">
                     <div 
-                      className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-base transition-all shadow-xs ${
+                      className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-base transition-all ${
                         isComplete
                           ? 'bg-[#2A7050] text-white'
                           : isCurrent
-                          ? 'bg-[#E8A33D] text-white ring-4 ring-amber-100 font-black'
-                          : 'bg-white border-[2.5px] border-[#0E2559] text-[#0E2559] font-black'
+                          ? 'bg-sabra text-white ring-4 ring-amber-100 font-black'
+                          : 'bg-white border-[2.5px] border-ink text-ink font-black'
                       }`}
                     >
                       {isComplete ? (
@@ -610,7 +617,7 @@ export const OlehChecklist: React.FC<OlehChecklistProps> = ({ onNavigateToTab })
                           key={step.id}
                           className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl border flex items-center justify-between gap-2 transition-all ${
                             isSelected
-                              ? 'border-amber-400 bg-amber-50/25 ring-2 ring-amber-300/80 shadow-xs'
+                              ? 'border-amber-400 bg-amber-50/25 ring-2 ring-amber-300/80'
                               : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/60'
                           }`}
                         >
@@ -672,12 +679,12 @@ export const OlehChecklist: React.FC<OlehChecklistProps> = ({ onNavigateToTab })
                 {/* Riel conector vertical */}
                 <div className="flex flex-col items-center">
                   <div 
-                    className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm shrink-0 transition-all shadow-xs ${
+                    className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm shrink-0 transition-all ${
                       isComplete
                         ? 'bg-[#2A7050] text-white'
                         : isCurrent
-                        ? 'bg-[#E8A33D] text-white ring-4 ring-amber-100 font-black'
-                        : 'bg-white border-[2.5px] border-[#0E2559] text-[#0E2559] font-black'
+                        ? 'bg-sabra text-white ring-4 ring-amber-100 font-black'
+                        : 'bg-white border-[2.5px] border-ink text-ink font-black'
                     }`}
                   >
                     {isComplete ? (
@@ -723,7 +730,7 @@ export const OlehChecklist: React.FC<OlehChecklistProps> = ({ onNavigateToTab })
                           key={step.id}
                           className={`w-full min-h-[44px] px-3.5 py-3 rounded-2xl border flex items-center justify-between gap-3 transition-all ${
                             isSelected
-                              ? 'border-amber-400 bg-amber-50/25 ring-2 ring-amber-300/80 shadow-xs'
+                              ? 'border-amber-400 bg-amber-50/25 ring-2 ring-amber-300/80'
                               : 'border-slate-200 bg-white hover:border-slate-300'
                           }`}
                         >
@@ -774,7 +781,7 @@ export const OlehChecklist: React.FC<OlehChecklistProps> = ({ onNavigateToTab })
         {/* Mensaje Informativo especial para Ulpán en kibutz y Otro programa */}
         {(aliyahType === 'Ulpán en kibutz' || aliyahType === 'Otro programa') && (
           <div className="mt-6 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3.5">
-            <Info className="w-6 h-6 text-[#6B4FA0] shrink-0 mt-0.5" />
+            <Info className="w-6 h-6 text-mar shrink-0 mt-0.5" />
             <div className="text-sm sm:text-base text-slate-700 leading-relaxed">
               {aliyahType === 'Ulpán en kibutz' ? (
                 <>
@@ -798,10 +805,10 @@ export const OlehChecklist: React.FC<OlehChecklistProps> = ({ onNavigateToTab })
 
       {/* 5. TARJETA DE DETALLE DEL PASO SELECCIONADO */}
       {activeStep && (
-        <div id="step-detail" className="scroll-mt-20 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
+        <div id="step-detail" className="scroll-mt-20 bg-white rounded-[28px] p-6 sm:p-8 border border-slate-200/80">
           {/* Encabezado del detalle: Ícono violeta + Título + Subtítulo */}
           <div className="flex items-start gap-4 mb-6">
-            <div className="w-12 h-12 rounded-2xl bg-[#6B4FA0] text-white flex items-center justify-center shrink-0 shadow-xs">
+            <div className="w-12 h-12 rounded-2xl bg-mar text-white flex items-center justify-center shrink-0">
               <activeStep.icon className="w-6 h-6" />
             </div>
             <div>
@@ -818,7 +825,7 @@ export const OlehChecklist: React.FC<OlehChecklistProps> = ({ onNavigateToTab })
           <div className="space-y-3.5 mb-6">
             {activeStep.instructions.map((inst, index) => (
               <div key={index} className="flex items-start gap-3.5">
-                <div className="w-6 h-6 rounded-full bg-[#6B4FA0] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-6 h-6 rounded-full bg-mar text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                   {index + 1}
                 </div>
                 <p className="text-sm sm:text-base text-slate-800 leading-relaxed">
@@ -844,7 +851,7 @@ export const OlehChecklist: React.FC<OlehChecklistProps> = ({ onNavigateToTab })
               <button
                 type="button"
                 onClick={() => onNavigateToTab(activeStep.actionTabId!)}
-                className="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-[#6B4FA0] hover:text-[#523A7E] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-mar hover:text-[#523A7E] hover:underline cursor-pointer"
               >
                 <span>{activeStep.linkText || 'Ver sección relacionada'}</span>
                 <ExternalLink className="w-4 h-4" />
@@ -867,7 +874,7 @@ export const OlehChecklist: React.FC<OlehChecklistProps> = ({ onNavigateToTab })
               className={`min-h-[44px] px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                 completedSteps[activeStep.id]
                   ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  : 'bg-[#2A7050] text-white hover:bg-[#235d43] shadow-xs'
+                  : 'bg-[#2A7050] text-white hover:bg-[#235d43]'
               }`}
             >
               {completedSteps[activeStep.id] ? (

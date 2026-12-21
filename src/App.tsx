@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Analytics } from '@vercel/analytics/react';
-import { Sidebar } from './components/Sidebar';
-import { Topbar } from './components/Topbar';
+import { SiteHeader } from './components/SiteHeader';
+import { CityLine } from './components/ui';
 import { IndexView } from './components/IndexView';
-import { SectionHeader } from './components/SectionHeader';
 import { FloatingAssistant } from './components/FloatingAssistant';
 import { AssistantChat } from './components/AssistantChat';
 import { DoctorsDirectory } from './components/DoctorsDirectory';
@@ -25,7 +24,6 @@ import { ASSISTANT_ENABLED, SUBMISSIONS_ENABLED } from './config';
 import { BottomNav } from './components/BottomNav';
 import { LogoSymbol } from './components/LogoSymbol';
 import { LegalPages, LegalPageId } from './components/LegalPages';
-import { Plus, Phone } from 'lucide-react';
 
 // Mapeo entre identificador interno de pestaña y ruta de la URL
 const TAB_TO_PATH: Record<string, string> = {
@@ -104,31 +102,6 @@ export default function App() {
       return next;
     });
   };
-
-  // Estado del menú lateral:
-  // "En el Index, mostrarlo CONTRAÍDO por defecto; en las secciones internas, expandido. Recordar la preferencia del usuario."
-  const [userCollapsePref, setUserCollapsePref] = useState<'collapsed' | 'expanded' | null>(() => {
-    try {
-      const saved = localStorage.getItem('olim_sidebar_user_preference');
-      return saved === 'collapsed' || saved === 'expanded' ? saved : null;
-    } catch {
-      return null;
-    }
-  });
-
-  const isSidebarCollapsed = userCollapsePref
-    ? userCollapsePref === 'collapsed'
-    : activeTab === 'home'; // default: colapsado en Index, expandido en secciones internas
-
-  const handleToggleCollapse = () => {
-    const nextState = isSidebarCollapsed ? 'expanded' : 'collapsed';
-    setUserCollapsePref(nextState);
-    try {
-      localStorage.setItem('olim_sidebar_user_preference', nextState);
-    } catch {}
-  };
-
-  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState<boolean>(false);
 
   // Estado del Asistente Flotante
   const [isFloatingAssistantOpen, setIsFloatingAssistantOpen] = useState<boolean>(false);
@@ -218,38 +191,17 @@ export default function App() {
   }, [activeTab, currentSection]);
 
   return (
-    <div className="min-h-screen bg-[#FBF3E6] text-[#0E2559] flex font-sans selection:bg-[#E8A33D] selection:text-[#0E2559]">
-      
-      {/* 1. Menú lateral colapsable */}
-      <Sidebar
+    <div className="min-h-screen bg-white text-ink font-sans selection:bg-sabra selection:text-ink">
+      <SiteHeader
         activeTab={activeTab}
-        onSelectTab={navigateToTab}
-        isOpenMobile={isMobileSidebarOpen}
-        setIsOpenMobile={setIsMobileSidebarOpen}
-        isCollapsed={isSidebarCollapsed}
-        onToggleCollapse={handleToggleCollapse}
+        onNavigateToTab={navigateToTab}
+        onSendQueryToChat={(q) => handleOpenAssistantWithQuery(q)}
         isLargeText={isLargeText}
         onToggleLargeText={handleToggleLargeText}
       />
-
-      {/* 2. Envoltorio de Contenido Principal */}
-      <div 
-        className={`flex-1 flex flex-col min-w-0 transition-all duration-300 ${
-          isSidebarCollapsed ? 'lg:pl-[72px]' : 'lg:pl-[290px]'
-        }`}
-      >
-        {/* Barra Superior */}
-        <Topbar
-          onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
-          onNavigateHome={() => navigateToTab('home')}
-          onNavigateToTab={navigateToTab}
-          onSendQueryToChat={(q) => handleOpenAssistantWithQuery(q)}
-          isLargeText={isLargeText}
-          onToggleLargeText={handleToggleLargeText}
-        />
-
+      <div className="flex flex-col min-w-0">
         {/* Viewport de Contenido con espaciado inferior: 164 px en celular, 96 px en notebook */}
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-[164px] lg:pb-[96px] flex flex-col justify-between">
+        <main className="flex-1 max-w-[1360px] w-full mx-auto px-3 sm:px-8 pt-3 sm:pt-4 pb-10 flex flex-col">
           
           <div>
             {/* Index (Portada) */}
@@ -262,15 +214,15 @@ export default function App() {
 
             {/* Dirección que no existe */}
             {activeTab === 'notfound' && (
-              <div className="max-w-xl mx-auto text-center bg-white rounded-3xl border border-black/5 p-8 shadow-2xs">
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0E2559]">No encontramos esta página</h1>
-                <p className="mt-2 text-slate-600">Puede que el enlace esté mal escrito o que la sección haya cambiado de lugar.</p>
-                <div className="mt-6 flex flex-wrap justify-center gap-3">
-                  {[['home', 'Ir al inicio'], ['doctors', 'Médicos en Español'], ['bureaucracy', 'Trámites'], ['emergency', 'Guardia & Miún']].map(([id, label]) => (
+              <div className="rounded-[36px] bg-sabra p-8 sm:p-12">
+                <h1 className="dsp text-[clamp(3rem,7vw,6rem)]">No encontramos esta página</h1>
+                <p className="mt-4 text-lg max-w-[46ch]">Puede que el enlace esté mal escrito o que la sección haya cambiado de lugar.</p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {[['home', 'Ir al inicio'], ['doctors', 'Médicos en español'], ['bureaucracy', 'Trámites'], ['emergency', 'Guardia y Miún']].map(([id, label]) => (
                     <button
                       key={id}
                       onClick={() => navigateToTab(id)}
-                      className={`min-h-[44px] px-5 rounded-full font-bold text-sm ${id === 'home' ? 'bg-[#0E2559] text-white' : 'bg-[#0E2559]/5 text-[#0E2559] border border-[#0E2559]/15'}`}
+                      className={`min-h-[48px] px-5 rounded-full font-bold ${id === 'home' ? 'bg-ink text-white' : 'bg-white text-ink'}`}
                     >
                       {label}
                     </button>
@@ -287,43 +239,6 @@ export default function App() {
             {/* Secciones Internas: Encabezado Universal + Contenido Original */}
             {activeTab !== 'home' && currentSection && (
               <div>
-                {/* Encabezado Universal con color del grupo, migas de pan y tabs */}
-                <SectionHeader
-                  currentSection={currentSection}
-                  onNavigateToTab={navigateToTab}
-                  action={
-                    SUBMISSIONS_ENABLED && activeTab === 'doctors' ? (
-                      <button
-                        onClick={() => {
-                          window.dispatchEvent(new CustomEvent('open-recommend-doctor'));
-                        }}
-                        className="min-h-[44px] bg-[#1F5F8B] hover:bg-[#194c70] text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-2xs flex items-center gap-2 transition"
-                      >
-                        <Plus className="w-4 h-4 text-white" />
-                        <span>Recomendar un médico</span>
-                      </button>
-                    ) : SUBMISSIONS_ENABLED && activeTab === 'community' ? (
-                      <button
-                        onClick={() => {
-                          window.dispatchEvent(new CustomEvent('open-add-store'));
-                        }}
-                        className="min-h-[44px] bg-[#2A7050] hover:bg-[#235e43] text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-2xs flex items-center gap-2 transition"
-                      >
-                        <Plus className="w-4 h-4 text-white" />
-                        <span>Sumar un comercio</span>
-                      </button>
-                    ) : activeTab === 'business-plan' ? (
-                      <a
-                        href="tel:*2994"
-                        className="min-h-[44px] bg-[#2A7050] hover:bg-[#235e43] text-white font-bold text-sm px-5 py-2.5 rounded-2xl shadow-2xs flex items-center gap-2 transition"
-                      >
-                        <Phone className="w-4 h-4 text-white" />
-                        <span>Llamar *2994</span>
-                      </a>
-                    ) : undefined
-                  }
-                />
-
                 {/* Contenido propio de cada sección (intacto) */}
                 <div>
                   {ASSISTANT_ENABLED && activeTab === 'assistant' && (
@@ -369,69 +284,31 @@ export default function App() {
             )}
           </div>
 
-          {/* 6. Pie de Página Universal (Visible en todas las páginas) */}
-          <footer className="mt-14 rounded-2xl bg-[#0E2559] text-white p-6 sm:p-8 shadow-sm">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            {/* Left: Logo Badge + Title + Verification */}
-            <div className="flex items-center gap-3.5 text-center sm:text-left">
-              <div className="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shrink-0">
-                <LogoSymbol className="w-8 h-8" />
-              </div>
-              <div>
-                <span className="font-bold text-base sm:text-lg tracking-tight text-[#E8A33D] block">
-                  Olim Conectados
-                </span>
-                <p className="text-xs text-slate-300 mt-0.5">
-                  Información con fuente oficial · Última revisión: noviembre 2026
+        </main>
+        <footer className="mt-6">
+          <CityLine className="block w-full h-[70px] sm:h-[110px]" />
+          <div className="bg-mar text-white pb-24 lg:pb-0">
+            <div className="max-w-[1360px] mx-auto px-5 sm:px-8 py-10 sm:py-12 flex flex-wrap gap-x-16 gap-y-8">
+              <div className="flex-[999_1_460px] min-w-0">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center shrink-0"><LogoSymbol className="w-9 h-9" /></span>
+                  <span className="font-extrabold text-xl tracking-tight">Olim Conectados</span>
+                </div>
+                <p className="text-[15px] text-[#DCE3FF] max-w-[64ch]">
+                  Orientación práctica para la comunidad, con fuente oficial. No reemplaza una consulta médica, asesoramiento legal ni las decisiones del Bituaj Leumi o tu Kupá. Proyecto personal, independiente y sin fines de lucro, sin relación con el Ministerio de Aliá e Integración, la Agencia Judía ni ninguna entidad gubernamental de Israel.
                 </p>
               </div>
+              <nav aria-label="Enlaces del pie" className="flex-[1_1_220px] flex flex-col gap-1 text-[15px]">
+                {[['about', 'Quiénes somos'], ['terms', 'Términos y condiciones'], ['privacy', 'Política de privacidad']].map(([id, label]) => (
+                  <button key={id} onClick={() => navigateToTab(id)} className="text-left min-h-[40px] underline underline-offset-4 decoration-white/40 hover:decoration-white">
+                    {label}
+                  </button>
+                ))}
+                <a href="tel:101" className="min-h-[40px] inline-flex items-center font-bold text-sabra">Urgencia médica: 101</a>
+              </nav>
             </div>
-
-            {/* Right: Quick Links */}
-            <nav aria-label="Enlaces rápidos del pie" className="flex items-center gap-5 sm:gap-7 text-xs sm:text-sm font-semibold text-white/90">
-              <button 
-                onClick={() => navigateToTab('doctors')}
-                className="inline-flex items-center min-h-[44px] hover:text-[#E8A33D] transition focus:outline-none focus-visible:underline"
-              >
-                Salud
-              </button>
-              <button 
-                onClick={() => navigateToTab('bureaucracy')}
-                className="inline-flex items-center min-h-[44px] hover:text-[#E8A33D] transition focus:outline-none focus-visible:underline"
-              >
-                Trámites
-              </button>
-              <button 
-                onClick={() => navigateToTab('community')}
-                className="inline-flex items-center min-h-[44px] hover:text-[#E8A33D] transition focus:outline-none focus-visible:underline"
-              >
-                Comunidad
-              </button>
-              <a 
-                href="tel:101"
-                className="inline-flex items-center min-h-[44px] hover:text-[#E8A33D] transition focus:outline-none focus-visible:underline text-[#E8A33D]"
-              >
-                Emergencia 101
-              </a>
-            </nav>
           </div>
-
-          {/* Descargo y enlaces legales */}
-          <div className="mt-6 pt-5 border-t border-white/15 text-center md:text-left">
-            <p className="text-xs text-slate-300 leading-relaxed">
-              Orientación práctica para la comunidad. No reemplaza una consulta médica, asesoramiento legal ni las decisiones del Bituaj Leumi o tu Kupá. Proyecto personal, independiente y sin fines de lucro, sin relación con el Ministerio de Aliá e Integración, la Agencia Judía ni ninguna entidad gubernamental de Israel.
-            </p>
-            <nav aria-label="Enlaces legales" className="mt-3 flex flex-wrap justify-center md:justify-start gap-x-5 gap-y-1 text-xs font-semibold">
-              {[['about', 'Quiénes somos'], ['terms', 'Términos y Condiciones'], ['privacy', 'Política de Privacidad']].map(([id, label]) => (
-                <button key={id} onClick={() => navigateToTab(id)} className="min-h-[44px] text-white/90 hover:text-[#E8A33D] underline underline-offset-2">
-                  {label}
-                </button>
-              ))}
-            </nav>
-          </div>
-          </footer>
-
-        </main>
+        </footer>
       </div>
 
       {/* 4 & 5. Asistente IA Olim (Burbuja Flotante y Panel/Drawer) */}
