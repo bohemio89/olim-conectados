@@ -21,7 +21,6 @@ import {
 } from 'lucide-react';
 import { CommunityStore, CommunityGroup, StoreContact } from '../types';
 import { enviarPropuesta } from '../lib/propuestas';
-import { PageHero } from './ui';
 
 interface CommunityHubProps {
   stores: CommunityStore[];
@@ -107,135 +106,88 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({ stores }) => {
 
   return (
     <div className="flex flex-col gap-6 sm:gap-8">
-      <PageHero
-        tone="sabra"
-        eyebrow="De la comunidad, para la comunidad"
-        title={<>Alfajores, yerba<br />y empanadas</>}
-        subtitle="Comercios latinos y emprendimientos de olim en todo Israel."
-        aside={<img src="/img/cafe.webp" alt="Mostrador de un café con gente pidiendo" className="absolute inset-0 w-full h-full object-cover" />}
-        asideClassName="relative min-h-[280px] sm:min-h-[420px]"
-      />
-      
-      {/* 1. Dos filas de chips: Categoría y Ciudad */}
-      <div className="space-y-3">
-        {/* Fila 1: Categoría */}
-        <div className="flex flex-wrap items-center gap-2 text-sm">
-          {categories.map((cat) => {
-            const isActive = selectedCategory === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`min-h-[44px] px-4 sm:px-5 py-2.5 rounded-full font-bold whitespace-nowrap transition ${
-                  isActive
-                    ? 'bg-ink text-white'
-                    : 'bg-white text-neutral-800 border border-neutral-200/90 hover:bg-neutral-50'
-                }`}
-              >
-                {cat}
-              </button>
-            );
-          })}
+      {/* Portada: foto a sangre con el título encima */}
+      <section aria-label="Encabezado" className="relative rounded-[28px] sm:rounded-[36px] overflow-hidden min-h-[440px] sm:min-h-[520px] flex items-end text-white">
+        <img src="/img/cafe.webp" alt="Mostrador de un café con gente pidiendo" className="absolute inset-0 w-full h-full object-cover" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/45 to-ink/10" />
+        <div className="relative p-6 sm:p-12 max-w-[760px]">
+          <p className="inline-block mb-4 px-3 py-1.5 rounded-full bg-sabra text-ink text-sm font-semibold">De la comunidad, para la comunidad</p>
+          <h1 className="dsp text-[clamp(3rem,7.4vw,7.5rem)] break-words">Alfajores,<br />yerba<br />y empanadas</h1>
+          <p className="mt-4 text-lg sm:text-xl max-w-[42ch]">Comercios latinos y emprendimientos de olim en todo Israel.</p>
         </div>
+      </section>
 
-        {/* Fila 2: Ciudad */}
-        <div className="flex flex-wrap items-center gap-2 text-sm">
-          {cities.map((city) => {
-            const isActive = selectedCity === city;
-            return (
-              <button
-                key={city}
-                type="button"
-                onClick={() => setSelectedCity(city)}
-                className={`min-h-[44px] px-4 py-2.5 rounded-full font-bold whitespace-nowrap flex items-center gap-1.5 transition ${
-                  isActive
-                    ? 'bg-ink text-white'
-                    : 'bg-white text-neutral-800 border border-neutral-200/90 hover:bg-neutral-50'
-                }`}
-              >
-                {city !== 'Todo Israel' && (
-                  <MapPin className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-neutral-500'}`} />
-                )}
-                <span>{city}</span>
-              </button>
-            );
-          })}
+      {/* Filtros: rubro a la izquierda, zona a la derecha */}
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por rubro">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelectedCategory(cat)}
+              aria-pressed={selectedCategory === cat}
+              className={`min-h-[44px] px-4 rounded-full text-[15px] font-semibold transition ${selectedCategory === cat ? 'bg-ink text-white' : 'bg-niebla hover:bg-[#E2E5EE]'}`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por zona">
+          {cities.map((city) => (
+            <button
+              key={city}
+              type="button"
+              onClick={() => setSelectedCity(city)}
+              aria-pressed={selectedCity === city}
+              className={`min-h-[44px] px-4 rounded-full text-[15px] font-semibold transition ${selectedCity === city ? 'bg-mar text-white' : 'bg-niebla hover:bg-[#E2E5EE]'}`}
+            >
+              {city}
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* 2. Fichas en 3 columnas (1 en celular) */}
       {filteredStores.length === 0 && (
-        <p className="text-sm text-neutral-600 bg-white border border-black/10 rounded-2xl p-5">
-          Todavía no hay comercios en esta zona. ¿Conoces uno? Súmalo con el botón de abajo.
-        </p>
+        <div className="rounded-[28px] bg-sabra p-7">
+          <p className="dsp text-4xl mb-2">Nada en esta zona todavía</p>
+          <p className="mb-5">Prueba con todo Israel o con otro rubro.</p>
+          <button type="button" onClick={() => { setSelectedCity('Todo Israel'); setSelectedCategory('Todos'); }} className="min-h-[48px] px-6 rounded-full bg-ink text-white font-bold">Ver todos los comercios</button>
+        </div>
       )}
 
       {filteredStores.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredStores.map((store) => {
+        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {filteredStores.map((store, idx) => {
             const meta = getStoreMeta(store);
             const IconComponent = meta.icon;
-
+            const TONES = [
+              { card: 'bg-sabra text-ink', sub: 'text-ink/75', badge: 'bg-white text-ink', main: 'bg-ink text-white', alt: 'bg-white/60 text-ink' },
+              { card: 'bg-mar text-white', sub: 'text-[#DCE3FF]', badge: 'bg-sabra text-ink', main: 'bg-white text-ink', alt: 'bg-white/20 text-white' },
+              { card: 'bg-lavanda text-ink', sub: 'text-[#3F3D56]', badge: 'bg-white text-ink', main: 'bg-ink text-white', alt: 'bg-white text-ink' },
+              { card: 'bg-menta text-ink', sub: 'text-[#245A43]', badge: 'bg-white text-ink', main: 'bg-ink text-white', alt: 'bg-white text-ink' },
+              { card: 'bg-ink text-white', sub: 'text-[#C9CCD6]', badge: 'bg-sabra text-ink', main: 'bg-white text-ink', alt: 'bg-white/15 text-white' },
+            ];
+            const t = TONES[idx % TONES.length];
             return (
-              <div
-                key={store.id}
-                className="bg-[#F4F5F9] rounded-[28px] p-5 sm:p-6 flex flex-col justify-between hover:border-[#2A7050]/40 transition space-y-4"
-              >
-                {/* Cabecera de la ficha */}
-                <div className="space-y-3">
-                  <div className="flex items-center gap-3">
+              <li key={store.id} className={`rounded-[28px] p-6 sm:p-7 flex flex-col gap-5 min-h-[340px] ${t.card}`}>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
                     {store.logo ? (
-                      <img
-                        src={store.logo}
-                        alt={`Logo de ${store.name}`}
-                        width={48}
-                        height={48}
-                        loading="lazy"
-                        className="w-12 h-12 rounded-full border border-black/10 bg-white object-cover shrink-0"
-                      />
+                      <img src={store.logo} alt="" width={40} height={40} loading="lazy" className="w-10 h-10 rounded-full bg-white object-cover shrink-0" />
                     ) : (
-                      <div className="w-12 h-12 rounded-full bg-[#2A7050]/10 text-[#2A7050] flex items-center justify-center shrink-0">
-                        <IconComponent className="w-5 h-5" />
-                      </div>
+                      <span aria-hidden="true" className="w-10 h-10 rounded-full bg-white/70 text-ink flex items-center justify-center shrink-0"><IconComponent className="w-5 h-5" /></span>
                     )}
-                    <div>
-                      <h3 className="font-extrabold text-ink text-lg leading-tight">
-                        {store.name}
-                      </h3>
-                      <p className="text-sm text-neutral-500 font-medium">
-                        {meta.rubro}
-                      </p>
-                    </div>
+                    <p className={`text-sm font-semibold leading-snug ${t.sub}`}>{meta.rubro}</p>
                   </div>
-
-                  {/* Datos de contacto y horario */}
-                  <div className="space-y-1.5 text-sm text-neutral-600 pt-1">
-                    <div className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-neutral-400 shrink-0" />
-                      <span>{meta.cleanAddress}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Clock className="w-4 h-4 text-neutral-400 shrink-0" />
-                      <span>{meta.cleanHours}</span>
-                    </div>
-                  </div>
-
-                  {/* Etiquetas / Tags */}
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {meta.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="bg-[#2A7050]/10 text-[#2A7050] font-bold text-xs px-2.5 py-0.5 rounded-full"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                  {meta.tags[0] && <span className={`shrink-0 text-[13px] font-semibold px-3 py-1 rounded-full ${t.badge}`}>{meta.tags[0]}</span>}
                 </div>
-
-                {/* Botones de contacto */}
-                <div className="grid grid-cols-1 gap-2 pt-3 border-t border-black/5">
+                <div className="flex-1">
+                  <h3 className="dsp text-[2.4rem] sm:text-[2.8rem] break-words">{store.name}</h3>
+                  <p className="mt-3 font-semibold flex items-start gap-2"><MapPin className="w-4 h-4 mt-1 shrink-0" aria-hidden="true" />{meta.cleanAddress}</p>
+                  <p className={`mt-1.5 text-[15px] flex items-start gap-2 ${t.sub}`}><Clock className="w-4 h-4 mt-1 shrink-0" aria-hidden="true" />{meta.cleanHours}</p>
+                  {meta.tags.length > 1 && <p className={`mt-1.5 text-[15px] ${t.sub}`}>{meta.tags.join(', ')}</p>}
+                </div>
+                <div className="flex flex-wrap gap-2">
                   {meta.contacts.map((c, i) => {
                     const Icon = CONTACT_ICON[c.type];
                     return (
@@ -244,20 +196,18 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({ stores }) => {
                         href={c.url}
                         target={c.type === 'phone' || c.type === 'email' ? undefined : '_blank'}
                         rel="noopener noreferrer"
-                        className={i === 0
-                          ? 'min-h-[44px] bg-[#2A7050] hover:bg-[#235e43] text-white font-bold text-sm py-2.5 px-3 rounded-full flex items-center justify-center gap-2 transition'
-                          : `min-w-0 min-h-[44px] border border-neutral-300 hover:border-neutral-400 bg-white hover:bg-neutral-50 text-neutral-800 font-bold text-sm py-2.5 px-3 rounded-full flex items-center justify-center gap-2 transition`}
+                        className={`min-h-[44px] max-w-full px-4 inline-flex items-center gap-2 rounded-full text-[15px] font-semibold ${i === 0 ? t.main : t.alt}`}
                       >
-                        <Icon className="w-4 h-4 shrink-0" />
+                        <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
                         <span className="truncate">{c.label}</span>
                       </a>
                     );
                   })}
                 </div>
-              </div>
+              </li>
             );
           })}
-        </div>
+        </ul>
       )}
 
       {/* 4. Tarjeta con borde punteado: Grupos de WhatsApp por ciudad (solo con aportes activos) */}

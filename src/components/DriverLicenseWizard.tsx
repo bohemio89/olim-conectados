@@ -41,7 +41,6 @@ import {
   Phone,
   ArrowRight
 } from 'lucide-react';
-import { PageHero } from './ui';
 
 // Fuentes: Kol Zchut (canje para olim, pedido de licencia, exámenes) y gov.il
 // (tasas abril 2026, guía de acompañamiento, estudio sobre la licencia por etapas).
@@ -160,159 +159,91 @@ const WhereChip: React.FC<{ where: string; link?: string }> = ({ where, link }) 
     </span>
   );
 
+const Src: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <p className="flex items-center gap-2 text-sm text-gris"><ShieldCheck className="w-4 h-4 text-verde shrink-0" aria-hidden="true" />Fuente: {children}</p>
+);
+
 const DesdeCero: React.FC = () => (
-  <div className="space-y-6">
-    <div className="grid grid-cols-1 lg:grid-cols-[1.7fr_1fr] gap-6 items-start">
+  <div className="flex flex-col gap-5 sm:gap-7">
+    {/* Las 6 paradas */}
+    <section aria-labelledby="cero" className="pt-2">
+      <p className="font-semibold text-gris mb-2">¿Nunca tuviste licencia?</p>
+      <h2 id="cero" className="dsp text-[clamp(2.6rem,6vw,5.75rem)]">Desde cero, en 6 paradas</h2>
+      <p className="inline-block mt-4 mb-8 rounded-[16px] bg-sabra px-4 py-3 font-semibold leading-snug max-w-[46ch]" style={{ transform: 'rotate(-1.5deg)' }}>
+        El teórico se rinde en español. También en hebreo, inglés, ruso, francés, árabe y amárico. Lo eliges al anotarte.
+      </p>
+      <ol className="relative grid gap-7 md:gap-4 md:grid-cols-6">
+        <div aria-hidden="true" className="hidden md:block absolute left-6 right-6 top-[22px] h-1.5 rounded-full bg-mar" />
+        <div aria-hidden="true" className="md:hidden absolute top-6 bottom-6 left-[21px] w-1.5 rounded-full bg-mar" />
+        {CERO_STEPS.map((step, idx) => (
+          <li key={step.title} className="relative flex md:flex-col gap-4 md:gap-3">
+            <span className={`dsp relative shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-2xl border-4 border-white ${step.goal ? 'bg-sabra text-ink' : 'bg-mar text-white'}`}>{idx + 1}</span>
+            <div className="min-w-0">
+              <h3 className="text-lg font-bold leading-snug">{step.title}</h3>
+              <p className="mt-1 text-[15px] text-[#3F3D56] leading-snug">{step.desc}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {step.link ? (
+                  <a href={step.link} target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center gap-1.5 px-3 rounded-full bg-lavanda text-sm font-semibold">
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />{step.where}
+                  </a>
+                ) : (
+                  <span className="min-h-[36px] inline-flex items-center px-3 rounded-full bg-niebla text-sm font-semibold">{step.where}</span>
+                )}
+                {step.cost && <span className={`min-h-[36px] inline-flex items-center px-3 rounded-full text-sm font-semibold ${step.cost.official ? 'bg-sabra' : 'bg-niebla'}`}>{step.cost.label}</span>}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
 
-      {/* Camino paso a paso */}
-      <section className="bg-[#F4F5F9] rounded-[28px] p-5 sm:p-7">
-        <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] text-ink">Tu camino, paso a paso</h2>
-        <ol className="relative mt-5 space-y-4">
-          <div
-            aria-hidden="true"
-            className="absolute left-[23px] sm:left-[29px] top-8 bottom-8 w-1.5 rounded-full"
-            style={{ background: 'repeating-linear-gradient(180deg,#6B4FA0 0 14px,#CDBFE6 14px 22px)' }}
-          />
-          {CERO_STEPS.map((step, idx) => {
-            const StepIcon = step.icon;
-            return (
-              <li key={step.title} className="relative flex items-start gap-3 sm:gap-4">
-                <div className="relative shrink-0 z-10">
-                  <div className={`w-12 h-12 sm:w-[60px] sm:h-[60px] rounded-full border-[3px] sm:border-4 flex items-center justify-center ${
-                    step.goal ? 'bg-[#2A7050] border-[#2A7050] text-white' : 'bg-white border-mar text-mar'
-                  }`}>
-                    <StepIcon className="w-5 h-5 sm:w-6 sm:h-6" />
-                  </div>
-                  <span className="absolute -top-1 -right-1 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-ink text-white text-xs font-black flex items-center justify-center">
-                    {idx + 1}
-                  </span>
-                </div>
-                <div className="flex-1 min-w-0 bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 space-y-2">
-                  <h3 className="text-base sm:text-[17px] font-black text-ink leading-snug flex flex-wrap items-center gap-2">
-                    {step.title}
-                    {step.spanish && (
-                      <span className="text-xs font-black bg-[#2A7050] text-white rounded-full px-2.5 py-0.5">En español</span>
-                    )}
-                  </h3>
-                  <p className="text-sm text-slate-600 leading-snug">{step.desc}</p>
-                  <div className="flex flex-wrap gap-2">
-                    <WhereChip where={step.where} link={step.link} />
-                    {step.cost && (
-                      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black ${costChipClass(step.cost.official)}`}>
-                        <Wallet className="w-3.5 h-3.5 shrink-0" />
-                        {step.cost.label}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
-
-      {/* Columna lateral */}
-      <aside className="space-y-6 lg:sticky lg:top-4">
-        <section className="bg-[#F4F5F9] rounded-[28px] p-5 sm:p-6">
-          <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] text-ink flex items-center gap-2">
-            <Wallet className="w-5 h-5 text-mar" />
-            ¿Cuánto sale?
-          </h2>
-          <p className="text-sm text-slate-600 mt-2">
-            Las tasas del Estado son bajas. Lo que más pesa son las clases: pide el precio antes de empezar.
-          </p>
-          <ul className="mt-3 divide-y divide-slate-100">
-            {COSTS.map(({ icon: CIcon, name, value, official }) => (
-              <li key={name} className="flex items-center justify-between gap-3 py-2.5">
-                <span className="flex items-center gap-2 text-sm font-bold text-ink">
-                  <CIcon className="w-4 h-4 text-slate-500 shrink-0" />
-                  {name}
-                </span>
-                <span className={`text-xs font-black rounded-full px-2.5 py-1 text-right ${costChipClass(official)}`}>{value}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-wrap gap-3 mt-3 text-xs font-bold text-slate-600">
-            <span className="flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-sm bg-[#2A7050] inline-block" />Tasa oficial 2026</span>
-            <span className="flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-sm bg-sabra inline-block" />Varía según el lugar</span>
-          </div>
-        </section>
-
-        <section className="bg-menta rounded-[28px] p-5 sm:p-6">
-          <p className="flex items-center gap-2 text-base font-black text-ink">
-            <Languages className="w-5 h-5 text-[#2A7050]" />
-            El teórico se rinde en español
-          </p>
-          <p className="text-sm text-slate-600 font-semibold mt-1">
-            También en hebreo, inglés, ruso, francés, árabe y amárico. Lo eliges al anotarte.
-          </p>
-        </section>
-      </aside>
-    </div>
+    {/* Cuánto sale */}
+    <section aria-labelledby="costo" className="rounded-[28px] sm:rounded-[36px] bg-niebla p-6 sm:p-9">
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-2 mb-6">
+        <h2 id="costo" className="dsp text-[clamp(2.4rem,5vw,4.5rem)]">¿Cuánto sale?</h2>
+        <p className="max-w-[42ch]">Las tasas del Estado son bajas. Lo que más pesa son las clases: pide el precio antes de empezar.</p>
+      </div>
+      <ul className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+        {COSTS.map(({ icon: CIcon, name, value, official }) => (
+          <li key={name} className={`rounded-[20px] p-4 ${official ? 'bg-white' : 'bg-white/60'}`}>
+            <CIcon className="w-6 h-6 text-mar mb-3" aria-hidden="true" />
+            <p className="font-semibold leading-snug">{name}</p>
+            <p className={`mt-2 ${official ? 'dsp text-2xl sm:text-3xl' : 'text-[15px] text-gris'}`}>{value}</p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 text-sm text-gris">En números grandes, las tasas oficiales 2026. El resto varía según el lugar.</p>
+    </section>
 
     {/* Primeros 2 años */}
-    <section className="bg-[#F4F5F9] rounded-[28px] p-5 sm:p-7 space-y-4">
-      <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] text-ink">Ya la tienes: tus primeros 2 años</h2>
-
-      <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr_2fr] rounded-2xl overflow-hidden">
-        {[
-          { cls: 'bg-ink text-white', icon: UserCheck, title: 'Con acompañante', sub: 'Día y noche', time: '0–3 meses' },
-          { cls: 'bg-[#3B3F8F] text-white', icon: Moon, title: 'De noche', sub: 'Con acompañante, de 21 a 6 h', time: '3–6 meses' },
-          { cls: 'bg-sabra text-[#3D2703]', icon: AlertTriangle, title: 'Cartel', sub: 'En la luneta trasera, los 2 años', time: 'hasta 2 años', sign: true },
-        ].map(({ cls, icon: SIcon, title, sub, time, sign }) => (
-          <div key={time} className={`${cls} px-4 py-3 flex items-center justify-between gap-3`}>
-            <div>
-              <p className="flex items-center gap-1.5 text-sm sm:text-[15px] font-black">
-                <SIcon className="w-4 h-4 shrink-0" />
-                {title}
-                {sign && <span dir="rtl" className="bg-white text-[#3D2703] rounded-md px-1.5 font-black">נהג חדש</span>}
-              </p>
-              <p className="text-xs font-bold opacity-90">{sub}</p>
-            </div>
-            <span className="md:hidden text-xs font-black bg-white/20 rounded-full px-2.5 py-1 whitespace-nowrap">{time}</span>
+    <div className="flex flex-wrap gap-5 sm:gap-7">
+      <section aria-labelledby="dos" className="flex-[1_1_300px] rounded-[28px] sm:rounded-[36px] bg-mar text-white p-6 sm:p-9 flex flex-col gap-6">
+        <h2 id="dos" className="dsp text-[clamp(2.6rem,5vw,4.5rem)]">Tus primeros 2 años</h2>
+        <div aria-hidden="true" className="self-start rounded-[14px] bg-white border-[6px] border-mada px-6 py-3" style={{ transform: 'rotate(-3deg)' }}>
+          <span dir="rtl" lang="he" className="font-sans font-bold text-4xl sm:text-5xl text-mada">נהג חדש</span>
+        </div>
+        <p className="text-[#DCE3FF]">Este cartel va en la luneta trasera durante los 2 años. Una infracción grave te obliga a repetir exámenes y suma 2 años más como conductor nuevo.</p>
+      </section>
+      <div className="flex-[2_1_480px] min-w-0 flex flex-col gap-5">
+        <section className="rounded-[28px] sm:rounded-[32px] bg-niebla p-6">
+          <p className="font-bold mb-3">Cómo manejas al principio</p>
+          <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_2fr] gap-2">
+            <div className="rounded-[16px] bg-ink text-white p-3"><p className="font-bold">0 a 3 meses</p><p className="text-sm text-[#C9CCD6]">Con acompañante, de día y de noche</p></div>
+            <div className="rounded-[16px] bg-[#3B3F8F] text-white p-3"><p className="font-bold">3 a 6 meses</p><p className="text-sm text-[#DCE3FF]">Con acompañante, de 21 a 6 h</p></div>
+            <div className="rounded-[16px] bg-sabra p-3"><p className="font-bold">Hasta los 2 años</p><p className="text-sm">Con el cartel de conductor nuevo</p></div>
           </div>
-        ))}
-      </div>
-      <div className="hidden md:grid grid-cols-[1fr_1fr_2fr] text-xs font-black text-slate-600 -mt-2">
-        <span>0–3 meses</span><span>3–6 meses</span><span className="text-right">hasta 2 años</span>
-      </div>
-
-      <div className="flex flex-wrap gap-2">
-        <span className="inline-flex items-center gap-1.5 text-sm font-bold bg-lavanda text-mar rounded-full px-3 py-1.5">
-          <UserCheck className="w-4 h-4 shrink-0" />
-          El acompañante es obligatorio si tienes menos de 24 años
-        </span>
-        <span className="inline-flex items-center gap-1.5 text-sm font-bold bg-lavanda text-mar rounded-full px-3 py-1.5">
-          <Users className="w-4 h-4 shrink-0" />
-          ¿Menos de 21? Máximo 2 pasajeros, salvo que vaya el acompañante
-        </span>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-        {[
-          { icon: UserCheck, c: 'text-mar bg-lavanda', title: '¿Quién te acompaña?', text: 'Alguien de 24+ con 5 años de licencia, o de 30+ con 3 años.' },
-          { icon: Timer, c: 'text-mar bg-lavanda', title: '50 horas en total', text: '20 en ciudad, 15 en ruta y 15 de noche.' },
-          { icon: Smartphone, c: 'text-[#2A7050] bg-menta', title: 'Al terminar, avisas', text: 'Firmas la declaración de fin del acompañamiento. Sin ella no recibes la licencia definitiva.', link: LINKS.finAcompanamiento },
-          { icon: AlertTriangle, c: 'text-mada bg-[#FFE3E5]', title: 'Cuidado con las multas', text: 'Una infracción grave te obliga a repetir exámenes y suma 2 años más como conductor nuevo.' },
-        ].map(({ icon: RIcon, c, title, text, link }) => (
-          <div key={title} className="border border-slate-200 rounded-2xl p-4 flex md:flex-col gap-3">
-            <span className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${c}`}>
-              <RIcon className="w-5 h-5" />
-            </span>
-            <div className="space-y-1.5">
-              <p className="text-[15px] font-black text-ink leading-snug">{title}</p>
-              <p className="text-sm text-slate-600 leading-snug">{text}</p>
-              {link && <WhereChip where="gov.il · Fin del acompañamiento" link={link} />}
-            </div>
+          <p className="mt-3 text-sm text-gris">El acompañante es obligatorio si tienes menos de 24 años. Con menos de 21, máximo 2 pasajeros, salvo que vaya el acompañante.</p>
+        </section>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="rounded-[24px] bg-lavanda p-5"><p className="dsp text-3xl">24+ o 30+</p><p className="mt-2 text-[15px]">Quién te acompaña: alguien de 24 o más con 5 años de licencia, o de 30 o más con 3 años.</p></div>
+          <div className="rounded-[24px] bg-menta p-5"><p className="dsp text-3xl">50 horas</p><p className="mt-2 text-[15px]">De manejo acompañado: 20 en ciudad, 15 en ruta y 15 de noche.</p></div>
+          <div className="rounded-[24px] bg-sabra p-5"><p className="dsp text-3xl">Al terminar</p><p className="mt-2 text-[15px]">Firmas la declaración de fin del acompañamiento. Sin ella no recibes la licencia definitiva.</p>
+            <a href={LINKS.finAcompanamiento} target="_blank" rel="noopener noreferrer" className="mt-3 min-h-[40px] inline-flex items-center gap-1.5 px-3 rounded-full bg-white text-sm font-semibold"><ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />gov.il</a>
           </div>
-        ))}
+        </div>
       </div>
-
-      <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-600 pt-3 border-t border-slate-200/60">
-        <ShieldCheck className="w-4 h-4 text-[#2A7050] shrink-0" />
-        <span>Fuente: Kol Zchut · Ministerio de Transporte (tasas abril 2026 y guía de acompañamiento)</span>
-      </div>
-    </section>
+    </div>
+    <Src>Kol Zchut · Ministerio de Transporte (tasas abril 2026 y guía de acompañamiento)</Src>
   </div>
 );
 
@@ -495,554 +426,180 @@ export const DriverLicenseWizard: React.FC = () => {
   const ResultIcon = resultCase.icon;
   const isCamion = vehicle === 'camion';
 
-  return (
-    <div className="flex flex-col gap-6 sm:gap-8">
-      <PageHero
-        tone="lavanda"
-        eyebrow="Trámites"
-        title={<>Tu licencia<br />en Israel</>}
-        subtitle="Canjea la de tu país o sácala desde cero. Elige tu caso y sigue el camino."
-        aside={<img src="/img/ruta.webp" alt="Una avenida con autos y árboles a los costados" className="absolute inset-0 w-full h-full object-cover" />}
-        asideClassName="relative min-h-[280px] sm:min-h-[420px]"
-      />
-      
+  const RES = {
+    green: { box: 'bg-menta', num: 'text-[#136B45]', label: 'Lo que te toca' },
+    orange: { box: 'bg-sabra', num: 'text-ink', label: 'Lo que te toca' },
+    red: { box: 'bg-[#FFE3E5]', num: 'text-mada', label: 'Lo que te toca' },
+  }[resultCase.color];
 
-      {/* Pestañas: Desde cero / Canje */}
-      <div role="tablist" aria-label="Tipo de trámite" className="grid grid-cols-2 gap-2 sm:gap-3">
-        {[
-          { id: 'cero' as TabType, title: 'Desde cero', sub: 'Nunca tuviste licencia', icon: GraduationCap },
-          { id: 'canje' as TabType, title: 'Canje', sub: 'Ya tienes licencia de otro país', icon: Repeat },
-        ].map(({ id, title, sub, icon: TabIcon }) => {
-          const active = tab === id;
-          return (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setTab(id)}
-              className={`min-w-0 text-left rounded-[28px] border-2 p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3.5 transition cursor-pointer ${
-                active
-                  ? 'border-mar bg-lavanda shadow-[0_0_0_3px_rgba(107,79,160,0.15)]'
-                  : 'border-slate-200 bg-white hover:border-slate-300'
-              }`}
-            >
-              <span className={`w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center shrink-0 ${active ? 'bg-mar text-white' : 'bg-lavanda text-mar'}`}>
-                <TabIcon className="w-5 h-5 sm:w-6 sm:h-6" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-base sm:text-lg font-black text-ink leading-tight">{title}</span>
-                <span className="block text-xs sm:text-sm text-slate-600 font-semibold leading-snug">{sub}</span>
-              </span>
-            </button>
-          );
-        })}
-      </div>
+  const Opt: React.FC<{ on: boolean; onClick: () => void; children: React.ReactNode; disabled?: boolean }> = ({ on, onClick, children, disabled }) => (
+    <button type="button" aria-pressed={on} onClick={onClick} disabled={disabled} className={`min-h-[44px] px-4 rounded-full text-[15px] font-semibold text-left transition ${on ? 'bg-ink text-white' : 'bg-white hover:bg-[#E2E5EE]'}`}>{children}</button>
+  );
+
+  return (
+    <div className="flex flex-col gap-5 sm:gap-7">
+      {/* Portada amarilla con foto y la elección del caso */}
+      <section aria-label="Encabezado" className="flex flex-wrap rounded-[28px] sm:rounded-[36px] overflow-hidden bg-sabra">
+        <div className="flex-[999_1_520px] min-w-0 p-6 sm:p-12 flex flex-col gap-7">
+          <div>
+            <p className="mb-3 text-sm font-semibold">Con datos del Ministerio de Transporte</p>
+            <h1 className="dsp text-[clamp(3rem,7.4vw,7.5rem)]">Tu licencia<br />en Israel</h1>
+            <p className="mt-4 text-lg sm:text-xl max-w-[46ch]">Canjea la de tu país o sácala desde cero. Te decimos qué te toca según tu caso, cuánto cuesta y dónde se hace.</p>
+          </div>
+          <div>
+            <p className="font-semibold mb-3">¿Cuál es tu caso?</p>
+            <div role="tablist" aria-label="Tipo de trámite" className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-[640px]">
+              {[
+                { id: 'canje' as TabType, title: 'Canje', sub: 'Ya tengo licencia de otro país' },
+                { id: 'cero' as TabType, title: 'Desde cero', sub: 'Nunca tuve licencia' },
+              ].map(({ id, title, sub }) => (
+                <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`text-left rounded-[20px] px-5 py-4 transition ${tab === id ? 'bg-ink text-white' : 'bg-white hover:-translate-y-0.5'}`}>
+                  <span className="dsp block text-[2.2rem]">{title}</span>
+                  <span className={`block text-sm ${tab === id ? 'text-[#C9CCD6]' : 'text-gris'}`}>{sub}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className="flex-[1_1_320px] relative min-h-[300px] sm:min-h-[440px]">
+          <img src="/img/ruta.webp" alt="Una avenida con autos y árboles a los costados" className="absolute inset-0 w-full h-full object-cover" />
+          <svg aria-hidden="true" viewBox="0 0 260 168" className="absolute right-6 bottom-8 w-[60%] max-w-[240px] drop-shadow-xl" style={{ transform: 'rotate(-8deg)' }}>
+            <rect x="2" y="2" width="256" height="164" rx="16" fill="#FDE7EE" /><rect x="2" y="2" width="256" height="40" rx="16" fill="#D94F7A" /><rect x="2" y="26" width="256" height="16" fill="#D94F7A" />
+            <text x="238" y="30" textAnchor="end" fontFamily="Rubik" fontWeight="700" fontSize="18" fill="#fff">רישיון נהיגה</text>
+            <rect x="20" y="58" width="62" height="78" rx="8" fill="#F3C2D2" /><rect x="96" y="62" width="120" height="9" rx="4" fill="#121318" opacity=".7" /><rect x="96" y="80" width="90" height="9" rx="4" fill="#121318" opacity=".3" /><rect x="96" y="120" width="34" height="22" rx="5" fill="#121318" />
+          </svg>
+        </div>
+      </section>
 
       {tab === 'cero' && <DesdeCero />}
-
       {tab === 'canje' && (<>
-      {/* 2. TARJETA: Tus dos fechas clave (infografía) */}
-      <div className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-7 space-y-6">
-        <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] text-ink">Tus dos fechas clave</h2>
-
-        {/* Versión Desktop: Línea de tiempo horizontal */}
-        <div className="hidden md:flex items-center justify-between px-6 py-4 relative">
-          
-          {/* Nodo 1: Aliá */}
-          <div className="flex flex-col items-center text-center relative z-10 w-44">
-            <div className="w-14 h-14 rounded-full bg-ink text-white flex items-center justify-center">
-              <Plane className="w-6 h-6" />
+        {/* Las dos fechas */}
+        <section aria-labelledby="fechas" className="rounded-[28px] sm:rounded-[36px] bg-ink text-white p-6 sm:p-12">
+          <h2 id="fechas" className="dsp text-[clamp(2.6rem,6vw,5.75rem)]">Tus dos fechas clave</h2>
+          <p className="mt-2 text-[#C9CCD6] max-w-[46ch]">Todo se cuenta desde el día de tu Aliá. Si se pasa el plazo, ya no hay canje.</p>
+          <div className="mt-10 relative">
+            <div aria-hidden="true" className="flex h-5 rounded-full overflow-hidden">
+              <div className="w-[20%] bg-verde" /><div className="flex-1 bg-sabra" /><div className="w-[10%] bg-[#33363F]" />
             </div>
-            <span className="text-base font-bold text-ink mt-3">Aliá</span>
-            <span className="text-xs text-slate-600 mt-0.5">Empieza a contar</span>
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div><p className="dsp text-4xl text-[#5FD69A]">Aliá</p><p className="text-sm text-[#C9CCD6]">Empieza a contar el día que llegas.</p></div>
+              <div><p className="dsp text-4xl text-sabra">1 año</p><p className="text-sm text-[#C9CCD6]">Hasta acá manejas con tu licencia extranjera. Después necesitas la israelí.</p></div>
+              <div className="sm:text-right"><p className="dsp text-4xl text-[#FF8A93]">5 años</p><p className="text-sm text-[#C9CCD6]">Último plazo para canjearla.</p></div>
+            </div>
           </div>
+        </section>
 
-          {/* Tramo 1: Verde sólido */}
-          <div className="flex-1 h-1.5 bg-[#2A7050] mx-2 -mt-10 rounded-full" />
-
-          {/* Nodo 2: 1 año */}
-          <div className="flex flex-col items-center text-center relative z-10 w-48">
-            <div className="w-14 h-14 rounded-full bg-[#2A7050] text-white flex items-center justify-center">
-              <Car className="w-6 h-6" />
+        <div className="flex flex-wrap gap-5 sm:gap-7 items-start">
+          {/* Tu situación */}
+          <section aria-labelledby="situ" className="flex-[1_1_320px] rounded-[28px] sm:rounded-[36px] bg-niebla p-6 sm:p-9">
+            <h2 id="situ" className="dsp text-[clamp(2.4rem,5vw,4rem)] mb-6">Tu situación</h2>
+            <div className="flex flex-col gap-6">
+              <fieldset>
+                <legend className="font-bold mb-2.5">1. ¿Qué vas a manejar?</legend>
+                <div className="flex flex-wrap gap-2">
+                  <Opt on={vehicle === 'auto'} onClick={() => setVehicle('auto')}>Auto</Opt>
+                  <Opt on={vehicle === 'moto'} onClick={() => setVehicle('moto')}>Moto</Opt>
+                  <Opt on={vehicle === 'camion'} onClick={() => setVehicle('camion')}>Camión, colectivo o taxi</Opt>
+                </div>
+              </fieldset>
+              <fieldset disabled={isCamion} className={isCamion ? 'opacity-40' : ''}>
+                <legend className="font-bold mb-2.5">2. ¿Tu licencia está vigente?</legend>
+                <div className="flex flex-wrap gap-2">
+                  <Opt on={isValid === 'si'} onClick={() => setIsValid('si')} disabled={isCamion}>Sí, vigente</Opt>
+                  <Opt on={isValid === 'no'} onClick={() => setIsValid('no')} disabled={isCamion}>No, está vencida</Opt>
+                </div>
+              </fieldset>
+              <fieldset disabled={isCamion} className={isCamion ? 'opacity-40' : ''}>
+                <legend className="font-bold mb-2.5">3. ¿Cuántos años con licencia al llegar?</legend>
+                <div className="flex flex-wrap gap-2">
+                  <Opt on={yearsExperience === '5_o_mas'} onClick={() => setYearsExperience('5_o_mas')} disabled={isCamion}>5 años o más</Opt>
+                  <Opt on={yearsExperience === 'menos_5'} onClick={() => setYearsExperience('menos_5')} disabled={isCamion}>Menos de 5</Opt>
+                </div>
+              </fieldset>
+              <fieldset disabled={isCamion} className={isCamion ? 'opacity-40' : ''}>
+                <legend className="font-bold mb-2.5">4. ¿Cuándo hiciste la Aliá?</legend>
+                <div className="flex flex-wrap gap-2">
+                  <Opt on={aliaYears === 'menos_5'} onClick={() => setAliaYears('menos_5')} disabled={isCamion}>Hace menos de 5 años</Opt>
+                  <Opt on={aliaYears === '5_o_mas'} onClick={() => setAliaYears('5_o_mas')} disabled={isCamion}>Hace 5 años o más</Opt>
+                </div>
+              </fieldset>
+              <p className="text-sm text-gris">La licencia tiene que ser de antes de tu Aliá.</p>
             </div>
-            <span className="text-base font-bold text-ink mt-3">1 año</span>
-            <span className="text-xs text-slate-600 mt-0.5 max-w-[150px]">Manejas con tu licencia extranjera</span>
-          </div>
+          </section>
 
-          {/* Tramo 2: Naranja punteado */}
-          <div className="flex-1 border-t-4 border-dashed border-sabra mx-2 -mt-10" />
-
-          {/* Nodo 3: 5 años */}
-          <div className="flex flex-col items-center text-center relative z-10 w-48">
-            <div className="w-14 h-14 rounded-full bg-sabra text-white flex items-center justify-center">
-              <Flag className="w-6 h-6" />
-            </div>
-            <span className="text-base font-bold text-ink mt-3">5 años</span>
-            <span className="text-xs text-slate-600 mt-0.5 max-w-[150px]">Último plazo para canjearla</span>
-          </div>
-        </div>
-
-        {/* Versión Mobile: Línea de tiempo vertical */}
-        <div className="md:hidden space-y-6 pl-2 relative">
-          
-          {/* Línea conectora vertical de fondo */}
-          <div className="absolute left-[29px] top-6 bottom-8 w-1 bg-gradient-to-b from-[#2A7050] via-[#2A7050] to-[#E8A33D]" />
-
-          {/* Nodo 1: Aliá */}
-          <div className="flex items-center gap-4 relative z-10">
-            <div className="w-12 h-12 rounded-full bg-ink text-white flex items-center justify-center shrink-0 ring-4 ring-white">
-              <Plane className="w-5 h-5" />
-            </div>
+          {/* Resultado */}
+          <section aria-live="polite" className={`flex-[2_1_440px] min-w-0 rounded-[28px] sm:rounded-[36px] p-6 sm:p-9 flex flex-col gap-5 ${RES.box}`}>
             <div>
-              <span className="text-base font-bold text-ink block">Aliá</span>
-              <span className="text-xs text-slate-600">Empieza a contar</span>
+              <p className="font-semibold mb-1">{RES.label}</p>
+              <h2 className="dsp text-[clamp(2.4rem,5vw,4.5rem)]">{resultCase.title}</h2>
+              <p className="mt-1 text-[15px]">{resultCase.subtitle}</p>
             </div>
-          </div>
-
-          {/* Nodo 2: 1 año */}
-          <div className="flex items-center gap-4 relative z-10">
-            <div className="w-12 h-12 rounded-full bg-[#2A7050] text-white flex items-center justify-center shrink-0 ring-4 ring-white">
-              <Car className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="text-base font-bold text-ink block">1 año</span>
-              <span className="text-xs text-slate-600">Manejas con tu licencia extranjera</span>
-            </div>
-          </div>
-
-          {/* Nodo 3: 5 años */}
-          <div className="flex items-center gap-4 relative z-10">
-            <div className="w-12 h-12 rounded-full bg-sabra text-white flex items-center justify-center shrink-0 ring-4 ring-white">
-              <Flag className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="text-base font-bold text-ink block">5 años</span>
-              <span className="text-xs text-slate-600">Último plazo para canjearla</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      {/* 3. TARJETA: Tu situación (4 preguntas con botones grandes) */}
-      <div className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-7 space-y-6">
-        <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] text-ink">Tu situación</h2>
-
-        {/* Grilla de 4 columnas en desktop, vertical en celular */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
-          
-          {/* Pregunta 1: ¿Qué vas a manejar? */}
-          <div className="space-y-2.5">
-            <label className="block text-sm font-bold text-ink">
-              1. ¿Qué vas a manejar?
-            </label>
-            
-            {/* Desktop: botones apilados verticalmente; Mobile: 3 botones en fila compacta */}
-            <div className="hidden md:flex flex-col gap-2">
-              {[
-                { id: 'auto' as VehicleType, label: 'Auto', icon: Car },
-                { id: 'moto' as VehicleType, label: 'Moto', icon: Bike },
-                { id: 'camion' as VehicleType, label: 'Camión, colectivo o taxi', icon: Truck },
-              ].map(({ id, label, icon: IconComp }) => {
-                const isSelected = vehicle === id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => setVehicle(id)}
-                    className={`min-h-[46px] w-full px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-3 transition cursor-pointer border ${
-                      isSelected
-                        ? 'bg-ink text-white border-ink'
-                        : 'bg-white text-ink border-slate-300 hover:border-slate-400 hover:bg-slate-50'
-                    }`}
-                  >
-                    <IconComp className={`w-4 h-4 shrink-0 ${isSelected ? 'text-white' : 'text-ink'}`} />
-                    <span className="text-left leading-snug">{label}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Mobile (3 columnas con ícono arriba y texto) */}
-            <div className="grid grid-cols-3 gap-2 md:hidden">
-              {[
-                { id: 'auto' as VehicleType, label: 'Auto', icon: Car },
-                { id: 'moto' as VehicleType, label: 'Moto', icon: Bike },
-                { id: 'camion' as VehicleType, label: 'Camión, colectivo o taxi', icon: Truck },
-              ].map(({ id, label, icon: IconComp }) => {
-                const isSelected = vehicle === id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => setVehicle(id)}
-                    className={`min-h-[64px] px-2 py-2 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1.5 transition cursor-pointer border text-center ${
-                      isSelected
-                        ? 'bg-ink text-white border-ink'
-                        : 'bg-white text-ink border-slate-300 hover:border-slate-400 hover:bg-slate-50'
-                    }`}
-                  >
-                    <IconComp className={`w-4 h-4 shrink-0 ${isSelected ? 'text-white' : 'text-ink'}`} />
-                    <span className="leading-tight line-clamp-2">{label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Pregunta 2: ¿Tu licencia está vigente? */}
-          <div className={`space-y-2.5 transition-opacity duration-200 ${isCamion ? 'opacity-40 pointer-events-none' : ''}`}>
-            <label className="block text-sm font-bold text-ink">
-              2. ¿Tu licencia está vigente?
-            </label>
-            <div className="grid grid-cols-2 md:grid-cols-1 gap-2">
-              <button
-                type="button"
-                aria-pressed={isValid === 'si'}
-                onClick={() => setIsValid('si')}
-                disabled={isCamion}
-                className={`min-h-[46px] w-full px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center md:justify-start gap-2.5 transition cursor-pointer border ${
-                  isValid === 'si'
-                    ? 'bg-ink text-white border-ink'
-                    : 'bg-white text-ink border-slate-300 hover:border-slate-400 hover:bg-slate-50'
-                }`}
-              >
-                <CheckCircle2 className={`w-4 h-4 shrink-0 ${isValid === 'si' ? 'text-white' : 'text-slate-600'}`} />
-                <span>Sí, vigente</span>
-              </button>
-
-              <button
-                type="button"
-                aria-pressed={isValid === 'no'}
-                onClick={() => setIsValid('no')}
-                disabled={isCamion}
-                className={`min-h-[46px] w-full px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center md:justify-start gap-2.5 transition cursor-pointer border ${
-                  isValid === 'no'
-                    ? 'bg-ink text-white border-ink'
-                    : 'bg-white text-ink border-slate-300 hover:border-slate-400 hover:bg-slate-50'
-                }`}
-              >
-                <XCircle className={`w-4 h-4 shrink-0 ${isValid === 'no' ? 'text-white' : 'text-slate-600'}`} />
-                <span>No, está vencida</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Pregunta 3: ¿Años con licencia al llegar? */}
-          <div className={`space-y-2.5 transition-opacity duration-200 ${isCamion ? 'opacity-40 pointer-events-none' : ''}`}>
-            <label className="block text-sm font-bold text-ink">
-              3. ¿Años con licencia al llegar?
-            </label>
-            <div className="grid grid-cols-2 md:grid-cols-1 gap-2">
-              <button
-                type="button"
-                aria-pressed={yearsExperience === '5_o_mas'}
-                onClick={() => setYearsExperience('5_o_mas')}
-                disabled={isCamion}
-                className={`min-h-[46px] w-full px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center md:justify-start gap-2.5 transition cursor-pointer border ${
-                  yearsExperience === '5_o_mas'
-                    ? 'bg-ink text-white border-ink'
-                    : 'bg-white text-ink border-slate-300 hover:border-slate-400 hover:bg-slate-50'
-                }`}
-              >
-                <Check className={`w-4 h-4 shrink-0 ${yearsExperience === '5_o_mas' ? 'text-white' : 'text-slate-600'}`} />
-                <span>5 años o más</span>
-              </button>
-
-              <button
-                type="button"
-                aria-pressed={yearsExperience === 'menos_5'}
-                onClick={() => setYearsExperience('menos_5')}
-                disabled={isCamion}
-                className={`min-h-[46px] w-full px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center md:justify-start gap-2.5 transition cursor-pointer border ${
-                  yearsExperience === 'menos_5'
-                    ? 'bg-ink text-white border-ink'
-                    : 'bg-white text-ink border-slate-300 hover:border-slate-400 hover:bg-slate-50'
-                }`}
-              >
-                <Clock className={`w-4 h-4 shrink-0 ${yearsExperience === 'menos_5' ? 'text-white' : 'text-slate-600'}`} />
-                <span>Menos de 5</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Pregunta 4: ¿Cuándo hiciste la Aliá? */}
-          <div className={`space-y-2.5 transition-opacity duration-200 ${isCamion ? 'opacity-40 pointer-events-none' : ''}`}>
-            <label className="block text-sm font-bold text-ink">
-              4. ¿Cuándo hiciste la Aliá?
-            </label>
-            <div className="grid grid-cols-2 md:grid-cols-1 gap-2">
-              <button
-                type="button"
-                aria-pressed={aliaYears === 'menos_5'}
-                onClick={() => setAliaYears('menos_5')}
-                disabled={isCamion}
-                className={`min-h-[46px] w-full px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center md:justify-start gap-2.5 transition cursor-pointer border ${
-                  aliaYears === 'menos_5'
-                    ? 'bg-ink text-white border-ink'
-                    : 'bg-white text-ink border-slate-300 hover:border-slate-400 hover:bg-slate-50'
-                }`}
-              >
-                <Plane className={`w-4 h-4 shrink-0 ${aliaYears === 'menos_5' ? 'text-white' : 'text-slate-600'}`} />
-                <span className="text-center md:text-left">Hace menos de 5 años</span>
-              </button>
-
-              <button
-                type="button"
-                aria-pressed={aliaYears === '5_o_mas'}
-                onClick={() => setAliaYears('5_o_mas')}
-                disabled={isCamion}
-                className={`min-h-[46px] w-full px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center md:justify-start gap-2.5 transition cursor-pointer border ${
-                  aliaYears === '5_o_mas'
-                    ? 'bg-ink text-white border-ink'
-                    : 'bg-white text-ink border-slate-300 hover:border-slate-400 hover:bg-slate-50'
-                }`}
-              >
-                <Flag className={`w-4 h-4 shrink-0 ${aliaYears === '5_o_mas' ? 'text-white' : 'text-slate-600'}`} />
-                <span className="text-center md:text-left">Hace 5 años o más</span>
-              </button>
-            </div>
-          </div>
-
-        </div>
-
-        {/* Línea aclaratoria debajo de las preguntas */}
-        <p className="text-xs sm:text-sm text-slate-600 font-medium pt-1">
-          La licencia tiene que ser de antes de tu Aliá.
-        </p>
-      </div>
-
-      {/* 4. RESULTADOS (Roadmap visual con DÓNDE y accesibilidad) */}
-      <section 
-        aria-live="polite"
-        className={`bg-white rounded-[28px] border-2 ${colorStyles.cardBorder} p-6 sm:p-7 space-y-6 transition-all duration-300`}
-      >
-        
-        {/* Encabezado del Resultado */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <div className={`w-12 h-12 rounded-2xl ${colorStyles.iconBg} text-white flex items-center justify-center shrink-0`}>
-              <ResultIcon className="w-6 h-6" />
-            </div>
-            <div>
-              <h3 className="text-xl sm:text-2xl font-black text-ink tracking-tight">{resultCase.title}</h3>
-              <p className="text-xs sm:text-sm text-slate-600 mt-0.5">{resultCase.subtitle}</p>
-            </div>
-          </div>
-          <div className="self-start sm:self-center">
-            <span className={`inline-block px-3.5 py-1.5 rounded-full text-xs font-bold text-white ${colorStyles.badgeBg}`}>
-              {resultCase.badge}
-            </span>
-          </div>
-        </div>
-
-        {resultCase.steps.length > 0 && (<>
-        {/* Roadmap: Versión Desktop (Horizontal) */}
-        <div className="hidden md:block relative pt-4 pb-2">
-          {/* Línea conectora horizontal de fondo */}
-          <div className="absolute top-[38px] left-12 right-12 h-1 bg-[#EADDCB] -z-0" />
-
-          <div className="grid gap-3 relative z-10" style={{ gridTemplateColumns: `repeat(${resultCase.steps.length}, minmax(0, 1fr))` }}>
-            {resultCase.steps.map((step, idx) => {
-              const StepIcon = step.icon;
-              return (
-                <div key={step.id} className="flex flex-col items-center text-center px-1">
-                  
-                  {/* Círculo numerado con ícono */}
-                  <div className="relative">
-                    <div className={`w-14 h-14 rounded-full border-3 ${colorStyles.circleBorder} bg-white flex items-center justify-center`}>
-                      <StepIcon className={`w-6 h-6 ${colorStyles.circleText}`} />
-                    </div>
-                    {/* Badge con número de paso */}
-                    <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-ink text-white text-xs font-black flex items-center justify-center">
-                      {idx + 1}
-                    </div>
-                  </div>
-
-                  {/* Título del paso */}
-                  <h4 className="text-sm font-bold text-ink mt-3">{step.title}</h4>
-
-                  {/* Descripción corta de 1 línea */}
-                  <p className="text-xs text-slate-600 mt-1 leading-snug">
-                    {step.desc}
-                  </p>
-
-                  {/* Chip DÓNDE */}
-                  <div className="mt-3">
+            {resultCase.steps.length > 0 && (
+              <ol className="grid gap-3" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(180px, 1fr))` }}>
+                {resultCase.steps.map((step, idx) => (
+                  <li key={step.id} className="rounded-[20px] bg-white p-5">
+                    <span className={`dsp block text-4xl ${RES.num}`}>{idx + 1}</span>
+                    <p className="mt-2 text-lg font-bold">{step.title}</p>
+                    <p className="mt-1 text-[15px] text-gris leading-snug">{step.desc}</p>
                     {step.link ? (
-                      <a
-                        href={step.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-lavanda text-mar border border-transparent hover:bg-[#EAE4F3] transition-colors"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                        <span>{step.where}</span>
-                      </a>
+                      <a href={step.link} target="_blank" rel="noopener noreferrer" className="mt-3 min-h-[44px] inline-flex items-center gap-1.5 px-3 rounded-full bg-lavanda text-sm font-semibold"><ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />{step.where}</a>
                     ) : (
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-lavanda text-mar border border-transparent">
-                        <MapPin className="w-3.5 h-3.5 shrink-0" />
-                        <span>{step.where}</span>
-                      </div>
+                      <span className="mt-3 inline-flex items-center px-3 py-1.5 rounded-full bg-niebla text-sm font-semibold">{step.where}</span>
                     )}
-                  </div>
-
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Roadmap: Versión Mobile (Vertical con línea conectora) */}
-        <div className="md:hidden relative space-y-6 pl-2 py-2">
-          {/* Línea conectora vertical */}
-          <div className="absolute left-[31px] top-6 bottom-8 w-1 bg-[#EADDCB]" />
-
-          {resultCase.steps.map((step, idx) => {
-            const StepIcon = step.icon;
-            return (
-              <div key={step.id} className="relative z-10 flex items-start gap-4">
-                
-                {/* Círculo numerado con ícono */}
-                <div className="relative shrink-0">
-                  <div className={`w-12 h-12 rounded-full border-3 ${colorStyles.circleBorder} bg-white flex items-center justify-center ring-4 ring-white`}>
-                    <StepIcon className={`w-5 h-5 ${colorStyles.circleText}`} />
-                  </div>
-                  {/* Badge con número de paso */}
-                  <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-ink text-white text-xs font-black flex items-center justify-center">
-                    {idx + 1}
-                  </div>
-                </div>
-
-                {/* Contenido del paso a la derecha */}
-                <div className="flex-1 min-w-0 pt-0.5">
-                  <h4 className="text-base font-bold text-ink">{step.title}</h4>
-                  <p className="text-xs text-slate-600 mt-0.5 leading-snug">{step.desc}</p>
-                  
-                  {/* Chip DÓNDE */}
-                  <div className="mt-2">
-                    {step.link ? (
-                      <a
-                        href={step.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-lavanda text-mar border border-transparent hover:bg-[#EAE4F3] transition-colors"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                        <span>{step.where}</span>
-                      </a>
-                    ) : (
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-lavanda text-mar border border-transparent">
-                        <MapPin className="w-3.5 h-3.5 shrink-0" />
-                        <span>{step.where}</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-              </div>
-            );
-          })}
-        </div>
-
-        </>)}
-
-        {/* Franja de Documentos requeridos */}
-        {resultCase.showDocs && (
-          <div className="bg-[#FFF9EE] border border-amber-200/80 rounded-2xl p-4 flex flex-col md:flex-row md:items-center gap-3">
-            <div className="flex items-center gap-2 text-ink font-bold text-sm shrink-0">
-              <FolderCheck className="w-5 h-5 text-ink" />
-              <span>Lleva:</span>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <span className="bg-white px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold text-slate-800 border border-slate-200/90">
-                Teudat Olé original
-              </span>
-              <span className="bg-white px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold text-slate-800 border border-slate-200/90">
-                Licencia extranjera original y vigente
-              </span>
-              <span className="bg-white px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold text-slate-800 border border-slate-200/90">
-                Traducción notarial, si no está en inglés
-              </span>
-            </div>
-          </div>
-        )}
-
-        {/* Oficinas que hacen el canje */}
-        {resultCase.oficinas && (
-          <div className="border border-slate-200 rounded-2xl p-4 space-y-1.5 text-sm text-slate-600">
-            <p className="flex items-center gap-2 font-black text-ink">
-              <MapPin className="w-4 h-4 shrink-0" />
-              Oficinas que hacen el canje
-            </p>
-            <p><strong className="text-ink">Todas las categorías:</strong> {OFICINAS.todas}</p>
-            {resultCase.oficinas === 'all' && (
-              <p><strong className="text-ink">Solo auto:</strong> {OFICINAS.soloAuto}</p>
+                  </li>
+                ))}
+              </ol>
             )}
-          </div>
-        )}
-
-        {/* Alerta de advertencia del caso */}
-        {resultCase.alertText && (
-          <div 
-            className={`rounded-2xl p-4 flex items-start sm:items-center gap-3 text-sm font-semibold ${
-              resultCase.alertRed
-                ? 'bg-[#FDECEA] border border-red-200/90 text-red-950'
-                : 'bg-[#FFF5DF] border border-amber-200/90 text-amber-950'
-            }`}
-          >
-            <AlertTriangle className={`w-5 h-5 shrink-0 mt-0.5 sm:mt-0 ${
-              resultCase.alertRed ? 'text-mada' : 'text-[#E8A33D]'
-            }`} />
-            <span>{resultCase.alertText}</span>
-          </div>
-        )}
-
-        {/* Botón al camino desde cero (5+ años desde la Aliá) */}
-        {resultCase.showCeroBtn && (
-          <button
-            type="button"
-            onClick={goToCero}
-            className="min-h-[44px] px-5 py-2.5 rounded-full bg-ink hover:bg-ink-2 text-white font-bold text-sm inline-flex items-center gap-2 transition-colors cursor-pointer"
-          >
-            <ArrowRight className="w-4 h-4 text-[#E8A33D]" />
-            <span>Ver el camino desde cero</span>
-          </button>
-        )}
-
-        {/* Licencia vencida: llamar al Ministerio o preguntar al asistente */}
-        {resultCase.showHelpBtns && (
-          <div className="flex flex-wrap gap-2.5">
-            <a
-              href="tel:*5678"
-              className="min-h-[44px] px-5 py-2.5 rounded-full bg-ink hover:bg-ink-2 text-white font-bold text-sm inline-flex items-center gap-2 transition-colors"
-            >
-              <Phone className="w-4 h-4 text-[#E8A33D]" />
-              <span>Llamar al *5678</span>
-            </a>
-            {ASSISTANT_ENABLED && <button
-              type="button"
-              onClick={handleAskAssistant}
-              className="min-h-[44px] px-5 py-2.5 rounded-full bg-white border border-slate-300 hover:bg-slate-50 text-ink font-bold text-sm inline-flex items-center gap-2 transition-colors cursor-pointer"
-            >
-              <MessageCircle className="w-4 h-4 text-mar" />
-              <span>Preguntar al asistente</span>
-            </button>}
-          </div>
-        )}
-
-        {/* Pie del Resultado */}
-        <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-600 pt-2 border-t border-slate-200/60">
-          <ShieldCheck className="w-4 h-4 text-[#2A7050] shrink-0" />
-          <span>Fuente: Ministerio de Transporte · Kol Zchut · revisado oct 2026</span>
+            {resultCase.showDocs && (
+              <div>
+                <p className="font-bold mb-2.5">Lleva estos papeles</p>
+                <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  {['Teudat Olé original', 'Tu licencia extranjera original y vigente', 'Traducción notarial, si no está en inglés'].map((d) => (
+                    <li key={d} className="rounded-[16px] bg-white/70 px-4 py-3 text-[15px] flex items-start gap-2.5"><FolderCheck className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />{d}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {resultCase.alertText && (
+              <p className={`rounded-[16px] px-4 py-3 text-[15px] font-semibold flex items-start gap-2.5 ${resultCase.alertRed ? 'bg-white text-mada' : 'bg-white/70'}`}>
+                <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />{resultCase.alertText}
+              </p>
+            )}
+            {(resultCase.showCeroBtn || resultCase.showHelpBtns) && (
+              <div className="flex flex-wrap gap-2.5">
+                {resultCase.showCeroBtn && (
+                  <button type="button" onClick={goToCero} className="min-h-[48px] px-6 rounded-full bg-ink text-white font-bold inline-flex items-center gap-2"><ArrowRight className="w-4 h-4 text-sabra" aria-hidden="true" />Ver el camino desde cero</button>
+                )}
+                {resultCase.showHelpBtns && (<>
+                  <a href="tel:*5678" className="min-h-[48px] px-6 rounded-full bg-ink text-white font-bold inline-flex items-center gap-2"><Phone className="w-4 h-4 text-sabra" aria-hidden="true" />Llamar al *5678</a>
+                  {ASSISTANT_ENABLED && <button type="button" onClick={handleAskAssistant} className="min-h-[48px] px-6 rounded-full bg-white font-bold inline-flex items-center gap-2"><MessageCircle className="w-4 h-4 text-mar" aria-hidden="true" />Preguntar al asistente</button>}
+                </>)}
+              </div>
+            )}
+          </section>
         </div>
 
-      </section>
+        {resultCase.oficinas && (
+          <section aria-labelledby="donde" className="rounded-[28px] sm:rounded-[36px] bg-lavanda p-6 sm:p-9 flex flex-wrap gap-x-12 gap-y-6">
+            <h2 id="donde" className="dsp text-[clamp(2.4rem,4.5vw,3.6rem)] flex-[1_1_220px]">Dónde se hace el canje</h2>
+            <div className="flex-[3_1_420px] flex flex-col gap-5">
+              <div>
+                <p className="font-bold mb-2.5">Todas las categorías</p>
+                <ul className="flex flex-wrap gap-2">{OFICINAS.todas.split(' · ').map((o) => <li key={o} className="px-4 py-2 rounded-full bg-white text-[15px] font-semibold">{o}</li>)}</ul>
+              </div>
+              {resultCase.oficinas === 'all' && (
+                <div>
+                  <p className="font-bold mb-2.5">Solo auto</p>
+                  <ul className="flex flex-wrap gap-2">{OFICINAS.soloAuto.split(' · ').map((o) => <li key={o} className="px-4 py-2 rounded-full bg-mar text-white text-[15px] font-semibold">{o}</li>)}</ul>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+        <Src>Ministerio de Transporte · Kol Zchut · revisado oct 2026</Src>
       </>)}
-
     </div>
   );
 };
+
+export default DriverLicenseWizard;

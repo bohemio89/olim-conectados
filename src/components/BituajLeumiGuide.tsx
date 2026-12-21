@@ -10,7 +10,6 @@ import {
   CheckSquare
 } from 'lucide-react';
 import { SourceBadge } from './SourceBadge';
-import { PageHero } from './ui';
 
 export const BituajLeumiGuide: React.FC = () => {
   const [selectedInjuryType, setSelectedInjuryType] = useState<'accident' | 'repetitive'>('accident');
@@ -73,137 +72,55 @@ export const BituajLeumiGuide: React.FC = () => {
     { id: 'doc4', title: 'Si fue accidente de tránsito: informe policial y seguro' },
   ];
 
+  const FormDoc: React.FC<{ code: string; className?: string }> = ({ code, className = '' }) => (
+    <svg aria-hidden="true" viewBox="0 0 120 80" className={`w-28 h-auto ${className}`} style={{ transform: 'rotate(-4deg)' }}>
+      <rect x="3" y="3" width="114" height="74" rx="8" fill="#fff" stroke="#121318" strokeWidth="3" />
+      <rect x="3" y="3" width="114" height="20" rx="8" fill="#2148D6" /><rect x="3" y="15" width="114" height="8" fill="#2148D6" />
+      <text x="12" y="18" fontFamily="Rubik" fontWeight="700" fontSize="12" fill="#fff">{code}</text>
+      <rect x="14" y="34" width="70" height="6" rx="3" fill="#121318" opacity=".25" /><rect x="14" y="48" width="50" height="6" rx="3" fill="#121318" opacity=".25" />
+      <path d="M78 62c6-8 10 4 16-4s8 2 14-2" stroke="#2148D6" strokeWidth="3" fill="none" strokeLinecap="round" />
+    </svg>
+  );
+
   return (
-    <div className="flex flex-col gap-6 sm:gap-8">
-      <PageHero
-        tone="niebla"
-        eyebrow="Bituaj Leumi"
-        title={<>Me lastimé<br />trabajando</>}
-        subtitle="Qué hacer, qué formularios pedir y cómo reclamar al Bituaj Leumi."
-      />
-      
-      {/* 1. Franja roja */}
-      <div className="bg-rose-50/90 border border-rose-200 text-rose-950 rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
-        <AlertTriangle className="w-5 h-5 text-rose-700 shrink-0" />
-        <p className="font-bold text-sm sm:text-base leading-snug">
-          Sin documentos médicos, Bituaj Leumi te devuelve el reclamo sin tratarlo.
-        </p>
-      </div>
+    <div className="flex flex-col gap-5 sm:gap-7">
+      <section aria-label="Encabezado" className="rounded-[28px] sm:rounded-[36px] bg-ink text-white overflow-hidden">
+        <div aria-hidden="true" className="tape h-5" />
+        <div className="p-6 sm:p-12 flex flex-wrap items-end justify-between gap-8">
+          <div className="flex-[999_1_480px] min-w-0">
+            <p className="mb-3 text-sm font-semibold text-sabra">Bituaj Leumi, con datos de btl.gov.il</p>
+            <h1 className="dsp text-[clamp(3rem,7.4vw,7.5rem)]">Me lastimé<br />trabajando</h1>
+            <p className="mt-4 text-lg sm:text-xl text-[#C9CCD6] max-w-[44ch]">Qué hacer, qué formularios pedir y cómo reclamar al Bituaj Leumi.</p>
+          </div>
+          <p className="flex-[1_1_260px] max-w-[340px] rounded-[20px] bg-mada px-5 py-4 font-bold leading-snug">Sin documentos médicos, el Bituaj Leumi te devuelve el reclamo sin tratarlo.</p>
+        </div>
+      </section>
 
-      {/* 2. Card: Qué hacer si te lesionas trabajando con roadmap de 4 pasos */}
-      <div className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-8 space-y-6">
-        <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] text-ink">
-          Qué hacer si te lesionas trabajando
-        </h2>
-
-        <p className="text-sm sm:text-[15px] font-bold text-ink">
-          Los pasos son distintos según el tipo de lesión. Elige el tuyo:
-        </p>
-        <div className="grid grid-cols-2 bg-slate-100/70 p-1 rounded-2xl border border-black/5 gap-1 max-w-xl">
-          {([['accident', 'Accidente', 'Un golpe, caída o corte'], ['repetitive', 'Esfuerzo repetido', 'Dolor que aparece con el tiempo']] as const).map(([id, label, hint]) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setSelectedInjuryType(id)}
-              className={`min-h-[56px] py-2 px-3 rounded-xl transition cursor-pointer text-center ${
-                selectedInjuryType === id
-                  ? 'bg-white text-ink border border-mar'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <span className="block text-sm sm:text-[15px] font-bold">{label}</span>
-              <span className="block text-xs font-medium text-slate-600">{hint}</span>
+      <section aria-labelledby="paso" className="flex flex-col gap-5">
+        <h2 id="paso" className="dsp text-[clamp(2.6rem,6vw,5.75rem)]">¿Qué te pasó?</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-label="Tipo de lesión">
+          {([['accident', 'Un accidente', 'Un golpe, una caída o un corte'], ['repetitive', 'Esfuerzo repetido', 'Un dolor que apareció con el tiempo']] as const).map(([id, label, hint]) => (
+            <button key={id} type="button" onClick={() => setSelectedInjuryType(id)} aria-pressed={selectedInjuryType === id} className={`text-left rounded-[24px] px-6 py-4 transition ${selectedInjuryType === id ? 'bg-mar text-white' : 'bg-niebla hover:bg-[#E2E5EE]'}`}>
+              <span className="dsp block text-[2.2rem]">{label}</span>
+              <span className={`block text-[15px] ${selectedInjuryType === id ? 'text-[#DCE3FF]' : 'text-gris'}`}>{hint}</span>
             </button>
           ))}
         </div>
-
-        {/* Roadmap de 4 pasos - Notebook (Horizontal con flechas) */}
-        <div className="hidden lg:grid grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] items-stretch gap-2.5 pt-2">
-          {steps.map((st, idx) => (
-            <React.Fragment key={st.num}>
-              {st.isFinal ? (
-                <div className="bg-mar text-white rounded-2xl p-5 flex flex-col justify-between">
-                  <div>
-                    <div className="w-7 h-7 rounded-full bg-white text-mar flex items-center justify-center font-black text-sm mb-3">
-                      <Check className="w-4 h-4 stroke-[3]" />
-                    </div>
-                    <h3 className="text-base font-extrabold leading-snug">
-                      {st.title}
-                    </h3>
-                    <p className="text-xs sm:text-[13px] text-white/90 mt-2 leading-relaxed">
-                      {st.desc}
-                    </p>
-                  </div>
-                </div>
-              ) : (
-                <div className="bg-white border border-black/10 rounded-2xl p-5 flex flex-col justify-between">
-                  <div>
-                    <div className="w-7 h-7 rounded-full bg-mar text-white flex items-center justify-center font-black text-xs mb-3">
-                      {st.num}
-                    </div>
-                    <h3 className="text-base font-extrabold text-ink leading-snug">
-                      {st.title}
-                    </h3>
-                    <p className="text-xs sm:text-[13px] text-slate-600 mt-2 leading-relaxed">
-                      {st.desc}
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {idx < steps.length - 1 && (
-                <div className="flex items-center justify-center">
-                  <ChevronRight className="w-5 h-5 text-slate-500" />
-                </div>
-              )}
-            </React.Fragment>
+        <ol aria-live="polite" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {steps.map((st) => (
+            <li key={st.num} className={`rounded-[24px] p-5 sm:p-6 flex flex-col gap-3 ${st.isFinal ? 'bg-sabra' : 'bg-niebla'}`}>
+              <span className={`dsp text-5xl ${st.isFinal ? '' : 'text-mar'}`}>{st.isFinal ? '12 meses' : st.num}</span>
+              {selectedInjuryType === 'accident' && st.num === 1 && <FormDoc code="BL 250" />}
+              {st.isFinal && <FormDoc code="BL 211" />}
+              <h3 className="text-lg font-bold leading-snug">{st.title}</h3>
+              <p className={`text-[15px] leading-snug ${st.isFinal ? '' : 'text-gris'}`}>{st.desc}</p>
+            </li>
           ))}
-        </div>
-
-        {/* Roadmap de 4 pasos - Celular (Vertical con flechas) */}
-        <div className="flex flex-col lg:hidden gap-3 pt-1">
-          {steps.map((st, idx) => (
-            <React.Fragment key={st.num}>
-              {st.isFinal ? (
-                <div className="bg-mar text-white rounded-2xl p-5">
-                  <div className="w-7 h-7 rounded-full bg-white text-mar flex items-center justify-center font-black text-sm mb-2.5">
-                    <Check className="w-4 h-4 stroke-[3]" />
-                  </div>
-                  <h3 className="text-base font-extrabold leading-snug">
-                    {st.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-white/90 mt-1.5 leading-relaxed">
-                    {st.desc}
-                  </p>
-                </div>
-              ) : (
-                <div className="bg-white border border-black/10 rounded-2xl p-5">
-                  <div className="w-7 h-7 rounded-full bg-mar text-white flex items-center justify-center font-black text-xs mb-2.5">
-                    {st.num}
-                  </div>
-                  <h3 className="text-base font-extrabold text-ink leading-snug">
-                    {st.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                    {st.desc}
-                  </p>
-                </div>
-              )}
-
-              {idx < steps.length - 1 && (
-                <div className="flex justify-center py-0.5">
-                  <ChevronDown className="w-5 h-5 text-slate-500" />
-                </div>
-              )}
-            </React.Fragment>
-          ))}
-        </div>
-
-        {/* Detalle desplegable */}
+        </ol>
         {isDetailOpen && (
-          <div className="mt-4 pt-4 border-t border-black/5 text-sm text-slate-700 space-y-2 bg-slate-50/80 p-5 rounded-2xl leading-relaxed">
-            <p className="font-bold text-ink">Cuánto te pagan (Dmei Pgiá):</p>
-            <ul className="list-disc pl-5 space-y-1 text-slate-600 text-xs sm:text-sm">
+          <div className="rounded-[20px] bg-white p-5 text-[15px] leading-relaxed space-y-2">
+            <p className="font-bold">Cuánto te pagan (Dmei Pgiá):</p>
+            <ul className="list-disc pl-5 space-y-1">
               <li>Bituaj Leumi paga el 75% de tu sueldo promedio de los 3 meses previos, con un tope diario.</li>
               <li>Se paga desde el día siguiente al accidente, hasta 91 días (13 semanas).</li>
               <li>Los primeros 12 días los paga tu empleador, y Bituaj Leumi se los devuelve.</li>
@@ -214,115 +131,46 @@ export const BituajLeumiGuide: React.FC = () => {
           </div>
         )}
 
-        {/* Pie Roadmap: SourceBadge + Ver detalle */}
-        <div className="pt-4 border-t border-black/5 flex items-center justify-between text-xs text-slate-600 font-medium flex-wrap gap-2">
-          <div className="flex items-center gap-1.5">
-            <ShieldCheck className="w-4 h-4 text-[#2A7050] shrink-0" />
-            <span>Fuente: Bituaj Leumi · btl.gov.il · revisado nov 2026</span>
+        <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-gris">
+          <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-verde shrink-0" aria-hidden="true" />Fuente: Bituaj Leumi · btl.gov.il · revisado nov 2026</span>
+          <button type="button" onClick={() => setIsDetailOpen(!isDetailOpen)} aria-expanded={isDetailOpen} className="min-h-[44px] px-4 rounded-full bg-niebla text-ink font-semibold">{isDetailOpen ? 'Menos detalle' : 'Cuánto te pagan'}</button>
+        </div>
+      </section>
+
+      <div className="flex flex-wrap gap-5 sm:gap-7">
+        <section aria-labelledby="frase" className="flex-[1_1_340px] rounded-[28px] sm:rounded-[36px] bg-lavanda p-6 sm:p-9">
+          <h2 id="frase" className="dsp text-[clamp(2.4rem,5vw,4rem)]">La frase para el médico{selectedInjuryType === 'repetitive' ? ' de familia' : ''}</h2>
+          <p className="mt-2 mb-5">Muéstrasela o mándala por WhatsApp.</p>
+          <div className="bubble p-5">
+            <p dir="rtl" lang="he" className="text-xl sm:text-2xl font-semibold leading-snug">{activePhrase.hebrew}</p>
+            <p className="mt-3 text-[15px] text-gris">{activePhrase.spanish}</p>
           </div>
-          <button
-            onClick={() => setIsDetailOpen(!isDetailOpen)}
-            className="min-h-[44px] text-mar font-bold hover:underline flex items-center gap-1 cursor-pointer"
-          >
-            <span>{isDetailOpen ? 'Menos detalle' : 'Ver detalle'}</span>
-            {isDetailOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+          <button type="button" onClick={handleCopyPhrase} className="mt-5 min-h-[48px] px-6 inline-flex items-center gap-2 rounded-full bg-ink text-white font-bold">
+            {copiedPhrase ? <Check className="w-4 h-4" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
+            {copiedPhrase ? 'Copiado' : 'Copiar en hebreo'}
           </button>
-        </div>
+        </section>
+        <section aria-labelledby="papeles" className="flex-[1_1_400px] rounded-[28px] sm:rounded-[36px] bg-menta p-6 sm:p-9">
+          <div className="flex flex-wrap items-start justify-between gap-3 mb-5">
+            <h2 id="papeles" className="dsp text-[clamp(2.4rem,5vw,4rem)]">Papeles para reclamar</h2>
+            <span className="shrink-0 rounded-full bg-white px-4 py-1.5 font-bold" aria-live="polite">{completedCount} de 4 listos</span>
+          </div>
+          <ul className="flex flex-col gap-2.5">
+            {documents.map((doc) => {
+              const on = !!checkedDocs[doc.id];
+              return (
+                <li key={doc.id}>
+                  <label className="min-h-[52px] rounded-[16px] bg-white px-4 py-3 flex items-start gap-3 cursor-pointer">
+                    <input type="checkbox" checked={on} onChange={() => toggleDoc(doc.id)} className="mt-0.5 w-5 h-5 shrink-0 accent-[#121318]" />
+                    <span className={`text-[15px] leading-snug ${on ? 'line-through text-gris' : ''}`}>{doc.title}</span>
+                  </label>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
       </div>
-
-      {/* 3. Debajo en 2 columnas: Frase para el médico + Documentos para presentar */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        
-        {/* Columna 1: Frase para el médico */}
-        <div className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-7 flex flex-col justify-between space-y-5">
-          <div className="space-y-4">
-            <h3 className="text-lg sm:text-xl font-extrabold text-ink">
-              Frase para el médico{selectedInjuryType === 'repetitive' ? ' de familia' : ''}
-            </h3>
-
-            {/* Caja hebreo */}
-            <div className="bg-[#FFF3D1] border border-sabra/30 rounded-2xl p-5 text-right font-hebrew text-lg sm:text-xl font-bold text-ink leading-relaxed shadow-inner" lang="he" dir="rtl">
-              {activePhrase.hebrew}
-            </div>
-
-            <p className="text-xs sm:text-sm text-slate-600 italic">
-              {activePhrase.spanish}
-            </p>
-          </div>
-
-          <button
-            onClick={handleCopyPhrase}
-            className="w-full min-h-[44px] bg-ink hover:bg-ink-2 text-white font-bold rounded-full flex items-center justify-center gap-2 transition text-sm sm:text-[15px] cursor-pointer"
-          >
-            {copiedPhrase ? (
-              <>
-                <Check className="w-4 h-4 text-emerald-400" />
-                <span>¡Copiado en el portapapeles!</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-4 h-4" />
-                <span>Copiar en hebreo</span>
-              </>
-            )}
-          </button>
-        </div>
-
-        {/* Columna 2: Documentos para presentar */}
-        <div className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-7 flex flex-col justify-between space-y-5">
-          <div className="space-y-4">
-            <h3 className="text-lg sm:text-xl font-extrabold text-ink">
-              Documentos para presentar
-            </h3>
-
-            {/* Lista de 4 documentos con casillas */}
-            <div className="space-y-2.5">
-              {documents.map((doc) => {
-                const isChecked = !!checkedDocs[doc.id];
-                return (
-                  <div
-                    key={doc.id}
-                    onClick={() => toggleDoc(doc.id)}
-                    className={`min-h-[44px] p-3.5 rounded-2xl border transition flex items-center gap-3 cursor-pointer ${
-                      isChecked
-                        ? 'bg-white border-black/10 text-[#2A7050]'
-                        : 'bg-white border-black/10 text-slate-800 hover:bg-slate-50'
-                    }`}
-                  >
-                    <div className="shrink-0">
-                      {isChecked ? (
-                        <CheckSquare className="w-5 h-5 text-[#2A7050]" />
-                      ) : (
-                        <div className="w-5 h-5 rounded-md border-2 border-slate-400" />
-                      )}
-                    </div>
-                    <span className={`text-sm sm:text-[15px] font-bold ${isChecked ? 'text-[#2A7050]' : 'text-slate-800'}`}>
-                      {doc.title}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Barra de progreso "X de 4 listos" */}
-          <div className="pt-2 flex items-center gap-3">
-            <div className="w-32 bg-amber-100/60 rounded-full h-3 overflow-hidden shrink-0">
-              <div 
-                className="bg-[#2A7050] h-full rounded-full transition-all duration-300"
-                style={{ width: `${(completedCount / 4) * 100}%` }}
-              />
-            </div>
-            <span className="text-xs sm:text-sm font-bold text-slate-700">
-              {completedCount} de 4 listos
-            </span>
-          </div>
-        </div>
-
-      </div>
-
     </div>
   );
 };
-
 export default BituajLeumiGuide;

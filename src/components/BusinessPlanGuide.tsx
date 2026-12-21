@@ -13,7 +13,6 @@ import {
   ChevronDown
 } from 'lucide-react';
 import { SourceBadge } from './SourceBadge';
-import { PageHero } from './ui';
 
 export const BusinessPlanGuide: React.FC = () => {
   const steps = [
@@ -59,218 +58,73 @@ export const BusinessPlanGuide: React.FC = () => {
   ];
 
   return (
-    <div className="flex flex-col gap-6 sm:gap-8">
-      <PageHero
-        tone="menta"
-        eyebrow="Negocios"
-        title={<>Tu negocio<br />en Israel</>}
-        subtitle="De la idea al negocio funcionando, con la asesoría gratuita del Ministerio de Aliá."
-        aside={<div className="h-full flex flex-col justify-end p-6 sm:p-10"><a href="tel:*2994" className="rounded-[26px] bg-ink text-white p-5 flex items-center justify-between gap-4"><span><span className="block text-sabra font-semibold">Ministerio de Aliá</span><span className="dsp block text-6xl">*2994</span></span><span className="min-h-[52px] px-6 inline-flex items-center rounded-full bg-sabra text-ink font-bold">Llamar</span></a></div>}
-        asideClassName=""
-      />
-      
-
-      {/* Tarjeta Principal: De la idea a tu negocio con Roadmap de 4 pasos */}
-      <div className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-8 space-y-6">
-        <div>
-          <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] text-ink">
-            De la idea a tu negocio
-          </h2>
-          <p className="text-neutral-600 text-sm sm:text-base mt-1">
-            Asesoría del Ministerio de Aliá para abrir o hacer crecer tu negocio.
-          </p>
-        </div>
-
-        {/* Roadmap de 4 pasos - Notebook (Horizontal con flechas) */}
-        <div className="hidden lg:grid grid-cols-4 gap-3 items-center">
-          {steps.map((st, idx) => (
-            <React.Fragment key={st.num}>
-              <div
-                className={`rounded-2xl p-5 flex flex-col justify-between h-[160px] transition ${
-                  st.isHighlight
-                    ? 'bg-[#2A7050] text-white'
-                    : 'bg-white border border-neutral-200 text-ink'
-                }`}
-              >
-                <div>
-                  <div
-                    className={`w-8 h-8 rounded-full flex items-center justify-center font-extrabold text-sm ${
-                      st.isHighlight
-                        ? 'bg-white/20 text-white'
-                        : 'bg-[#2A7050] text-white'
-                    }`}
-                  >
-                    {st.isHighlight ? <Rocket className="w-4 h-4 text-white" /> : st.num}
-                  </div>
-                  <h3
-                    className={`font-extrabold text-base mt-3 leading-tight ${
-                      st.isHighlight ? 'text-white' : 'text-ink'
-                    }`}
-                  >
-                    {st.title}
-                  </h3>
-                </div>
-                <p
-                  className={`text-xs sm:text-[13px] leading-snug mt-1.5 ${
-                    st.isHighlight ? 'text-white/90' : 'text-neutral-600'
-                  }`}
-                >
-                  {st.desc}
-                </p>
-              </div>
-
-              {/* Flecha conectora entre pasos */}
-              {idx < steps.length - 1 && (
-                <div className="hidden -mr-6 -ml-6 z-10 pointer-events-none self-center justify-center">
-                  <ChevronRight className="w-5 h-5 text-neutral-400" />
-                </div>
-              )}
-            </React.Fragment>
-          ))}
-        </div>
-
-        {/* Roadmap de 4 pasos - Celular (Vertical con flechas) */}
-        <div className="lg:hidden space-y-3">
-          {steps.map((st, idx) => (
-            <div key={st.num} className="space-y-2">
-              <div
-                className={`rounded-2xl p-4 flex items-start gap-3.5 transition ${
-                  st.isHighlight
-                    ? 'bg-[#2A7050] text-white'
-                    : 'bg-white border border-neutral-200 text-ink'
-                }`}
-              >
-                <div
-                  className={`w-8 h-8 rounded-full flex items-center justify-center font-extrabold text-sm shrink-0 mt-0.5 ${
-                    st.isHighlight
-                      ? 'bg-white/20 text-white'
-                      : 'bg-[#2A7050] text-white'
-                  }`}
-                >
-                  {st.isHighlight ? <Rocket className="w-4 h-4 text-white" /> : st.num}
-                </div>
-                <div>
-                  <h3
-                    className={`font-extrabold text-base leading-tight ${
-                      st.isHighlight ? 'text-white' : 'text-ink'
-                    }`}
-                  >
-                    {st.title}
-                  </h3>
-                  <p
-                    className={`text-xs sm:text-sm mt-1 leading-snug ${
-                      st.isHighlight ? 'text-white/90' : 'text-neutral-600'
-                    }`}
-                  >
-                    {st.desc}
-                  </p>
-                </div>
-              </div>
-
-              {idx < steps.length - 1 && (
-                <div className="flex justify-center py-0.5">
-                  <ChevronDown className="w-4 h-4 text-neutral-400" />
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* Footer con SourceBadge */}
-        <div className="pt-3 border-t border-black/5">
-          <SourceBadge
-            organismo="Ministerio de Aliá e Integración · centros Maalot"
-            sitio="gov.il"
-            fecha="revisado nov 2026"
-          />
-        </div>
-      </div>
-
-      {/* Centros Maalot por zona */}
-      <div className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-7 space-y-4">
-        <h3 className="font-extrabold text-xl text-ink">Centros Maalot</h3>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-          {centers.map((c) => (
-            <div key={c.name} className="rounded-2xl border border-neutral-200 p-4 space-y-3">
-              <div>
-                <p className="font-extrabold text-ink">{c.name}</p>
-                <p className="text-xs sm:text-sm text-neutral-600 mt-1 leading-snug">{c.cities}</p>
-              </div>
-              <a
-                href={c.tel}
-                className="min-h-[44px] w-full bg-[#2A7050] hover:bg-[#235e43] text-white font-bold text-sm rounded-full flex items-center justify-center gap-2 transition"
-              >
-                <Phone className="w-4 h-4" />
-                <span>{c.phone}</span>
-              </a>
-            </div>
-          ))}
-        </div>
-        <a
-          href="https://www.gov.il/he/service/business-centers-new-immigrants-and-returning-residents"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="min-h-[44px] w-full border border-neutral-300 hover:bg-neutral-50 text-ink font-bold text-sm rounded-full flex items-center justify-center gap-2 transition"
-        >
-          <span>Otras zonas y solicitud online (gov.il)</span>
-          <ChevronRight className="w-4 h-4" />
+    <div className="flex flex-col gap-5 sm:gap-7">
+      <div className="flex flex-wrap gap-5 sm:gap-7">
+        <section aria-label="Encabezado" className="flex-[999_1_520px] min-w-0 rounded-[28px] sm:rounded-[36px] bg-mar text-white p-6 sm:p-12">
+          <p className="mb-3 text-sm font-semibold text-[#DCE3FF]">Asesoría gratuita del Ministerio de Aliá</p>
+          <h1 className="dsp text-[clamp(3rem,7.4vw,7.5rem)]">Tu negocio<br />en Israel</h1>
+          <p className="mt-4 text-lg sm:text-xl text-[#DCE3FF] max-w-[44ch]">De la idea al negocio funcionando, con la asesoría gratuita del Ministerio de Aliá.</p>
+        </section>
+        <a href="tel:*2994" className="flex-[1_1_300px] rounded-[28px] sm:rounded-[36px] bg-sabra p-6 sm:p-9 flex flex-col justify-between gap-6">
+          <p className="font-semibold">Empieza por acá</p>
+          <p className="dsp text-[clamp(4rem,9vw,6.5rem)] leading-none">*2994</p>
+          <p className="text-[15px]">Información de negocios e impuestos, en español. Gratis.</p>
+          <span className="self-start min-h-[48px] px-6 inline-flex items-center gap-2 rounded-full bg-ink text-white font-bold"><Phone className="w-4 h-4" aria-hidden="true" />Llamar</span>
         </a>
       </div>
 
-      {/* Dos tarjetas: ¿Quién puede usarlo? y Qué incluye */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <section aria-labelledby="idea" className="pt-2">
+        <h2 id="idea" className="dsp text-[clamp(2.6rem,6vw,5.75rem)] mb-8">De la idea a tu negocio</h2>
+        <ol className="relative grid gap-7 md:gap-5 md:grid-cols-4">
+          <div aria-hidden="true" className="hidden md:block absolute left-6 right-6 top-[22px] h-1.5 rounded-full bg-sabra" />
+          <div aria-hidden="true" className="md:hidden absolute top-6 bottom-6 left-[21px] w-1.5 rounded-full bg-sabra" />
+          {steps.map((st) => (
+            <li key={st.num} className="relative flex md:flex-col gap-4 md:gap-3">
+              <span className="dsp relative shrink-0 w-12 h-12 rounded-full bg-ink text-sabra flex items-center justify-center text-2xl border-4 border-white">{st.num}</span>
+              <div>
+                <h3 className="text-lg font-bold leading-snug">{st.title}</h3>
+                <p className="mt-1 text-[15px] text-[#3F3D56] leading-snug">{st.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-        <div className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-7 space-y-4">
-          <h3 className="font-extrabold text-xl text-ink">¿Quién puede usarlo?</h3>
-          <div className="space-y-3">
-            <div className="rounded-2xl border border-neutral-200 p-4 flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-neutral-100 flex items-center justify-center text-[#2A7050] shrink-0">
-                <CheckCircle2 className="w-5 h-5" />
-              </div>
-              <p className="font-bold text-sm sm:text-base text-ink">
-                Olim · hasta 10 años desde la Aliá
-              </p>
-            </div>
-            <div className="rounded-2xl border border-neutral-200 p-4 flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-neutral-100 flex items-center justify-center text-[#2A7050] shrink-0">
-                <Repeat className="w-5 h-5" />
-              </div>
-              <p className="font-bold text-sm sm:text-base text-ink">
-                Residentes que vuelven · 5+ años afuera, hasta 2 años de regreso
-              </p>
-            </div>
-          </div>
-          <p className="text-xs sm:text-sm text-neutral-600">
-            Para el *2994 además hay que tener más de 21 años.
-          </p>
-        </div>
-
-        <div className="bg-[#F4F5F9] rounded-[28px] p-6 sm:p-7 space-y-4">
-          <h3 className="font-extrabold text-xl text-ink">Qué incluye</h3>
-          <div className="grid grid-cols-2 gap-3">
-            {[
-              { icon: TrendingUp, label: 'Viabilidad' },
-              { icon: FileText, label: 'Impuestos' },
-              { icon: Landmark, label: 'Préstamos' },
-              { icon: Users, label: 'Talleres' },
-            ].map(({ icon: Icon, label }) => (
-              <div key={label} className="rounded-2xl border border-neutral-200 p-3 sm:p-4 flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#2A7050]/10 text-[#2A7050] flex items-center justify-center shrink-0">
-                  <Icon className="w-4 h-4" />
-                </div>
-                <span className="font-bold text-sm sm:text-base text-ink">{label}</span>
-              </div>
+      <div className="flex flex-wrap gap-5 sm:gap-7 items-stretch">
+        <section aria-labelledby="maalot" className="flex-[2_1_480px] min-w-0 rounded-[28px] sm:rounded-[36px] bg-ink text-white p-6 sm:p-9 flex flex-col gap-5">
+          <h2 id="maalot" className="dsp text-[clamp(2.4rem,5vw,4.5rem)]">Centros Maalot</h2>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {centers.map((c) => (
+              <li key={c.name} className="rounded-[22px] bg-ink-2 p-5 flex flex-col gap-3">
+                <p className="dsp text-3xl text-sabra">{c.name}</p>
+                <p className="text-[15px] text-[#C9CCD6] leading-snug">{c.cities}</p>
+                <a href={c.tel} className="mt-auto self-start min-h-[48px] px-5 inline-flex items-center gap-2 rounded-full bg-white text-ink font-bold"><Phone className="w-4 h-4" aria-hidden="true" />{c.phone}</a>
+              </li>
             ))}
-          </div>
-          <p className="text-xs sm:text-sm text-neutral-600">
-            Gratis. Solo el plan de negocio tiene un aporte de 250 ₪; talleres y cursos, un aporte simbólico.
-          </p>
+          </ul>
+          <a href="https://www.gov.il/he/service/business-centers-new-immigrants-and-returning-residents" target="_blank" rel="noopener noreferrer" className="min-h-[44px] self-start inline-flex items-center gap-1.5 font-semibold text-sabra underline underline-offset-4">
+            Otras zonas y solicitud online en gov.il<ChevronRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </section>
+        <div className="flex-[1_1_300px] min-w-0 flex flex-col gap-5">
+          <section aria-labelledby="quien" className="rounded-[28px] bg-lavanda p-6">
+            <h2 id="quien" className="dsp text-[2.4rem]">¿Quién puede usarlo?</h2>
+            <p className="mt-3 text-[15px]"><strong>Olim:</strong> hasta 10 años desde la Aliá.</p>
+            <p className="mt-2 text-[15px]"><strong>Residentes que vuelven:</strong> con 5 años o más afuera y hasta 2 años de regreso.</p>
+            <p className="mt-3 text-sm text-gris">Para el *2994, además, hay que tener más de 21 años.</p>
+          </section>
+          <section aria-labelledby="incluye" className="rounded-[28px] bg-menta p-6">
+            <h2 id="incluye" className="dsp text-[2.4rem]">Qué incluye</h2>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {['Viabilidad', 'Impuestos', 'Préstamos', 'Talleres'].map((t) => <li key={t} className="px-4 py-2 rounded-full bg-white font-semibold">{t}</li>)}
+            </ul>
+            <p className="mt-3 text-[15px]">Es gratis. Solo el plan de negocio tiene un aporte de 250 ₪; los talleres y cursos, un aporte simbólico.</p>
+          </section>
         </div>
-
       </div>
 
+      <SourceBadge organismo="Ministerio de Aliá e Integración · centros Maalot" sitio="gov.il" fecha="revisado nov 2026" />
     </div>
   );
 };
-
 export default BusinessPlanGuide;

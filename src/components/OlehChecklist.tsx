@@ -20,7 +20,6 @@ import {
   Users,
   Info
 } from 'lucide-react';
-import { PageHero } from './ui';
 
 export type AliyahType = 
   | 'Absorción directa' 
@@ -482,426 +481,119 @@ export const OlehChecklist: React.FC<OlehChecklistProps> = ({ onNavigateToTab })
   ];
 
   return (
-    <div className="flex flex-col gap-6 sm:gap-8">
-      <PageHero
-        tone="mar"
-        eyebrow="Mi primer año"
-        title={<>Mi primer año<br />en Israel</>}
-        subtitle="Paso a paso, desde el aeropuerto hasta tu vida laboral y civil. Lo que marcas se guarda en tu teléfono."
-      />
-      {/* TARJETA PRINCIPAL DEL ROADMAP */}
-      <div className="bg-white rounded-[28px] p-5 sm:p-7 lg:p-8 border border-slate-200/80">
-        
-        {/* 1. Selector de Tipo de Aliá */}
-        <div className="mb-7">
-          <p className="text-sm font-semibold text-slate-800 mb-3">
-            ¿Cómo hiciste la Aliá?
-          </p>
-          <div className="bg-amber-50/50 sm:bg-amber-50/60 p-1.5 rounded-2xl grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 sm:gap-2 border border-amber-100/70">
-            {aliyahOptions.map((option) => {
-              const isSelected = aliyahType === option;
-              return (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => handleSelectAliyahType(option)}
-                  className={`min-h-[44px] px-2 sm:px-4 py-2.5 rounded-xl text-[13px] sm:text-sm font-semibold transition-all cursor-pointer sm:flex-initial text-center whitespace-nowrap ${
-                    isSelected
-                      ? 'bg-white text-mar border-2 border-mar font-bold'
-                      : 'text-slate-700 hover:text-slate-900 hover:bg-white/60'
-                  }`}
-                >
+    <div className="flex flex-col gap-5 sm:gap-7">
+      {/* Portada oscura con el tipo de Aliá, el avance y la línea */}
+      <section aria-label="Tu línea de Aliá" className="rounded-[28px] sm:rounded-[36px] bg-ink text-white p-6 sm:p-12">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+          <div className="flex-[999_1_480px] min-w-0">
+            <p className="mb-3 text-sm font-semibold text-sabra">Línea: {aliyahType.toLowerCase()}</p>
+            <h1 className="dsp text-[clamp(3rem,7.4vw,7.5rem)]">Mi primer año<br />en Israel</h1>
+            <p className="mt-4 text-lg sm:text-xl text-[#C9CCD6] max-w-[46ch]">Paso a paso, desde el aeropuerto hasta tu vida laboral y civil. Lo que marcas se guarda en tu teléfono.</p>
+            <p className="mt-7 mb-3 font-semibold">¿Cómo hiciste la Aliá?</p>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Tipo de Aliá">
+              {aliyahOptions.map((option) => (
+                <button key={option} type="button" onClick={() => handleSelectAliyahType(option)} aria-pressed={aliyahType === option} className={`min-h-[44px] px-4 rounded-full text-[15px] font-semibold transition ${aliyahType === option ? 'bg-sabra text-ink' : 'bg-ink-2 hover:bg-[#2A2D36]'}`}>
                   {option}
                 </button>
-              );
-            })}
+              ))}
+            </div>
+          </div>
+          <div className="text-right shrink-0">
+            <p className="dsp text-[clamp(4rem,9vw,7rem)] leading-none"><span className="text-sabra">{completedCount}</span><span className="text-[#6B6F7B]">/{totalSteps}</span></p>
+            <p className="text-[#C9CCD6]">pasos hechos</p>
           </div>
         </div>
 
-        {/* 2. Encabezado de Tu Roadmap + Barra de Progreso */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-          <div>
-            <h2 className="dsp text-[2.5rem] sm:text-[3.4rem] ">
-              Tu roadmap
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 mt-0.5">
-              {roadmapSubtitle}
+        <p className="mt-10 mb-6 text-[15px] text-[#C9CCD6]">{roadmapSubtitle}</p>
+        <div className="relative">
+          <div aria-hidden="true" className="hidden md:block absolute left-0 right-0 top-[27px] h-2.5 rounded-full bg-[#33363F]" />
+          <div aria-hidden="true" className="hidden md:block absolute left-0 top-[27px] h-2.5 rounded-full bg-sabra" style={{ width: `${Math.max(4, (activeStageIndex / Math.max(1, stages.length - 1)) * 100)}%` }} />
+          <ol className="relative grid gap-7 md:gap-5" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))' }}>
+            {stages.map((stg, i) => {
+              const done = stageStatuses[i].isComplete;
+              const here = i === activeStageIndex && !done;
+              return (
+                <li key={stg.id}>
+                  <span aria-hidden="true" className={`flex items-center justify-center w-[62px] h-[62px] rounded-full border-[6px] font-bold text-ink ${done ? 'bg-sabra border-sabra' : here ? 'bg-white border-sabra' : 'bg-ink border-[#4A4D57]'}`}>{done ? '✓' : ''}</span>
+                  <p className={`mt-4 text-sm font-semibold ${done || here ? 'text-sabra' : 'text-[#8A8E99]'}`}>{done ? `Etapa ${stg.stageNumber}, completa` : here ? 'Estás acá' : `Etapa ${stg.stageNumber}`}</p>
+                  <h2 className="text-xl font-bold mb-2">{stg.name}</h2>
+                  <ul className="flex flex-col">
+                    {stg.steps.map((st) => {
+                      const checked = !!completedSteps[st.id];
+                      const sel = activeStep?.id === st.id;
+                      return (
+                        <li key={st.id}>
+                          <button type="button" onClick={() => selectStep(st.id)} aria-expanded={sel} className={`w-full min-h-[44px] py-2 flex items-start gap-2 text-left text-[15px] leading-snug rounded-lg ${sel ? 'text-white font-semibold' : 'text-[#C9CCD6] hover:text-white'}`}>
+                            <span aria-hidden="true" className={`mt-0.5 ${checked ? 'text-sabra' : 'text-[#6B6F7B]'}`}>{checked ? '✓' : sel ? '●' : '○'}</span>
+                            <span className={checked ? 'line-through' : sel ? 'underline underline-offset-4 decoration-sabra' : ''}>{st.shortTitle}</span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
+        {(aliyahType === 'Ulpán en kibutz' || aliyahType === 'Otro programa') && (
+          <div className="mt-8 rounded-[20px] bg-ink-2 p-5 flex items-start gap-3.5">
+            <Info className="w-6 h-6 text-sabra shrink-0 mt-0.5" aria-hidden="true" />
+            <p className="text-[15px] text-[#C9CCD6] leading-relaxed">
+              {aliyahType === 'Ulpán en kibutz' ? (
+                <><strong className="text-white block mb-1">Gestión del programa en Kibutz</strong>Los detalles de este programa los da la Agencia Judía. La vivienda, la comida, las clases intensivas de hebreo y las jornadas de trabajo comunitario se coordinan directamente con los responsables del kibutz asignado.</>
+              ) : (
+                <><strong className="text-white block mb-1">Canales de atención por programa</strong>Estudiantes: Administración de Estudiantes Olim del Ministerio de Aliá. Jóvenes de secundaria: programa Naalé del Ministerio de Educación.</>
+              )}
             </p>
           </div>
-
-          {/* Barra de progreso */}
-          <div className="flex items-center gap-3 shrink-0 self-start sm:self-auto">
-            <div className="w-28 sm:w-36 h-2.5 bg-stone-200 rounded-full overflow-hidden">
-              <div 
-                className="h-full bg-[#2A7050] transition-all duration-300 rounded-full"
-                style={{ width: `${Math.round((completedCount / totalSteps) * 100)}%` }}
-              />
-            </div>
-            <span className="text-sm sm:text-base font-bold text-slate-900 tabular-nums">
-              {completedCount} de {totalSteps}
-            </span>
-          </div>
-        </div>
-
-        {/* 3. ROADMAP EN NOTEBOOK (HORIZONTAL) */}
-        <div className="hidden lg:block">
-          <div 
-            className="grid gap-4"
-            style={{
-              gridTemplateColumns: `repeat(${stages.length}, minmax(0, 1fr))`
-            }}
-          >
-            {stages.map((stage, idx) => {
-              const isComplete = stageStatuses[idx]?.isComplete;
-              const isCurrent = idx === activeStageIndex && !isComplete;
-              const isFuture = !isComplete && !isCurrent;
-
-              return (
-                <div key={stage.id} className="relative flex flex-col items-center">
-                  {/* Línea conectora horizontal entre círculos */}
-                  {idx > 0 && (
-                    <div 
-                      className={`absolute top-[22px] -left-1/2 w-full h-[3px] -z-0 transition-colors ${
-                        stageStatuses[idx - 1]?.isComplete ? 'bg-[#2A7050]' : 'bg-slate-200'
-                      }`}
-                    />
-                  )}
-
-                  {/* Círculo indicador de etapa */}
-                  <div className="relative z-10 flex flex-col items-center">
-                    <div 
-                      className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-base transition-all ${
-                        isComplete
-                          ? 'bg-[#2A7050] text-white'
-                          : isCurrent
-                          ? 'bg-sabra text-white ring-4 ring-amber-100 font-black'
-                          : 'bg-white border-[2.5px] border-ink text-ink font-black'
-                      }`}
-                    >
-                      {isComplete ? (
-                        <Check className="w-6 h-6 stroke-[3]" />
-                      ) : (
-                        stage.stageNumber
-                      )}
-                    </div>
-
-                    {/* Nombre de la etapa */}
-                    <div className="mt-2 text-center">
-                      <p className="text-sm font-bold text-slate-900">
-                        {stage.name}
-                      </p>
-                      <p className={`text-xs mt-0.5 ${
-                        isComplete 
-                          ? 'text-slate-600 font-medium' 
-                          : isCurrent 
-                          ? 'text-[#9A5B13] font-bold' 
-                          : 'text-slate-600'
-                      }`}>
-                        {isComplete 
-                          ? 'Completo' 
-                          : isCurrent 
-                          ? 'Estás acá' 
-                          : `${stage.steps.length} pasos`}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* 2 Botones de pasos apilados debajo de cada etapa */}
-                  <div className="w-full mt-4 space-y-2.5">
-                    {stage.steps.map((step) => {
-                      const isChecked = !!completedSteps[step.id];
-                      const isSelected = activeStep?.id === step.id;
-
-                      return (
-                        <div
-                          key={step.id}
-                          className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl border flex items-center justify-between gap-2 transition-all ${
-                            isSelected
-                              ? 'border-amber-400 bg-amber-50/25 ring-2 ring-amber-300/80'
-                              : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/60'
-                          }`}
-                        >
-                          <button
-                            type="button"
-                            role="checkbox"
-                            aria-checked={isChecked}
-                            onClick={() => toggleStepCompleted(step.id)}
-                            aria-label={`Marcar ${step.shortTitle}`}
-                            className="w-11 h-11 -my-2 -ml-3 rounded-xl flex items-center justify-center shrink-0 cursor-pointer"
-                          >
-                              {isChecked ? (
-                                <div className="w-5 h-5 rounded-md bg-[#2A7050] text-white flex items-center justify-center">
-                                  <Check className="w-3.5 h-3.5 stroke-[3]" />
-                                </div>
-                              ) : (
-                                <div className="w-5 h-5 rounded-md border-2 border-slate-300 bg-white hover:border-slate-400" />
-                              )}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => selectStep(step.id)}
-                            aria-expanded={isSelected}
-                            className="flex-1 min-w-0 min-h-[44px] -my-2 flex items-center justify-between gap-2.5 text-left cursor-pointer"
-                          >
-                            <div className="flex items-center gap-2.5 min-w-0">
-
-                            {/* Título corto del paso */}
-                            <span className={`text-[13px] leading-tight line-clamp-2 font-medium text-left ${
-                              isChecked 
-                                ? 'line-through text-slate-500' 
-                                : 'text-slate-800'
-                            }`}>
-                              {step.shortTitle}
-                            </span>
-                            </div>
-                            <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${
-                            isSelected ? 'text-amber-600 rotate-180' : 'text-slate-500'
-                          }`} />
-                          </button>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* 4. ROADMAP EN CELULAR (VERTICAL) */}
-        <div className="block lg:hidden space-y-6">
-          {stages.map((stage, idx) => {
-            const isComplete = stageStatuses[idx]?.isComplete;
-            const isCurrent = idx === activeStageIndex && !isComplete;
-
-            return (
-              <div key={stage.id} className="relative flex gap-4">
-                {/* Riel conector vertical */}
-                <div className="flex flex-col items-center">
-                  <div 
-                    className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm shrink-0 transition-all ${
-                      isComplete
-                        ? 'bg-[#2A7050] text-white'
-                        : isCurrent
-                        ? 'bg-sabra text-white ring-4 ring-amber-100 font-black'
-                        : 'bg-white border-[2.5px] border-ink text-ink font-black'
-                    }`}
-                  >
-                    {isComplete ? (
-                      <Check className="w-5 h-5 stroke-[3]" />
-                    ) : (
-                      stage.stageNumber
-                    )}
-                  </div>
-                  {idx < stages.length - 1 && (
-                    <div 
-                      className={`w-[2.5px] flex-1 my-1 transition-colors ${
-                        isComplete ? 'bg-[#2A7050]' : 'bg-slate-200'
-                      }`}
-                    />
-                  )}
-                </div>
-
-                {/* Contenido de la etapa en celular */}
-                <div className="flex-1 pb-4 min-w-0">
-                  <div className="flex items-baseline justify-between gap-2 mb-2.5">
-                    <h3 className="text-base font-bold text-slate-900">
-                      {stage.name}
-                    </h3>
-                    <span className={`text-xs font-semibold ${
-                      isComplete 
-                        ? 'text-slate-600' 
-                        : isCurrent 
-                        ? 'text-[#9A5B13]' 
-                        : 'text-slate-600'
-                    }`}>
-                      {isComplete ? 'Completo' : isCurrent ? 'Estás acá' : `${stage.steps.length} pasos`}
-                    </span>
-                  </div>
-
-                  {/* Pasos de esta etapa en celular */}
-                  <div className="space-y-2">
-                    {stage.steps.map((step) => {
-                      const isChecked = !!completedSteps[step.id];
-                      const isSelected = activeStep?.id === step.id;
-
-                      return (
-                        <div
-                          key={step.id}
-                          className={`w-full min-h-[44px] px-3.5 py-3 rounded-2xl border flex items-center justify-between gap-3 transition-all ${
-                            isSelected
-                              ? 'border-amber-400 bg-amber-50/25 ring-2 ring-amber-300/80'
-                              : 'border-slate-200 bg-white hover:border-slate-300'
-                          }`}
-                        >
-                          <button
-                            type="button"
-                            role="checkbox"
-                            aria-checked={isChecked}
-                            onClick={() => toggleStepCompleted(step.id)}
-                            aria-label={`Marcar ${step.shortTitle}`}
-                            className="w-11 h-11 -my-2 -ml-3 rounded-xl flex items-center justify-center shrink-0 cursor-pointer"
-                          >
-                              {isChecked ? (
-                                <div className="w-5 h-5 rounded-md bg-[#2A7050] text-white flex items-center justify-center">
-                                  <Check className="w-3.5 h-3.5 stroke-[3]" />
-                                </div>
-                              ) : (
-                                <div className="w-5 h-5 rounded-md border-2 border-slate-300 bg-white" />
-                              )}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => selectStep(step.id)}
-                            aria-expanded={isSelected}
-                            className="flex-1 min-w-0 min-h-[44px] -my-2 flex items-center justify-between gap-3 text-left cursor-pointer"
-                          >
-                            <div className="flex items-center gap-3 min-w-0">
-
-                            <span className={`text-sm font-medium leading-snug py-1 ${
-                              isChecked ? 'line-through text-slate-500' : 'text-slate-800'
-                            }`}>
-                              {step.shortTitle}
-                            </span>
-                            </div>
-                            <ChevronRight className={`w-4 h-4 shrink-0 ${
-                            isSelected ? 'text-amber-600' : 'text-slate-500'
-                          }`} />
-                          </button>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Mensaje Informativo especial para Ulpán en kibutz y Otro programa */}
-        {(aliyahType === 'Ulpán en kibutz' || aliyahType === 'Otro programa') && (
-          <div className="mt-6 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3.5">
-            <Info className="w-6 h-6 text-mar shrink-0 mt-0.5" />
-            <div className="text-sm sm:text-base text-slate-700 leading-relaxed">
-              {aliyahType === 'Ulpán en kibutz' ? (
-                <>
-                  <strong className="text-slate-900 block font-semibold mb-1">
-                    Gestión del programa en Kibutz
-                  </strong>
-                  Los detalles de este programa los da la Agencia Judía. La vivienda, la comida, las clases intensivas de hebreo y las jornadas de trabajo comunitario se coordinan directamente con los responsables del kibutz asignado.
-                </>
-              ) : (
-                <>
-                  <strong className="text-slate-900 block font-semibold mb-1">
-                    Canales de atención por programa
-                  </strong>
-                  Estudiantes: Administración de Estudiantes Olim del Ministerio de Aliá. Jóvenes de secundaria: programa Naalé del Ministerio de Educación.
-                </>
-              )}
-            </div>
-          </div>
         )}
-      </div>
+      </section>
 
-      {/* 5. TARJETA DE DETALLE DEL PASO SELECCIONADO */}
-      {activeStep && (
-        <div id="step-detail" className="scroll-mt-20 bg-white rounded-[28px] p-6 sm:p-8 border border-slate-200/80">
-          {/* Encabezado del detalle: Ícono violeta + Título + Subtítulo */}
-          <div className="flex items-start gap-4 mb-6">
-            <div className="w-12 h-12 rounded-2xl bg-mar text-white flex items-center justify-center shrink-0">
-              <activeStep.icon className="w-6 h-6" />
-            </div>
-            <div>
-              <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                {activeStep.fullTitle}
-              </h3>
-              <p className="text-sm sm:text-base text-slate-600 font-medium mt-0.5">
-                {activeStep.when}
-              </p>
-            </div>
-          </div>
-
-          {/* Pasos numerados con círculos violetas */}
-          <div className="space-y-3.5 mb-6">
-            {activeStep.instructions.map((inst, index) => (
-              <div key={index} className="flex items-start gap-3.5">
-                <div className="w-6 h-6 rounded-full bg-mar text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                  {index + 1}
-                </div>
-                <p className="text-sm sm:text-base text-slate-800 leading-relaxed">
-                  {inst}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* Cuadro de Alerta (si corresponde) */}
-          {activeStep.alert && (
-            <div className="mb-6 p-4 rounded-2xl bg-amber-50/90 border border-amber-200/90 flex items-start gap-3">
-              <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
-              <p className="text-sm sm:text-base font-semibold text-amber-900 leading-relaxed">
-                {activeStep.alert}
-              </p>
-            </div>
-          )}
-
-          {/* Enlace opcional a sección interna */}
-          {activeStep.actionTabId && onNavigateToTab && (
-            <div className="mb-6">
-              <button
-                type="button"
-                onClick={() => onNavigateToTab(activeStep.actionTabId!)}
-                className="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-mar hover:text-[#523A7E] hover:underline cursor-pointer"
-              >
-                <span>{activeStep.linkText || 'Ver sección relacionada'}</span>
-                <ExternalLink className="w-4 h-4" />
+      <div className="flex flex-wrap gap-5 sm:gap-7 items-start">
+        {/* Detalle del paso elegido */}
+        {activeStep && (
+          <section id="step-detail" aria-live="polite" className="scroll-mt-24 flex-[3_1_520px] min-w-0 rounded-[28px] sm:rounded-[36px] bg-[#FFF3D1] border-[3px] border-sabra p-6 sm:p-9">
+            <p className="font-semibold text-[#7A4E07] mb-2">{activeStep.when}</p>
+            <h2 className="dsp text-[clamp(2.4rem,5vw,4.5rem)]">{activeStep.fullTitle}</h2>
+            <ol className="mt-6 flex flex-col gap-2.5">
+              {activeStep.instructions.map((inst, index) => (
+                <li key={index} className="rounded-[18px] bg-white px-5 py-4 flex items-start gap-4">
+                  <span className="dsp text-3xl text-mar leading-none w-5 shrink-0">{index + 1}</span>
+                  <span className="text-[15px] sm:text-base leading-relaxed">{inst}</span>
+                </li>
+              ))}
+            </ol>
+            {activeStep.actionTabId && onNavigateToTab && (
+              <button type="button" onClick={() => onNavigateToTab(activeStep.actionTabId!)} className="mt-5 min-h-[44px] inline-flex items-center gap-2 font-bold text-mar underline underline-offset-4">
+                {activeStep.linkText || 'Ver sección relacionada'}<ExternalLink className="w-4 h-4" aria-hidden="true" />
+              </button>
+            )}
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              {activeStep.alert ? <p className="font-bold text-mada max-w-[46ch] flex items-start gap-2"><AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />{activeStep.alert}</p> : <span />}
+              <button type="button" onClick={() => toggleStepCompleted(activeStep.id)} aria-pressed={!!completedSteps[activeStep.id]} className={`min-h-[52px] px-6 rounded-full font-bold inline-flex items-center gap-2 ${completedSteps[activeStep.id] ? 'bg-white text-ink' : 'bg-ink text-white'}`}>
+                {completedSteps[activeStep.id] ? <><Check className="w-4 h-4" aria-hidden="true" />Hecho. Desmarcar</> : 'Marcar como hecho'}
               </button>
             </div>
-          )}
+            <p className="mt-6 pt-4 border-t border-ink/10 flex items-center gap-2 text-sm text-gris"><ShieldCheck className="w-4 h-4 text-verde shrink-0" aria-hidden="true" />Fuente: {activeStep.source}</p>
+          </section>
+        )}
 
-          {/* Pie de la tarjeta de detalle: Fuente + Botón Marcar/Desmarcar */}
-          <div className="pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            {/* Fuente Oficial */}
-            <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-600">
-              <ShieldCheck className="w-4 h-4 text-[#2A7050] shrink-0" />
-              <span>Fuente: {activeStep.source}</span>
+        <aside className="flex-[1_1_260px] min-w-0 flex flex-col gap-4">
+          <a href="tel:*2994" className="rounded-[28px] bg-mar text-white p-6 block">
+            <p className="font-semibold text-[#DCE3FF]">Turnos del Ministerio de Aliá</p>
+            <p className="dsp text-6xl mt-1">*2994</p>
+            <p className="mt-1 text-sm text-[#DCE3FF]">O desde tu área personal en gov.il</p>
+          </a>
+          {aliyahType === 'Absorción directa' && (
+            <div className="rounded-[28px] bg-menta p-6">
+              <p className="dsp text-[2.2rem]">Ayuda de alquiler</p>
+              <p className="mt-2 text-[15px]">Llega sola a tu cuenta, del mes 7 al mes 30.</p>
             </div>
-
-            {/* Botón interactivo de acción de estado */}
-            <button
-              type="button"
-              onClick={() => toggleStepCompleted(activeStep.id)}
-              className={`min-h-[44px] px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                completedSteps[activeStep.id]
-                  ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  : 'bg-[#2A7050] text-white hover:bg-[#235d43]'
-              }`}
-            >
-              {completedSteps[activeStep.id] ? (
-                <>
-                  <Check className="w-4 h-4 stroke-[3]" />
-                  <span>Desmarcar paso</span>
-                </>
-              ) : (
-                <>
-                  <span>Marcar como hecho</span>
-                  <ChevronDown className="w-4 h-4" />
-                </>
-              )}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* 6. FRANJA VERDE INFERIOR (Solo en Absorción directa) */}
-      {aliyahType === 'Absorción directa' && (
-        <div className="rounded-2xl bg-[#EAF5EE] border border-[#2A7050]/20 p-4 sm:p-5 flex items-center gap-3.5 text-sm sm:text-base font-semibold text-[#1B5238]">
-          <Home className="w-6 h-6 text-[#2A7050] shrink-0" />
-          <p className="leading-snug">
-            Ayuda de alquiler: llega sola a tu cuenta del mes 7 al mes 30.
-          </p>
-        </div>
-      )}
+          )}
+        </aside>
+      </div>
     </div>
   );
 };
