@@ -758,7 +758,7 @@ export const OlehChecklist: React.FC<OlehChecklistProps> = ({ onNavigateToTab })
                           >
                             <div className="flex items-center gap-3 min-w-0">
 
-                            <span className={`text-sm truncate font-medium ${
+                            <span className={`text-sm font-medium leading-snug py-1 ${
                               isChecked ? 'line-through text-slate-500' : 'text-slate-800'
                             }`}>
                               {step.shortTitle}

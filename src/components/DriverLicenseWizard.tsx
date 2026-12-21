@@ -183,7 +183,7 @@ const DesdeCero: React.FC = () => (
                   }`}>
                     <StepIcon className="w-5 h-5 sm:w-6 sm:h-6" />
                   </div>
-                  <span className="absolute -top-1 -right-1 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-ink text-white text-[11px] font-black flex items-center justify-center">
+                  <span className="absolute -top-1 -right-1 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-ink text-white text-xs font-black flex items-center justify-center">
                     {idx + 1}
                   </span>
                 </div>
@@ -191,7 +191,7 @@ const DesdeCero: React.FC = () => (
                   <h3 className="text-base sm:text-[17px] font-black text-ink leading-snug flex flex-wrap items-center gap-2">
                     {step.title}
                     {step.spanish && (
-                      <span className="text-[11px] font-black bg-[#2A7050] text-white rounded-full px-2.5 py-0.5">En español</span>
+                      <span className="text-xs font-black bg-[#2A7050] text-white rounded-full px-2.5 py-0.5">En español</span>
                     )}
                   </h3>
                   <p className="text-sm text-slate-600 leading-snug">{step.desc}</p>
@@ -857,7 +857,7 @@ export const DriverLicenseWizard: React.FC = () => {
                       <StepIcon className={`w-6 h-6 ${colorStyles.circleText}`} />
                     </div>
                     {/* Badge con número de paso */}
-                    <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-ink text-white text-[11px] font-black flex items-center justify-center">
+                    <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-ink text-white text-xs font-black flex items-center justify-center">
                       {idx + 1}
                     </div>
                   </div>
@@ -912,7 +912,7 @@ export const DriverLicenseWizard: React.FC = () => {
                     <StepIcon className={`w-5 h-5 ${colorStyles.circleText}`} />
                   </div>
                   {/* Badge con número de paso */}
-                  <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-ink text-white text-[10px] font-black flex items-center justify-center">
+                  <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-ink text-white text-xs font-black flex items-center justify-center">
                     {idx + 1}
                   </div>
                 </div>

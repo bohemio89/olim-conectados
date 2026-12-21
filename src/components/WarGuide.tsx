@@ -119,7 +119,7 @@ const AlarmaTab: React.FC = () => (
               <ol className="space-y-1.5">
                 {steps.map((step, i) => (
                   <li key={step} className="flex gap-2 text-sm text-slate-600 leading-snug">
-                    <span className="w-5 h-5 rounded-full bg-[#FFE3E5] text-mada text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">{i + 1}</span>
+                    <span className="w-5 h-5 rounded-full bg-[#FFE3E5] text-mada text-xs font-black flex items-center justify-center shrink-0 mt-0.5">{i + 1}</span>
                     {step}
                   </li>
                 ))}
@@ -318,7 +318,7 @@ const TrabajoTab: React.FC<{ sit: SitId; setSit: (s: SitId) => void; onAsk: () =
             {PAY.map(([salary, benefit, pct]) => (
               <div key={salary} className="grid grid-cols-[84px_1fr_52px] sm:grid-cols-[110px_1fr_62px] gap-2 sm:gap-3 items-center">
                 <p className="text-sm font-extrabold text-ink leading-tight">
-                  {fmt(salary)} ₪<span className="block text-[11px] font-bold text-slate-600">tu sueldo</span>
+                  {fmt(salary)} ₪<span className="block text-xs font-bold text-slate-600">tu sueldo</span>
                 </p>
                 <div className="space-y-1">
                   <div className="h-3.5 rounded-full bg-[#F1E8D6] overflow-hidden"><div className="h-full rounded-full bg-[#CFC6B5]" style={{ width: `${salary / 200}%` }} /></div>

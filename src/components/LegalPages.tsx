@@ -1,6 +1,7 @@
 import React from 'react';
 import { FileText, ShieldCheck, Users, Mail, ArrowLeft } from 'lucide-react';
 import { CONTACT_EMAIL, LEGAL_LAST_UPDATED } from '../config';
+import { PageHero } from './ui';
 
 export type LegalPageId = 'terms' | 'privacy' | 'about';
 
@@ -29,7 +30,7 @@ const META: Record<LegalPageId, { title: string; intro: string; icon: React.Comp
 
 const Block: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <section className="bg-white rounded-2xl border border-black/5 p-5 sm:p-6 shadow-2xs">
-    <h2 className="text-lg sm:text-xl font-extrabold text-[#0E2559]">{title}</h2>
+    <h2 className="text-xl sm:text-2xl font-bold text-ink">{title}</h2>
     <div className="mt-2 space-y-2 text-slate-700 text-[15px] sm:text-base leading-relaxed">{children}</div>
   </section>
 );
@@ -129,8 +130,8 @@ const Privacy: React.FC = () => (
     </Block>
     <Block title="3. Lo que queda guardado en tu teléfono">
       <p>
-        Algunas preferencias se guardan solo en tu navegador, para que no tengas que repetirlas: el tamaño de letra, el
-        menú lateral abierto o cerrado, tu avance en el checklist y tu tipo de Aliá. No nos llegan. Puedes borrarlas
+        Algunas preferencias se guardan solo en tu navegador, para que no tengas que repetirlas: el tamaño de letra,
+        tu avance en el checklist y tu tipo de Aliá. No nos llegan. Puedes borrarlas
         eliminando los datos del sitio en tu navegador.
       </p>
     </Block>
@@ -200,22 +201,13 @@ const About: React.FC<{ onNavigateToTab: (tab: string) => void }> = ({ onNavigat
 
 export const LegalPages: React.FC<LegalPagesProps> = ({ page, onNavigateToTab }) => {
   const meta = META[page];
-  const Icon = meta.icon;
   return (
-    <article className="max-w-3xl mx-auto space-y-4">
-      <header className="rounded-2xl bg-[#0E2559]/5 border border-[#0E2559]/10 p-5 sm:p-6 flex items-center gap-4">
-        <div className="w-12 h-12 rounded-2xl bg-[#0E2559] text-white flex items-center justify-center shrink-0">
-          <Icon className="w-6 h-6" />
-        </div>
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0E2559] leading-tight">{meta.title}</h1>
-          <p className="text-slate-600 mt-0.5">{meta.intro}</p>
-        </div>
-      </header>
+    <article className="max-w-3xl w-full mx-auto space-y-4">
+      <PageHero tone="niebla" eyebrow="Olim Conectados" title={meta.title} subtitle={meta.intro} />
       {page === 'terms' && <Terms />}
       {page === 'privacy' && <Privacy />}
       {page === 'about' && <About onNavigateToTab={onNavigateToTab} />}
-      <p className="text-xs text-slate-600 text-center pt-2">Última actualización: {LEGAL_LAST_UPDATED}</p>
+      <p className="text-sm text-gris text-center pt-2">Última actualización: {LEGAL_LAST_UPDATED}</p>
     </article>
   );
 };

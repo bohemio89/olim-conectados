@@ -127,12 +127,14 @@ interface GlobalSearchBarProps {
   onNavigateToTab: (tabId: string) => void;
   onSendToChat?: (query: string) => void;
   className?: string;
+  autoFocus?: boolean;
 }
 
 export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
   onNavigateToTab,
   onSendToChat,
   className = '',
+  autoFocus = false,
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [isOpen, setIsOpen] = useState(false);
@@ -149,13 +151,15 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
     return () => document.removeEventListener('mousedown', handleOutsideClick);
   }, []);
 
-  const trimmed = searchTerm.trim().toLowerCase();
+  // Sin tildes ni mayúsculas: "arnona" encuentra "Arnoná", "kupa" encuentra "Kupá".
+  const fold = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const trimmed = fold(searchTerm.trim());
   const results = trimmed.length >= 2
     ? STATIC_SEARCH_INDEX.filter((item) => {
         return (
-          item.title.toLowerCase().includes(trimmed) ||
-          item.description.toLowerCase().includes(trimmed) ||
-          (item.queryToChat && item.queryToChat.toLowerCase().includes(trimmed))
+          fold(item.title).includes(trimmed) ||
+          fold(item.description).includes(trimmed) ||
+          (item.queryToChat && fold(item.queryToChat).includes(trimmed))
         );
       }).slice(0, 6)
     : [];
@@ -190,6 +194,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
       <form onSubmit={handleAskNaturalLanguage} className="relative">
         <Search className="w-5 h-5 text-gris absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
         <input
+          autoFocus={autoFocus}
           type="text"
           value={searchTerm}
           onChange={(e) => {
@@ -228,7 +233,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                 <span className="font-bold text-blue-900 block">
                   Consultar al Asistente IA: "{searchTerm}"
                 </span>
-                <span className="text-[11px] text-blue-700">
+                <span className="text-xs text-blue-700">
                   Respuesta contextual con alertas de costos y pasos en hebreo
                 </span>
               </div>
@@ -239,7 +244,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
           {/* Matched static and query results */}
           {results.length > 0 ? (
             <div className="py-1">
-              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-gray-400">
+              <div className="px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-gray-400">
                 Guías y Preguntas Coincidentes:
               </div>
               {results.map((item) => {
@@ -260,7 +265,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                           {item.type === 'question' ? 'Pregunta' : item.type === 'doctor' ? 'Médico' : 'Guía'}
                         </span>
                       </div>
-                      <p className="text-[11px] text-gray-500 line-clamp-1 mt-0.5">
+                      <p className="text-xs text-gray-500 line-clamp-1 mt-0.5">
                         {item.description}
                       </p>
                     </div>
