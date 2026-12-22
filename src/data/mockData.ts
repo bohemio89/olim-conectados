@@ -14342,12 +14342,11 @@ export const NIGHTLIFE_VENUES: NightlifeVenue[] = [
     city: 'Tel Aviv - Yafo',
     address: 'Sin lugar fijo. Aniversario: Abraham Hostel (Lounge Room), Tel Aviv',
     musicStyles: ['Música argentina'],
-    schedule: 'Próxima fecha: aniversario, viernes 25 de diciembre de 2026 a las 15:00, en Abraham Hostel (Lounge Room), Tel Aviv. Entradas en go-out.co. No tiene calendario fijo: mira la próxima edición en @lagranja_fest.',
+    schedule: 'Próxima fecha: aniversario, viernes 25 de diciembre de 2026 a las 15:00, en Abraham Hostel (Lounge Room), Tel Aviv. No tiene calendario fijo: cada edición publica su propio enlace de entradas en @lagranja_fest.',
     atmosphere: 'Festival argentino con música, comida y baile.',
     description: 'Festival argentino en Israel confirmado en su Instagram (@lagranja_fest, ~2.500 seguidores al momento de la carga). Ediciones anteriores en Tel Aviv; el aniversario es el 25/12/2026.',
     highlights: ['Música argentina', 'Comida', 'Baile'],
     instagram: '@lagranja_fest',
-    ticketUrl: 'https://www.go-out.co/event/lgfaniversario',
     isPopularWithOlim: false,
   },
 ];
