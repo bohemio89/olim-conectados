@@ -52,7 +52,7 @@ export interface CommunityStore {
   logo?: string;
   name: string;
   category: 
-    | 'Almacén Rioplatense / Latino' 
+    | 'Almacén Rioplatense / Latino' | 'Almacén de productos importados' 
     | 'Carnicería (Cortes Latinos)' 
     | 'Empanadas y Comida Casera' 
     | 'Panadería, Café y Facturas'
