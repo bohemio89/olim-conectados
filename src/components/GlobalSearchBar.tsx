@@ -97,7 +97,7 @@ const STATIC_SEARCH_INDEX: SearchResultItem[] = [
     title: 'Comunidad & Comercios latinos',
     type: 'guide',
     tabId: 'community',
-    description: 'Alfajores, empanadas y almacenes con productos latinos y de Argentina, con sus datos de contacto.',
+    description: 'Dónde comprar yerba, alfajores, tapas de empanadas y productos latinos y de Argentina, con sus datos de contacto.',
   },
   {
     id: 's-business-plan',
@@ -111,7 +111,7 @@ const STATIC_SEARCH_INDEX: SearchResultItem[] = [
     title: 'Vida Nocturna',
     type: 'guide',
     tabId: 'nightlife',
-    description: 'Salidas y lugares de baile en Tel Aviv.',
+    description: 'Fiestas argentinas y latinas, salidas y lugares de baile en Tel Aviv.',
   },
   // Preguntas frecuentes que llevan a su sección
   { id: 'q-banco', title: '¿Cómo abro mi cuenta bancaria?', type: 'guide', tabId: 'checklist', description: 'Paso del Checklist del Olé.' },

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { 
+import {
+  Ticket, 
   Music, 
   Disc3, 
   PartyPopper, 
@@ -24,6 +25,7 @@ export const NightlifeGuide: React.FC<NightlifeGuideProps> = ({ venues }) => {
     'Todas',
     'Reggaetón',
     'Salsa & Bachata',
+    'Fiesta argentina',
     'Fiestas variadas',
   ];
 
@@ -49,6 +51,18 @@ export const NightlifeGuide: React.FC<NightlifeGuideProps> = ({ venues }) => {
         tags: ['Salsa', 'Bachata', 'Kizomba'],
         styleCategory: 'Salsa & Bachata',
         instagramUrl: 'https://instagram.com/havanaclubtlv',
+      };
+    }
+    if (venue.name.includes('La Granja')) {
+      return {
+        coverBg: 'bg-[#183A64]',
+        coverIcon: PartyPopper,
+        displayType: 'Festival argentino',
+        displayAddress: 'Aniversario: Abraham Hostel (Lounge Room), Tel Aviv',
+        tags: ['Música argentina', 'Comida', 'Baile'],
+        styleCategory: 'Fiesta argentina',
+        instagramUrl: 'https://instagram.com/lagranja_fest',
+        ticketUrl: 'https://www.go-out.co/event/lgfaniversario',
       };
     }
     // Cachengue TLV
@@ -131,6 +145,11 @@ export const NightlifeGuide: React.FC<NightlifeGuideProps> = ({ venues }) => {
                   <a href={meta.instagramUrl} target="_blank" rel="noopener noreferrer" className={`min-h-[44px] px-4 inline-flex items-center gap-2 rounded-full text-[15px] font-semibold ${t.main}`}>
                     <Instagram className="w-4 h-4" aria-hidden="true" />{linkLabel}
                   </a>
+                  {'ticketUrl' in meta && meta.ticketUrl && (
+                    <a href={meta.ticketUrl} target="_blank" rel="noopener noreferrer" className={`min-h-[44px] px-4 inline-flex items-center gap-2 rounded-full text-[15px] font-semibold ${t.main}`}>
+                      <Ticket className="w-4 h-4" aria-hidden="true" />Entradas
+                    </a>
+                  )}
                   <button type="button" onClick={() => setActiveDateModal(venue)} className={`min-h-[44px] px-4 inline-flex items-center gap-2 rounded-full text-[15px] font-semibold ${t.alt}`}>
                     <Calendar className="w-4 h-4" aria-hidden="true" />Días y horarios
                   </button>
